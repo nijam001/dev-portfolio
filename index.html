@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alnijam Mohd Asari — Software Engineer</title>
   <meta name="description" content="Alnijam Bin Mohd Asari — L2 Software Engineer at Exact in Melaka, Malaysia. .NET systems, Cloudflare Workers ERPs, workflow automation, and AI web apps." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C3468'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%23FAF4EC' font-family='monospace' font-weight='700' font-size='28'%3E%26lt;%26gt;%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Urbanist:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1248,9 +1249,6 @@
         <p class="hero-sub">
           L2 Software Engineer at Exact in Melaka, Malaysia — building .NET accounting systems, Cloudflare Workers ERPs, and automations that replace spreadsheet chaos.
         </p>
-        <div class="hero-micro-hint">
-          <span>Click the desk Hornet figurine or toggle sound</span>
-        </div>
       </div>
 
       <div id="hero-stage" class="hero-stage">
@@ -1434,11 +1432,11 @@
             <rect x="84" y="166" width="88" height="10" rx="5" fill="#324B7C"/>
             <rect x="84" y="190" width="68" height="10" rx="5" fill="#324B7C"/>
             <rect x="218" y="66" width="170" height="92" rx="14" fill="#233966"/>
-            <text x="236" y="96" fill="#9BB3DE" font-family="monospace" font-size="13">TRIPS OPTIMIZED</text>
-            <text x="236" y="136" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="34">-25% LAT</text>
+            <text x="234" y="96" fill="#9BB3DE" font-family="monospace" font-size="12">TRIPS OPTIMIZED</text>
+            <text x="234" y="134" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="25">-25% LAT</text>
             <rect x="404" y="66" width="168" height="92" rx="14" fill="#233966"/>
-            <text x="422" y="96" fill="#9BB3DE" font-family="monospace" font-size="13">OPS RESPONSE</text>
-            <text x="422" y="136" fill="#38D9A9" font-family="sans-serif" font-weight="900" font-size="34">-40% TIME</text>
+            <text x="420" y="96" fill="#9BB3DE" font-family="monospace" font-size="12">OPS RESPONSE</text>
+            <text x="420" y="134" fill="#38D9A9" font-family="sans-serif" font-weight="900" font-size="25">-40% TIME</text>
             <rect x="218" y="176" width="354" height="158" rx="14" fill="#142240"/>
             <path d="M248 296 L310 246 L378 268 L452 214 L540 226" fill="none" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="248" cy="296" r="7" fill="#FFFFFF"/>
@@ -1979,16 +1977,20 @@
       kb.position.set(0.05, 1.5, -0.1);
       root.add(kb);
 
-      // Yellow Desk Speaker (right side)
-      const speaker = makeRoundedSlab(0.32, 0.42, 0.28, 0.05, clayMat('#F4A623', 0.65));
-      speaker.position.set(1.52, 1.72, -0.22);
-      speaker.rotation.y = -0.35;
-      root.add(speaker);
-      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.04, 20), clayMat('#3B3D4D', 0.6));
+      // Yellow Desk Speaker (right side, grouped so face + woofer aim cleanly toward camera)
+      const speakerGroup = new THREE.Group();
+      speakerGroup.position.set(1.5, 1.7, -0.14);
+      speakerGroup.rotation.y = 0.42;
+      const speakerBody = makeRoundedSlab(0.32, 0.42, 0.28, 0.05, clayMat('#F4A623', 0.65));
+      speakerGroup.add(speakerBody);
+      const speakerFace = makeRoundedSlab(0.24, 0.34, 0.03, 0.03, clayMat('#E5E0D8', 0.7));
+      speakerFace.position.z = 0.145;
+      speakerGroup.add(speakerFace);
+      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.04, 20), clayMat('#3B3D4D', 0.55));
       cone.rotation.x = Math.PI / 2;
-      cone.position.set(1.47, 1.72, -0.06);
-      cone.rotation.z = 0.35;
-      root.add(cone);
+      cone.position.set(0, -0.02, 0.16);
+      speakerGroup.add(cone);
+      root.add(speakerGroup);
 
       // Mini Rubik's Cube
       const rubik = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), [
@@ -2566,14 +2568,14 @@
     onScroll();
 
     // Navigation buttons & email copy
-    document.getElementById('brand-cube').addEventListener('click', () => {
+    function scrollToTop(btn) {
       playUiPop(540);
+      if (btn) btn.blur();
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    document.getElementById('back-top').addEventListener('click', () => {
-      playUiPop(540);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    }
+    document.getElementById('brand-cube').addEventListener('click', (e) => scrollToTop(e.currentTarget));
+    document.getElementById('back-top').addEventListener('click', (e) => scrollToTop(e.currentTarget));
 
     document.getElementById('copy-email-btn').addEventListener('click', async () => {
       const btn = document.getElementById('copy-email-btn');
