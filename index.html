@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alnijam Mohd Asari — Software Engineer</title>
   <meta name="description" content="Alnijam Bin Mohd Asari — L2 Software Engineer at Exact in Melaka, Malaysia. .NET systems, Cloudflare Workers ERPs, automation, and applied AI." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1320'/%3E%3Cpath d='M22 14 C18 28 24 44 32 50 C40 44 46 28 42 14 C38 22 35 26 32 26 C29 26 26 22 22 14 Z' fill='%23EDE9E0'/%3E%3Ccircle cx='27' cy='34' r='3' fill='%23D93B43'/%3E%3Ccircle cx='37' cy='34' r='3' fill='%23D93B43'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0E17'/%3E%3Cpath d='M20 12 C16 27 22 44 32 52 C42 44 48 27 44 12 C39 21 35 25 32 25 C29 25 25 21 20 12 Z' fill='%23EDE9E0'/%3E%3Cellipse cx='26' cy='35' rx='3.2' ry='4.5' fill='%230B0E17'/%3E%3Cellipse cx='38' cy='35' rx='3.2' ry='4.5' fill='%230B0E17'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Silkscreen:wght@400;700&family=Urbanist:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -18,24 +18,21 @@
     }
   </script>
   <style>
-    /* =========================================================================
-       HOLLOW KNIGHT / SILKSONG THEME TOKENS (DARK = HALLOWNEST, LIGHT = WHITE PALACE)
-       ========================================================================= */
     :root {
-      --bg: #0B0E17;
+      --bg: #0A0D16;
       --bg-soft: #121726;
-      --surface: rgba(16, 22, 37, 0.78);
-      --surface-solid: #141B2D;
-      --surface-hover: #1B243B;
+      --surface: rgba(14, 19, 33, 0.8);
+      --surface-solid: #13192B;
+      --surface-hover: #1A233A;
       --border: rgba(174, 228, 255, 0.16);
-      --border-strong: rgba(174, 228, 255, 0.34);
+      --border-strong: rgba(174, 228, 255, 0.36);
       --ink: #EDE9E0;
-      --ink-muted: #9BA4BA;
+      --ink-muted: #9AA3B8;
       --crimson: #D93B43;
-      --crimson-hover: #C22F37;
+      --crimson-hover: #C02E35;
       --soul: #7ED8FF;
       --gold: #F0B45A;
-      --pill-bg: rgba(18, 24, 40, 0.8);
+      --pill-bg: rgba(16, 22, 37, 0.82);
       --stamp-bg: #D93B43;
       --stamp-fg: #FFF8F4;
       --font-display: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -46,19 +43,19 @@
 
     html.light {
       --bg: #F4EFE6;
-      --bg-soft: #EBE2D3;
-      --surface: rgba(250, 246, 239, 0.84);
+      --bg-soft: #EAE1D2;
+      --surface: rgba(250, 246, 239, 0.86);
       --surface-solid: #FBF7F0;
-      --surface-hover: #EAE0CF;
+      --surface-hover: #E7DCCB;
       --border: rgba(28, 36, 56, 0.13);
       --border-strong: rgba(28, 36, 56, 0.28);
       --ink: #1B1F2B;
-      --ink-muted: #5F6474;
+      --ink-muted: #5C6272;
       --crimson: #C82E37;
       --crimson-hover: #AE242C;
       --soul: #1A6FA8;
       --gold: #C87D1E;
-      --pill-bg: rgba(235, 226, 211, 0.88);
+      --pill-bg: rgba(235, 226, 211, 0.9);
       --stamp-bg: #1B2744;
       --stamp-fg: #FAF4EC;
     }
@@ -86,7 +83,7 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; border: none; background: none; padding: 0; cursor: pointer; }
 
-    /* Single Fixed Persistent 3D World Canvas */
+    /* Fixed Persistent 3D World Canvas */
     #world-canvas {
       position: fixed;
       inset: 0;
@@ -100,10 +97,8 @@
     @media (hover: hover) and (pointer: fine) {
       .custom-cursor {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 26px;
-        height: 26px;
+        top: 0; left: 0;
+        width: 26px; height: 26px;
         border-radius: 999px;
         border: 1.8px solid var(--ink);
         pointer-events: none;
@@ -123,29 +118,14 @@
         font-weight: 700;
       }
       .custom-cursor.is-ready { opacity: 1; }
-      .custom-cursor.is-arrow {
-        width: 52px;
-        height: 52px;
-        background-color: var(--cursor-accent, var(--crimson));
-        border-color: transparent;
-      }
-      .custom-cursor.is-pointer {
-        width: 36px;
-        height: 36px;
-        background-color: rgba(217, 59, 67, 0.16);
-        border-color: var(--crimson);
-      }
-      .custom-cursor .cursor-arrow {
-        opacity: 0;
-        transform: translateX(-4px);
-        transition: opacity 140ms ease, transform 160ms ease;
-      }
+      .custom-cursor.is-arrow { width: 52px; height: 52px; background-color: var(--cursor-accent, var(--crimson)); border-color: transparent; }
+      .custom-cursor.is-pointer { width: 36px; height: 36px; background-color: rgba(217, 59, 67, 0.16); border-color: var(--crimson); }
+      .custom-cursor .cursor-arrow { opacity: 0; transform: translateX(-4px); transition: opacity 140ms ease, transform 160ms ease; }
       .custom-cursor.is-arrow .cursor-arrow { opacity: 1; transform: translateX(0); }
 
       .object-tooltip {
         position: fixed;
-        top: 0;
-        left: 0;
+        top: 0; left: 0;
         z-index: 9998;
         pointer-events: none;
         padding: 6px 12px;
@@ -164,7 +144,6 @@
       }
       .object-tooltip.is-shown { opacity: 1; }
     }
-
     @media (hover: none), (pointer: coarse) {
       .custom-cursor, .object-tooltip { display: none !important; }
     }
@@ -172,9 +151,7 @@
     /* Fixed Floating Top Header */
     .topbar {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 50;
       padding: 18px 32px;
       display: grid;
@@ -186,16 +163,13 @@
 
     .brand-cube {
       justify-self: start;
-      width: 44px;
-      height: 44px;
+      width: 44px; height: 44px;
       border-radius: 12px;
       background: var(--pill-bg);
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
       color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-family: var(--font-pixel);
       font-size: 12px;
       opacity: 0;
@@ -207,153 +181,82 @@
     .brand-cube:hover { border-color: var(--crimson); transform: translateY(-2px); }
 
     .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 6px; border-radius: 999px;
+      background: var(--pill-bg); border: 1px solid var(--border);
       backdrop-filter: blur(14px);
-      transition: background-color 380ms ease, border-color 380ms ease;
     }
     .nav-pill a {
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      padding: 8px 18px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em;
       color: var(--ink-muted);
       transition: background-color 220ms ease, color 220ms ease;
     }
     .nav-pill a:hover { color: var(--ink); }
     .nav-pill a.is-active { background: var(--crimson); color: #ffffff; }
 
-    .topbar-right {
-      justify-self: end;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .topbar-right { justify-self: end; display: flex; align-items: center; gap: 8px; }
     .cta-pill {
-      padding: 11px 20px;
-      border-radius: 999px;
-      background: var(--crimson);
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      padding: 11px 20px; border-radius: 999px;
+      background: var(--crimson); color: #ffffff;
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em;
       box-shadow: 0 8px 22px rgba(217, 59, 67, 0.3);
       transition: transform 160ms ease, background-color 160ms ease;
     }
     .cta-pill:hover { background: var(--crimson-hover); transform: translateY(-1px); }
 
     .icon-pill {
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 42px; height: 42px; border-radius: 999px;
+      background: var(--pill-bg); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
       transition: transform 160ms ease, background-color 260ms ease, border-color 260ms ease, color 260ms ease;
     }
     .icon-pill:hover { transform: scale(1.06); border-color: var(--border-strong); }
     .icon-pill.is-on { background: var(--crimson); color: #ffffff; border-color: transparent; }
 
-    /* Content Layer Scrolling Over Unified 3D World */
-    .content-layer {
-      position: relative;
-      z-index: 2;
-      pointer-events: none;
-    }
+    .content-layer { position: relative; z-index: 2; pointer-events: none; }
 
     /* =========================================================================
-       SECTION 1: HERO (Desk Scene — Transparent Right Half so 3D Desk shines!)
+       SECTION 1: HERO (Desk Scene)
        ========================================================================= */
     .hero-section {
       min-height: 100vh;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 108px 40px 56px;
+      padding: 104px 40px 56px;
       display: grid;
       grid-template-columns: minmax(300px, 0.9fr) minmax(300px, 1.1fr);
       align-items: center;
       position: relative;
     }
-
-    .hero-copy {
-      pointer-events: auto;
-      max-width: 470px;
-    }
+    .hero-copy { pointer-events: auto; max-width: 470px; }
 
     .crest-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-crest);
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      color: var(--soul);
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-crest); font-size: 12px;
+      letter-spacing: 0.2em; color: var(--soul); text-transform: uppercase;
       margin-bottom: 14px;
     }
-
     .hero-name {
-      margin: 0;
-      font-size: clamp(3.1rem, 6vw, 5rem);
-      font-weight: 900;
-      line-height: 0.96;
-      letter-spacing: -0.035em;
-      color: var(--ink);
+      margin: 0; font-size: clamp(3.1rem, 6vw, 5rem);
+      font-weight: 900; line-height: 0.96; letter-spacing: -0.035em;
     }
-
     .stamp-badge {
-      display: inline-block;
-      margin-top: 16px;
-      margin-left: 34px;
-      padding: 8px 16px;
-      background: var(--stamp-bg);
-      color: var(--stamp-fg);
-      font-family: var(--font-pixel);
-      font-size: clamp(0.8rem, 1.2vw, 1.02rem);
-      letter-spacing: 0.06em;
-      transform: rotate(-3.2deg);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-      user-select: none;
+      display: inline-block; margin-top: 16px; margin-left: 34px;
+      padding: 8px 16px; background: var(--stamp-bg); color: var(--stamp-fg);
+      font-family: var(--font-pixel); font-size: clamp(0.8rem, 1.2vw, 1.02rem);
+      letter-spacing: 0.06em; transform: rotate(-3.2deg);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22); user-select: none;
     }
+    .hero-sub { margin: 26px 0 0; font-size: 1.03rem; line-height: 1.65; color: var(--ink-muted); font-weight: 500; }
 
-    .hero-sub {
-      margin: 26px 0 0;
-      font-size: 1.03rem;
-      line-height: 1.65;
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
-    .desk-controls-hint {
-      margin-top: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
+    .desk-controls-hint { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
     .desk-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
       backdrop-filter: blur(10px);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      display: inline-flex; align-items: center; gap: 7px;
       transition: border-color 180ms ease, color 180ms ease, transform 160ms ease;
     }
     .desk-chip:hover { border-color: var(--crimson); color: var(--ink); transform: translateY(-1px); }
@@ -361,38 +264,16 @@
     .chip-dot.crimson { background: var(--crimson); }
 
     .scroll-cue {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: var(--ink-muted);
-      opacity: 0.8;
-      transition: opacity 300ms ease;
-      pointer-events: none;
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: var(--ink-muted); opacity: 0.8; transition: opacity 300ms ease; pointer-events: none;
     }
     .scroll-cue.is-hidden { opacity: 0; }
-    .mouse-icon {
-      width: 22px;
-      height: 34px;
-      border: 2px solid currentColor;
-      border-radius: 999px;
-      position: relative;
-    }
+    .mouse-icon { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 999px; position: relative; }
     .mouse-icon::after {
-      content: "";
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      width: 3px;
-      height: 7px;
-      border-radius: 999px;
-      background: currentColor;
-      transform: translateX(-50%);
-      animation: wheelBob 1.6s ease-in-out infinite;
+      content: ""; position: absolute; top: 6px; left: 50%;
+      width: 3px; height: 7px; border-radius: 999px; background: currentColor;
+      transform: translateX(-50%); animation: wheelBob 1.6s ease-in-out infinite;
     }
     @keyframes wheelBob {
       0%, 100% { transform: translate(-50%, 0); opacity: 1; }
@@ -400,153 +281,194 @@
     }
 
     /* =========================================================================
-       SECTION 2: STAND-UP + WALKING JOURNEY THROUGH EXPERIENCE & EDUCATION
+       SECTION 2: STAND-UP -> STEP BACK -> PINNED 2.5D SIDE-SCROLLING JOURNEY
        ========================================================================= */
-    .journey-section {
-      position: relative;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 120px 32px 140px;
-    }
-
-    .journey-intro {
-      pointer-events: auto;
-      max-width: 500px;
-      margin-bottom: 140px;
-      padding: 24px 26px;
-      border-radius: 22px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      opacity: 0.25;
-      transform: translateY(24px);
-      transition: opacity 500ms ease, transform 500ms cubic-bezier(.22,1,.36,1), border-color 360ms ease;
-    }
-    .journey-intro.is-visible { opacity: 1; transform: translateY(0); border-color: var(--border-strong); }
-
-    .journey-kicker {
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      color: var(--soul);
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
+    .standup-spacer {
+      height: 55vh;
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-    .journey-kicker::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--soul);
-      box-shadow: 0 0 12px var(--soul);
+      justify-content: flex-start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
     }
 
-    .journey-intro h2 {
-      margin: 0 0 10px;
+    .standup-caption {
+      pointer-events: auto;
+      max-width: 380px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 420ms ease, transform 420ms ease;
+    }
+    .standup-caption.is-shown { opacity: 1; transform: translateY(0); }
+    .standup-caption span { font-family: var(--font-pixel); font-size: 10.5px; color: var(--soul); letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
+    .standup-caption p { margin: 0; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.55; }
+
+    /* Pinned 2.5D Side-Scrolling Track */
+    .sidescroll-section {
+      position: relative;
+      height: 360vh;
+    }
+
+    .sidescroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 86px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .biome-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .biome-zone-badge {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .biome-sub {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--biome-accent, var(--soul));
+      transition: color 360ms ease;
+    }
+    .biome-title {
+      margin: 0;
       font-family: var(--font-crest);
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
       font-weight: 700;
       letter-spacing: 0.02em;
     }
-    .journey-intro p {
-      margin: 0;
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--ink-muted);
-    }
 
-    .milestones-track {
-      display: flex;
-      flex-direction: column;
-      gap: 24vh;
-    }
-
-    .milestone-row {
-      display: flex;
-      width: 100%;
-    }
-    .milestone-row.align-left { justify-content: flex-start; }
-    .milestone-row.align-right { justify-content: flex-end; }
-
-    .milestone-card {
+    /* Active Experience / Education Card floating cleanly in upper-right while Vessel walks below */
+    .chapter-stage {
+      position: relative;
+      width: min(490px, 100%);
+      min-height: 248px;
       pointer-events: auto;
-      width: min(440px, 100%);
-      padding: 24px 26px;
+    }
+
+    .chapter-card {
+      position: absolute;
+      inset: 0;
+      padding: 22px 24px;
       border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
-      opacity: 0.2;
-      transform: translateY(28px) scale(0.97);
-      transition: opacity 520ms cubic-bezier(.22,1,.36,1),
-                  transform 520ms cubic-bezier(.22,1,.36,1),
-                  border-color 320ms ease;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateX(22px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 380ms cubic-bezier(.22,1,.36,1),
+                  transform 380ms cubic-bezier(.22,1,.36,1),
+                  border-color 360ms ease;
     }
 
-    .milestone-card.is-active {
+    .chapter-card.is-active {
       opacity: 1;
-      transform: translateY(0) scale(1);
-      border-color: var(--soul);
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      border-color: var(--biome-accent, var(--soul));
     }
 
-    .ms-top {
+    .ch-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--font-pixel); font-size: 10.5px;
+    }
+    .ch-year { color: var(--biome-accent, var(--soul)); }
+    .ch-badge { padding: 3px 9px; border-radius: 999px; background: rgba(217, 59, 67, 0.16); color: var(--crimson); }
+    .chapter-card h3 { margin: 0; font-size: 1.28rem; font-weight: 800; letter-spacing: -0.02em; }
+    .ch-org { margin: 3px 0 10px; font-size: 0.9rem; font-weight: 600; color: var(--ink-muted); }
+    .chapter-card p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--ink-muted); }
+    .ch-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .ch-tag {
+      padding: 4px 9px; border-radius: 999px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink);
+    }
+
+    /* Bottom Side-Scroll Progress Waypoint Bar */
+    .walk-hud {
+      pointer-events: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-    }
-    .ms-year { color: var(--soul); }
-    .ms-type {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(217, 59, 67, 0.16);
-      color: var(--crimson);
-    }
-
-    .milestone-card h3 {
-      margin: 0;
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .ms-org {
-      margin: 3px 0 12px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-    .milestone-card p {
-      margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.62;
-      color: var(--ink-muted);
-    }
-    .ms-tags {
-      margin-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .ms-tag {
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-soft);
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink);
+      backdrop-filter: blur(14px);
     }
 
-    /* Core Stack Bench Strip at end of Walking Path */
+    .walk-steps {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+    }
+
+    .walk-step {
+      font-family: var(--font-pixel);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: color 220ms ease;
+    }
+    .walk-step .w-dot {
+      width: 8px; height: 8px; border-radius: 999px;
+      background: var(--border-strong);
+      transition: background-color 220ms ease, transform 220ms ease;
+    }
+    .walk-step.is-active { color: var(--ink); }
+    .walk-step.is-active .w-dot {
+      background: var(--biome-accent, var(--soul));
+      transform: scale(1.35);
+      box-shadow: 0 0 10px var(--biome-accent, var(--soul));
+    }
+
+    .walk-progress-bar {
+      width: 140px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .walk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--biome-accent, var(--soul));
+      transition: background-color 300ms ease;
+    }
+
+    /* Core Stack Strip */
     .skills-bench {
       pointer-events: auto;
-      margin-top: 18vh;
+      max-width: 1140px;
+      margin: 40px auto 0;
       padding: 28px 30px;
       border-radius: 24px;
       background: var(--surface);
@@ -556,159 +478,79 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
     }
-    .skill-col h4 {
-      margin: 0 0 10px;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      color: var(--crimson);
-      letter-spacing: 0.06em;
-    }
-    .skill-col p {
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.75;
-      color: var(--ink-muted);
-    }
+    .skill-col h4 { margin: 0 0 10px; font-family: var(--font-pixel); font-size: 11px; color: var(--crimson); letter-spacing: 0.06em; }
+    .skill-col p { margin: 0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; color: var(--ink-muted); }
 
     /* =========================================================================
-       SECTION 3: PROJECTS (Smooth Gradient Transition Scrim — No Hard Snap!)
+       SECTION 3: PROJECTS (Smooth Gradient Transition Scrim)
        ========================================================================= */
     .projects-section {
       position: relative;
-      padding: 130px 40px 120px;
+      padding: 120px 40px 120px;
       background: linear-gradient(
         to bottom,
         transparent 0%,
-        color-mix(in srgb, var(--bg) 88%, transparent) 12%,
-        var(--bg) 22%,
-        var(--bg) 84%,
-        color-mix(in srgb, var(--bg) 84%, transparent) 94%,
+        color-mix(in srgb, var(--bg) 90%, transparent) 10%,
+        var(--bg) 20%,
+        var(--bg) 86%,
+        color-mix(in srgb, var(--bg) 84%, transparent) 95%,
         transparent 100%
       );
       transition: background 480ms ease;
     }
 
-    .projects-inner {
-      pointer-events: auto;
-      max-width: 1140px;
-      margin: 0 auto;
-    }
-
+    .projects-inner { pointer-events: auto; max-width: 1140px; margin: 0 auto; }
     .projects-head { margin-bottom: 48px; }
     .selected-stamp {
-      display: inline-block;
-      padding: 6px 14px;
-      background: var(--stamp-bg);
-      color: var(--stamp-fg);
-      font-family: var(--font-pixel);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      transform: rotate(-3deg);
-      margin-bottom: 10px;
+      display: inline-block; padding: 6px 14px;
+      background: var(--stamp-bg); color: var(--stamp-fg);
+      font-family: var(--font-pixel); font-size: 12px; letter-spacing: 0.08em;
+      transform: rotate(-3deg); margin-bottom: 10px;
     }
-    .section-h2 {
-      margin: 0;
-      font-size: clamp(2.5rem, 5vw, 3.8rem);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
+    .section-h2 { margin: 0; font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px;
-    }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
 
     .project-card {
-      padding: 14px;
-      border-radius: 26px;
-      background: transparent;
-      border: 1px solid transparent;
+      padding: 14px; border-radius: 26px;
+      background: transparent; border: 1px solid transparent;
       transition: background-color 240ms ease, border-color 240ms ease, transform 260ms cubic-bezier(.22,1,.36,1);
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      text-align: left; display: flex; flex-direction: column; gap: 14px;
     }
-    .project-card:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      transform: translateY(-4px);
-    }
+    .project-card:hover { background: var(--surface-hover); border-color: var(--border-strong); transform: translateY(-4px); }
 
     .project-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 18px;
-      overflow: hidden;
-      position: relative;
-      background: var(--bg-soft);
+      width: 100%; aspect-ratio: 16 / 10; border-radius: 18px;
+      overflow: hidden; position: relative; background: var(--bg-soft);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
     }
-    .project-thumb img,
-    .project-thumb svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .project-thumb img, .project-thumb svg {
+      width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform 380ms cubic-bezier(.22,1,.36,1);
     }
-    .project-card:hover .project-thumb img,
-    .project-card:hover .project-thumb svg { transform: scale(1.035); }
-
+    .project-card:hover .project-thumb img, .project-card:hover .project-thumb svg { transform: scale(1.035); }
     .thumb-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(11, 14, 23, 0.84);
-      border: 1px solid rgba(174, 228, 255, 0.3);
-      color: #EDE9E0;
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      backdrop-filter: blur(6px);
+      position: absolute; left: 12px; bottom: 12px; padding: 5px 11px;
+      border-radius: 999px; background: rgba(11, 14, 23, 0.84);
+      border: 1px solid rgba(174, 228, 255, 0.3); color: #EDE9E0;
+      font-family: var(--font-pixel); font-size: 10px; letter-spacing: 0.05em; backdrop-filter: blur(6px);
     }
-
-    .project-meta {
-      padding: 2px 6px 6px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .project-meta { padding: 2px 6px 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
     .project-title { margin: 0; font-size: 1.36rem; font-weight: 800; letter-spacing: -0.02em; }
     .project-sub { margin: 4px 0 0; font-size: 0.94rem; color: var(--ink-muted); font-weight: 500; }
     .project-tag-mini { font-family: var(--font-pixel); font-size: 11px; color: var(--crimson); white-space: nowrap; }
 
     .new-project-card {
-      padding: 28px;
-      border-radius: 26px;
-      border: 2px dashed var(--border-strong);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-      min-height: 290px;
+      padding: 28px; border-radius: 26px; border: 2px dashed var(--border-strong);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 12px; min-height: 290px;
       transition: border-color 220ms ease, background-color 220ms ease, transform 240ms ease;
     }
     .new-project-card:hover { border-color: var(--crimson); background: var(--surface-hover); transform: translateY(-4px); }
     .plus-circle {
-      width: 56px;
-      height: 56px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      font-weight: 700;
+      width: 56px; height: 56px; border-radius: 999px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
       transition: background-color 200ms ease, color 200ms ease;
     }
     .new-project-card:hover .plus-circle { background: var(--crimson); color: #ffffff; border-color: transparent; }
@@ -728,134 +570,61 @@
       align-items: center;
       gap: 32px;
     }
-
     .contact-card {
-      pointer-events: auto;
-      padding: 40px 38px;
-      border-radius: 30px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
+      pointer-events: auto; padding: 40px 38px; border-radius: 30px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); box-shadow: 0 22px 54px rgba(0, 0, 0, 0.24);
     }
-
-    .contact-card h2 {
-      margin: 0;
-      font-family: var(--font-crest);
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      line-height: 1.08;
-    }
-    .contact-card p {
-      margin: 16px 0 28px;
-      font-size: 1.02rem;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-
+    .contact-card h2 { margin: 0; font-family: var(--font-crest); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.08; }
+    .contact-card p { margin: 16px 0 28px; font-size: 1.02rem; color: var(--ink-muted); line-height: 1.65; }
     .social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .email-chip {
-      padding: 13px 20px;
-      border-radius: 999px;
-      background: var(--crimson);
-      color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
+      padding: 13px 20px; border-radius: 999px; background: var(--crimson); color: #ffffff;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 600;
       transition: transform 160ms ease, background-color 160ms ease;
     }
     .email-chip:hover { background: var(--crimson-hover); transform: translateY(-2px); }
-
     .social-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 13.5px;
+      width: 48px; height: 48px; border-radius: 999px;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--ink);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13.5px;
       transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
     }
     .social-circle:hover { background: var(--crimson); color: #ffffff; border-color: transparent; transform: translateY(-2px); }
 
     .footer {
-      pointer-events: auto;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px 40px 44px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      color: var(--ink-muted);
-      font-weight: 600;
+      pointer-events: auto; max-width: 1140px; margin: 0 auto; padding: 16px 40px 44px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+      font-size: 13px; color: var(--ink-muted); font-weight: 600;
     }
     .back-top {
-      width: 46px;
-      height: 46px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 800;
+      width: 46px; height: 46px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;
       transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
     }
     .back-top:hover { background: var(--crimson); color: #ffffff; transform: translateY(-3px); }
     .footer-right { justify-self: end; display: flex; gap: 16px; font-family: var(--font-mono); font-size: 12px; }
 
     /* =========================================================================
-       DYNAMIC CASE STUDY OVERLAY (All 15 Real Screenshots, Videos & Code!)
+       CASE STUDY OVERLAY
        ========================================================================= */
     .case-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: var(--case-bg, #0E1525);
-      color: var(--case-fg, #EDE9E0);
-      overflow-y: auto;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(28px);
+      position: fixed; inset: 0; z-index: 80;
+      background: var(--case-bg, #0E1525); color: var(--case-fg, #EDE9E0);
+      overflow-y: auto; opacity: 0; pointer-events: none; transform: translateY(28px);
       transition: opacity 280ms ease, transform 320ms cubic-bezier(.22,1,.36,1);
     }
     .case-overlay.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }
-
-    .case-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding: 20px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
+    .case-topbar { position: sticky; top: 0; z-index: 10; padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
     .case-topbar > * { pointer-events: auto; }
     .case-back {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: var(--case-panel, rgba(255,255,255,0.12));
-      color: var(--case-fg, #ffffff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-      transition: transform 160ms ease, background-color 160ms ease;
+      width: 48px; height: 48px; border-radius: 999px;
+      background: var(--case-panel, rgba(255,255,255,0.12)); color: var(--case-fg, #ffffff);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22); transition: transform 160ms ease, background-color 160ms ease;
     }
     .case-back:hover { transform: scale(1.07); background: var(--case-accent, #D93B43); color: #ffffff; }
-
     .case-inner { max-width: 1080px; margin: 0 auto; padding: 12px 32px 72px; }
     .case-header { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr); gap: 36px; align-items: start; margin-bottom: 44px; }
     .case-title { margin: 0; font-size: clamp(2.4rem, 4.8vw, 3.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.02; }
@@ -863,58 +632,24 @@
     .case-tag { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #ffffff; }
     .case-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
     .case-cta {
-      padding: 11px 22px;
-      border-radius: 999px;
-      background: var(--case-accent, #D93B43);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      transition: transform 160ms ease, opacity 160ms ease;
+      padding: 11px 22px; border-radius: 999px; background: var(--case-accent, #D93B43); color: #ffffff;
+      font-size: 13px; font-weight: 800; letter-spacing: 0.04em; transition: transform 160ms ease, opacity 160ms ease;
     }
     .case-cta:hover { transform: translateY(-2px); opacity: 0.94; }
     .case-cta.secondary { background: var(--case-panel, rgba(255,255,255,0.12)); color: var(--case-fg, #ffffff); }
     .case-summary { font-size: 1.04rem; line-height: 1.7; color: var(--case-muted, rgba(255,255,255,0.82)); margin: 0; }
     .case-summary + .case-summary { margin-top: 14px; }
 
-    .case-showcase {
-      background: var(--case-panel, #17223B);
-      border-radius: 34px;
-      padding: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
+    .case-showcase { background: var(--case-panel, #17223B); border-radius: 34px; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
     .showcase-frame { position: relative; border-radius: 22px; overflow: hidden; background: var(--case-bg, #0E1525); }
-    .showcase-frame img,
-    .showcase-frame video { width: 100%; display: block; max-height: 540px; object-fit: contain; background: #0A0E17; }
+    .showcase-frame img, .showcase-frame video { width: 100%; display: block; max-height: 540px; object-fit: contain; background: #0A0E17; }
     .showcase-notch {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      padding: 10px 20px;
-      border-radius: 18px 0 0 0;
-      background: var(--case-panel, #17223B);
-      color: var(--case-fg, #ffffff);
-      font-family: var(--font-pixel);
-      font-size: 12px;
-      letter-spacing: 0.04em;
+      position: absolute; right: 0; bottom: 0; padding: 10px 20px; border-radius: 18px 0 0 0;
+      background: var(--case-panel, #17223B); color: var(--case-fg, #ffffff);
+      font-family: var(--font-pixel); font-size: 12px; letter-spacing: 0.04em;
     }
-    .gallery-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-      gap: 9px;
-      padding: 16px 20px 20px;
-      background: var(--case-bg, #0E1525);
-    }
-    .gallery-thumb {
-      aspect-ratio: 16 / 10;
-      border-radius: 9px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      opacity: 0.68;
-      transition: opacity 150ms ease, border-color 150ms ease, transform 150ms ease;
-    }
+    .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 9px; padding: 16px 20px 20px; background: var(--case-bg, #0E1525); }
+    .gallery-thumb { aspect-ratio: 16 / 10; border-radius: 9px; overflow: hidden; border: 2px solid transparent; opacity: 0.68; transition: opacity 150ms ease, border-color 150ms ease, transform 150ms ease; }
     .gallery-thumb:hover, .gallery-thumb.is-active { opacity: 1; border-color: var(--case-accent, #D93B43); transform: translateY(-2px); }
     .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -923,18 +658,7 @@
     .code-head h4 { margin: 0; font-size: 1.05rem; font-weight: 800; }
     .code-head span { font-family: var(--font-pixel); font-size: 11px; color: var(--case-accent); }
     .code-desc { margin: 0 0 14px; font-size: 14px; color: var(--case-muted); line-height: 1.55; }
-    .code-pre {
-      margin: 0;
-      padding: 18px;
-      border-radius: 14px;
-      background: #0B0F1A;
-      color: #E2E8F0;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.6;
-      overflow-x: auto;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .code-pre { margin: 0; padding: 18px; border-radius: 14px; background: #0B0F1A; color: #E2E8F0; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.08); }
 
     .case-highlights { padding: 28px 28px 54px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
     .hl-item { padding: 18px; border-radius: 16px; background: var(--case-panel, rgba(255,255,255,0.06)); }
@@ -942,14 +666,9 @@
     .hl-item p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--case-muted); }
 
     .next-project-btn {
-      margin: 40px auto 0;
-      padding: 14px 22px;
-      border-radius: 22px;
+      margin: 40px auto 0; padding: 14px 22px; border-radius: 22px;
       background: var(--case-panel, rgba(255,255,255,0.1));
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      transition: transform 180ms ease;
+      display: flex; align-items: center; gap: 18px; transition: transform 180ms ease;
     }
     .next-project-btn:hover { transform: translateY(-3px); }
     .next-thumb { width: 78px; height: 50px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
@@ -957,41 +676,17 @@
     .next-label { font-family: var(--font-pixel); font-size: 11px; color: var(--case-accent); text-align: left; }
     .next-title { font-size: 1.15rem; font-weight: 800; text-align: left; }
 
-    /* Toast */
     .egg-toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translate(-50%, 16px);
-      z-index: 120;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--surface-solid);
-      border: 1px solid var(--crimson);
-      color: var(--ink);
-      font-family: var(--font-pixel);
-      font-size: 11.5px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 220ms ease, transform 220ms ease;
+      position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 16px); z-index: 120;
+      padding: 10px 18px; border-radius: 999px; background: var(--surface-solid);
+      border: 1px solid var(--crimson); color: var(--ink);
+      font-family: var(--font-pixel); font-size: 11.5px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+      opacity: 0; pointer-events: none; transition: opacity 220ms ease, transform 220ms ease;
     }
     .egg-toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
-    /* Floating music notes when speaker plays */
-    .music-notes {
-      position: fixed;
-      right: 16%;
-      bottom: 34%;
-      pointer-events: none;
-      z-index: 15;
-    }
-    .music-note {
-      position: absolute;
-      font-size: 20px;
-      font-weight: 800;
-      animation: floatNote 2.1s ease-out forwards;
-    }
+    .music-notes { position: fixed; right: 16%; bottom: 34%; pointer-events: none; z-index: 15; }
+    .music-note { position: absolute; font-size: 20px; font-weight: 800; animation: floatNote 2.1s ease-out forwards; }
     @keyframes floatNote {
       0% { opacity: 0; transform: translate(0, 0) scale(0.7) rotate(-10deg); }
       20% { opacity: 1; }
@@ -1000,6 +695,8 @@
 
     @media (max-width: 960px) {
       .hero-section { grid-template-columns: 1fr; align-items: start; padding: 96px 24px 40vh; }
+      .biome-header { flex-direction: column; gap: 12px; }
+      .chapter-stage { min-height: 260px; }
       .skills-bench { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .projects-grid { grid-template-columns: 1fr; }
       .contact-section { grid-template-columns: 1fr; padding-bottom: 32vh; }
@@ -1010,9 +707,10 @@
       .topbar { padding: 14px 16px; grid-template-columns: auto 1fr auto; gap: 8px; }
       .nav-pill a { padding: 7px 11px; font-size: 11px; }
       .cta-pill { display: none; }
-      .skills-bench { grid-template-columns: 1fr; }
+      .sidescroll-sticky { padding: 76px 18px 20px; }
+      .walk-progress-bar { width: 70px; }
+      .skills-bench { grid-template-columns: 1fr; margin: 24px 18px 0; }
       .projects-section { padding: 96px 20px 80px; }
-      .journey-section { padding: 80px 20px 100px; }
       .contact-section { padding: 60px 20px 28vh; }
       .footer { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 16px 20px 36px; }
       .footer-right { justify-self: center; }
@@ -1020,11 +718,8 @@
   </style>
 </head>
 <body>
-  <!-- Unified Persistent Full-Viewport 3D Three.js World -->
   <canvas id="world-canvas"></canvas>
   <div id="music-notes" class="music-notes" aria-hidden="true"></div>
-
-  <!-- Custom Cursor & 3D Interactable Tooltip -->
   <div id="cursor" class="custom-cursor" aria-hidden="true"><span class="cursor-arrow">→</span></div>
   <div id="object-tooltip" class="object-tooltip" aria-hidden="true"></div>
 
@@ -1038,7 +733,7 @@
     </nav>
     <div class="topbar-right">
       <a href="mailto:nijammohd12@gmail.com" class="cta-pill" data-cursor="pointer">GET IN TOUCH</a>
-      <button id="lamp-btn" type="button" class="icon-pill" aria-label="Toggle Light/Dark Lamp" title="Switch Hallownest Dark / White Palace Light" data-cursor="pointer">
+      <button id="lamp-btn" type="button" class="icon-pill" aria-label="Toggle Lamp Dark/Light Mode" title="Switch Hallownest Dark / White Palace Light" data-cursor="pointer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M9 18h6"></path><path d="M10 22h4"></path>
           <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
@@ -1047,29 +742,25 @@
       <button id="sound-btn" type="button" class="icon-pill" aria-label="Toggle Speaker Sound" title="Toggle ambient soundtrack & UI SFX" data-cursor="pointer">
         <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="22" y1="9" x2="16" y2="15"></line>
-          <line x1="16" y1="9" x2="22" y2="15"></line>
+          <line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line>
         </svg>
         <svg id="sound-icon-on" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- Scrollable Content Layer -->
   <div class="content-layer">
-
-    <!-- SECTION 1: HERO (Desk Scene) -->
+    <!-- SECTION 1: HERO DESK -->
     <section id="hero" class="hero-section">
       <div class="hero-copy">
         <div class="crest-eyebrow">Melaka, Malaysia · Exact</div>
         <h1 class="hero-name">Alnijam<br />Mohd Asari</h1>
         <div id="hero-stamp" class="stamp-badge" aria-label="Software Engineer">SOFTWARE ENGINEER</div>
         <p class="hero-sub">
-          L2 Software Engineer maintaining core .NET financial systems, crafting Cloudflare Workers ERPs, and automating messy workflows. Scroll down to watch me stand up and walk through my journey.
+          L2 Software Engineer maintaining core .NET financial systems, crafting Cloudflare Workers ERPs, and automating messy workflows. Scroll down to watch me stand up and walk side-scrolling through my journey.
         </p>
         <div class="desk-controls-hint">
           <button id="chip-lamp" type="button" class="desk-chip" data-cursor="pointer"><span class="chip-dot"></span>Click 3D Lamp: Dark / Light</button>
@@ -1085,116 +776,129 @@
       </div>
     </section>
 
-    <!-- SECTION 2: STAND-UP & WALKING JOURNEY THROUGH EDUCATION & EXPERIENCE -->
-    <section id="about" class="journey-section">
-      <div id="journey-intro" class="journey-intro">
-        <div class="journey-kicker">THE PATH SO FAR</div>
-        <h2>From University of Malaya to Production Systems</h2>
-        <p>
-          As you scroll, follow along the lantern-lit path through my degree, internships, remote ERP builds, and enterprise .NET engineering at Exact—plus a quiet nod to <em>Hollow Knight: Silksong</em>.
-        </p>
+    <!-- STAND-UP + STEP-BACK + 90° CAMERA PIVOT TRANSITION -->
+    <div id="standup-spacer" class="standup-spacer">
+      <div id="standup-caption" class="standup-caption">
+        <span>STEPPING OUT OF THE DESK</span>
+        <p>Turning toward the cavern road — shifting into a side-scrolling walk through my education and engineering milestones.</p>
       </div>
+    </div>
 
-      <div class="milestones-track">
-        <div class="milestone-row align-right">
-          <article class="milestone-card" data-ms="0">
-            <div class="ms-top">
-              <span class="ms-year">2022 — 2026</span>
-              <span class="ms-type">EDUCATION</span>
-            </div>
-            <h3>B.Sc. Computer Science (Software Engineering)</h3>
-            <div class="ms-org">University of Malaya · Kuala Lumpur</div>
-            <p>
-              Graduated with CGPA 3.49 (Foundation of Physical Science CGPA 3.88; SPM 9A at SMK Seri Tanjong, Melaka). Published SmartGrow IoT in the UM FSKTM Research Newsletter, built Gemini RAG apps, and led legacy maintenance on Sahana Eden.
-            </p>
-            <div class="ms-tags">
-              <span class="ms-tag">CGPA 3.49</span>
-              <span class="ms-tag">Software Maintenance</span>
-              <span class="ms-tag">AI &amp; ML</span>
-              <span class="ms-tag">Arduino IoT</span>
-            </div>
-          </article>
+    <!-- SECTION 2: PINNED 2.5D LEFT-TO-RIGHT SIDE-SCROLLING JOURNEY -->
+    <section id="about" class="sidescroll-section">
+      <div class="sidescroll-sticky">
+        <div class="biome-header">
+          <div class="biome-zone-badge">
+            <span id="biome-sub" class="biome-sub">CHAPTER I · GREENPATH ARCHIVES</span>
+            <h2 id="biome-title" class="biome-title">University of Malaya</h2>
+          </div>
+
+          <div class="chapter-stage">
+            <article class="chapter-card is-active" data-chapter="0">
+              <div class="ch-top">
+                <span class="ch-year">OCT 2022 — FEB 2026</span>
+                <span class="ch-badge">EDUCATION</span>
+              </div>
+              <h3>B.Sc. Computer Science (Software Engineering)</h3>
+              <div class="ch-org">University of Malaya · Kuala Lumpur (CGPA 3.49)</div>
+              <p>
+                Built strong foundations after Physical Science (CGPA 3.88; SPM 9A in Melaka). Published SmartGrow IoT in the UM FSKTM Research Newsletter, led legacy Sahana Eden maintenance, and shipped Gemini RAG apps.
+              </p>
+              <div class="ch-tags">
+                <span class="ch-tag">CGPA 3.49</span>
+                <span class="ch-tag">Legacy Maintenance</span>
+                <span class="ch-tag">Arduino IoT</span>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-chapter="1">
+              <div class="ch-top">
+                <span class="ch-year">JUL 2024 — JAN 2025</span>
+                <span class="ch-badge">INTERNSHIP</span>
+              </div>
+              <h3>Information Technology Intern</h3>
+              <div class="ch-org">WORQ · Kuala Lumpur</div>
+              <p>
+                Engineered 10+ Google Apps Scripts automating cross-department data synchronization—saving 15+ manual hours every week—alongside an internal ERP resource tool and automated executive reporting pipelines.
+              </p>
+              <div class="ch-tags">
+                <span class="ch-tag">Google Apps Script</span>
+                <span class="ch-tag">Internal ERP</span>
+                <span class="ch-tag">-15h/wk Saved</span>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-chapter="2">
+              <div class="ch-top">
+                <span class="ch-year">FEB — JUL 2026</span>
+                <span class="ch-badge">CONTRACT</span>
+              </div>
+              <h3>IT Executive (Remote Contract)</h3>
+              <div class="ch-org">Houzs Century Sdn. Bhd. · Kuala Lumpur</div>
+              <p>
+                Architected Houzs Total ERP on Cloudflare Workers &amp; D1, moving 4 internal teams off spreadsheets. Built custom .NET Web APIs over Cloudflare Tunnels (-25% latency) and deployed n8n WhatsApp workflows (-40% response time).
+              </p>
+              <div class="ch-tags">
+                <span class="ch-tag">React + Hono</span>
+                <span class="ch-tag">Cloudflare Workers/D1</span>
+                <span class="ch-tag">.NET Web API</span>
+                <span class="ch-tag">n8n</span>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-chapter="3">
+              <div class="ch-top">
+                <span class="ch-year">JUL 2026 — PRESENT</span>
+                <span class="ch-badge">CURRENT ROLE</span>
+              </div>
+              <h3>L2 Software Engineer (SBA)</h3>
+              <div class="ch-org">Exact Asia Development Centre · Melaka</div>
+              <p>
+                Maintain and modernize core Financial &amp; Cashflow features in Exact Online. Squashed 30+ critical customer defects within strict SLAs, migrated legacy services to modern .NET, and debugged across Splunk, Azure DevOps, and SSMS.
+              </p>
+              <div class="ch-tags">
+                <span class="ch-tag">C# &amp; .NET</span>
+                <span class="ch-tag">30+ SLA Bugs Fixed</span>
+                <span class="ch-tag">Azure DevOps</span>
+                <span class="ch-tag">Splunk &amp; SSMS</span>
+              </div>
+            </article>
+          </div>
         </div>
 
-        <div class="milestone-row align-left">
-          <article class="milestone-card" data-ms="1">
-            <div class="ms-top">
-              <span class="ms-year">JUL 2024 — JAN 2025</span>
-              <span class="ms-type">INTERNSHIP</span>
-            </div>
-            <h3>Information Technology Intern</h3>
-            <div class="ms-org">WORQ · Kuala Lumpur</div>
-            <p>
-              Engineered 10+ Google Apps Scripts automating cross-department data sync (saving 15+ manual hours every week), shipped an internal ERP resource tool, and built automated executive reporting pipelines.
-            </p>
-            <div class="ms-tags">
-              <span class="ms-tag">Google Apps Script</span>
-              <span class="ms-tag">Internal ERP</span>
-              <span class="ms-tag">-15h/wk Manual Entry</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="milestone-row align-right">
-          <article class="milestone-card" data-ms="2">
-            <div class="ms-top">
-              <span class="ms-year">FEB — JUL 2026</span>
-              <span class="ms-type">CONTRACT</span>
-            </div>
-            <h3>IT Executive (Remote Contract)</h3>
-            <div class="ms-org">Houzs Century Sdn. Bhd. · Kuala Lumpur</div>
-            <p>
-              Architected Houzs Total ERP on Cloudflare Workers &amp; D1, transitioning 4 operational teams off spreadsheets. Built .NET Web APIs over Cloudflare Tunnels (-25% latency) and deployed n8n WhatsApp automations (-40% response time).
-            </p>
-            <div class="ms-tags">
-              <span class="ms-tag">React + Hono</span>
-              <span class="ms-tag">Cloudflare Workers/D1</span>
-              <span class="ms-tag">.NET Web API</span>
-              <span class="ms-tag">n8n</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="milestone-row align-left">
-          <article class="milestone-card" data-ms="3">
-            <div class="ms-top">
-              <span class="ms-year">JUL 2026 — PRESENT</span>
-              <span class="ms-type">CURRENT ROLE</span>
-            </div>
-            <h3>L2 Software Engineer (SBA)</h3>
-            <div class="ms-org">Exact Asia Development Centre · Melaka</div>
-            <p>
-              Maintain and enhance core Financial &amp; Cashflow modules in Exact Online. Resolved 30+ critical customer defects within strict SLAs, migrated legacy services to modern .NET, and accelerated triage across Splunk, Azure DevOps, and SSMS.
-            </p>
-            <div class="ms-tags">
-              <span class="ms-tag">C# &amp; .NET</span>
-              <span class="ms-tag">30+ SLA Bugs Fixed</span>
-              <span class="ms-tag">Azure DevOps</span>
-              <span class="ms-tag">Splunk &amp; SSMS</span>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="skills-bench">
-        <div class="skill-col">
-          <h4>LANGUAGES</h4>
-          <p>C#, Python, TypeScript, JavaScript, Java, C++, SQL, PHP</p>
-        </div>
-        <div class="skill-col">
-          <h4>FRAMEWORKS</h4>
-          <p>.NET, React + Vite, Hono, Node.js, Spring Boot, OSGi, Socket.io, Web2py</p>
-        </div>
-        <div class="skill-col">
-          <h4>CLOUD &amp; OPS</h4>
-          <p>Cloudflare Workers/D1/R2, Azure DevOps, Docker, Splunk, SSMS, GCP, n8n</p>
-        </div>
-        <div class="skill-col">
-          <h4>AI &amp; HARDWARE</h4>
-          <p>Google Gemini (RAG), Scikit-learn, Pandas, Arduino, Embedded C++</p>
+        <div class="walk-hud">
+          <div class="walk-steps">
+            <span class="walk-step is-active" data-wstep="0"><span class="w-dot"></span>01 UM</span>
+            <span class="walk-step" data-wstep="1"><span class="w-dot"></span>02 WORQ</span>
+            <span class="walk-step" data-wstep="2"><span class="w-dot"></span>03 HOUZS</span>
+            <span class="walk-step" data-wstep="3"><span class="w-dot"></span>04 EXACT</span>
+          </div>
+          <div class="walk-progress-bar">
+            <div id="walk-progress-fill" class="walk-progress-fill"></div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Core Stack Bench Strip -->
+    <div class="skills-bench">
+      <div class="skill-col">
+        <h4>LANGUAGES</h4>
+        <p>C#, Python, TypeScript, JavaScript, Java, C++, SQL, PHP</p>
+      </div>
+      <div class="skill-col">
+        <h4>FRAMEWORKS</h4>
+        <p>.NET, React + Vite, Hono, Node.js, Spring Boot, OSGi, Socket.io, Web2py</p>
+      </div>
+      <div class="skill-col">
+        <h4>CLOUD &amp; OPS</h4>
+        <p>Cloudflare Workers/D1/R2, Azure DevOps, Docker, Splunk, SSMS, GCP, n8n</p>
+      </div>
+      <div class="skill-col">
+        <h4>AI &amp; HARDWARE</h4>
+        <p>Google Gemini (RAG), Scikit-learn, Pandas, Arduino, Embedded C++</p>
+      </div>
+    </div>
 
     <!-- SECTION 3: PROJECTS -->
     <section id="projects" class="projects-section">
@@ -1228,7 +932,7 @@
       <button id="back-top" type="button" class="back-top" aria-label="Back to top" data-cursor="pointer">↑</button>
       <div class="footer-right">
         <span>Melaka, Malaysia</span>
-        <span>Hallownest Edition · Three.js</span>
+        <span>Hallownest 2.5D · Three.js</span>
       </div>
     </footer>
   </div>
@@ -1249,7 +953,7 @@
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     // =========================================================================
-    // 1. REAL PROJECTS (ALL 15 REAL IMGUR SCREENSHOTS + 2 VIDEOS + CODE SNIPPETS)
+    // 1. REAL PROJECTS (ALL 15 IMGUR SCREENSHOTS + 2 MP4 DEMOS + CODE SNIPPETS)
     // =========================================================================
     const PROJECTS = [
       {
@@ -1267,21 +971,11 @@
         summary1: 'Full-stack MERN web platform built to automate Scheme of Work (SoW) aligned 60-minute lesson plans for Malaysian teachers using Google Gemini with Retrieval-Augmented Generation.',
         summary2: 'Features real-time Socket.io status notifications during generation, token-gated school onboarding, and teacher lesson-pattern analytics so generated plans adapt to each educator.',
         images: [
-          'https://i.imgur.com/YrrwbNc.png',
-          'https://i.imgur.com/3eJZeE7.png',
-          'https://i.imgur.com/fRYdYzB.png',
-          'https://i.imgur.com/k3B6QaQ.png',
-          'https://i.imgur.com/cPxqTMM.png',
-          'https://i.imgur.com/khyJk8L.png',
-          'https://i.imgur.com/OgAGPjQ.png',
-          'https://i.imgur.com/ZAvsMTD.png',
-          'https://i.imgur.com/paDNNG9.png',
-          'https://i.imgur.com/gKJvMHg.png',
-          'https://i.imgur.com/X5hXLvf.png',
-          'https://i.imgur.com/FL1YXbX.png',
-          'https://i.imgur.com/JVK22Ka.png',
-          'https://i.imgur.com/86Hge3G.png',
-          'https://i.imgur.com/qsaZh1H.png'
+          'https://i.imgur.com/YrrwbNc.png', 'https://i.imgur.com/3eJZeE7.png', 'https://i.imgur.com/fRYdYzB.png',
+          'https://i.imgur.com/k3B6QaQ.png', 'https://i.imgur.com/cPxqTMM.png', 'https://i.imgur.com/khyJk8L.png',
+          'https://i.imgur.com/OgAGPjQ.png', 'https://i.imgur.com/ZAvsMTD.png', 'https://i.imgur.com/paDNNG9.png',
+          'https://i.imgur.com/gKJvMHg.png', 'https://i.imgur.com/X5hXLvf.png', 'https://i.imgur.com/FL1YXbX.png',
+          'https://i.imgur.com/JVK22Ka.png', 'https://i.imgur.com/86Hge3G.png', 'https://i.imgur.com/qsaZh1H.png'
         ],
         videos: [
           { url: 'https://i.imgur.com/0ILvBdq.mp4', caption: 'Real-time Generation UI (Socket.io)' },
@@ -1335,8 +1029,7 @@
         ],
         summary1: 'Architected an end-to-end industrial ERP web application for Houzs Century to replace fragmented spreadsheets across 4 internal operational and manufacturing teams.',
         summary2: 'Combines Sales Orders, Purchase Orders, Quality Management, Project Tracking, and automatic shortest-trip routing to maximize revenue per delivery run—backed by a Worker-hosted AutoCount accounting microservice.',
-        images: [],
-        videos: [],
+        images: [], videos: [],
         codeSnippet: {
           title: 'Cloudflare Worker Edge API + AutoCount Sync',
           lang: 'TYPESCRIPT',
@@ -1403,8 +1096,7 @@
         ],
         summary1: 'Modernized a tightly coupled legacy flight management monolith using Component-Based Software Development principles.',
         summary2: 'Decomposed core flight scheduling and booking domains into dynamic OSGi bundles wired with Spring Framework, then containerized the full stack with Docker.',
-        images: [],
-        videos: [],
+        images: [], videos: [],
         codeSnippet: {
           title: 'OSGi Service Component Refactor',
           lang: 'JAVA',
@@ -1463,8 +1155,7 @@ public class FlightService implements IFlightService {
         ],
         summary1: 'Led the maintenance team stabilizing the open-source Sahana Eden humanitarian disaster management platform built on Web2py.',
         summary2: 'Hunted down stubborn runtime and PDF generation TypeErrors, refactored brittle spaghetti code paths, and overhauled developer documentation.',
-        images: [],
-        videos: [],
+        images: [], videos: [],
         codeSnippet: {
           title: 'Web2py Incident Controller Guard',
           lang: 'PYTHON',
@@ -1515,8 +1206,7 @@ public class FlightService implements IFlightService {
         ],
         summary1: 'SpeakMath pairs a custom syntax-verifying Python parser with an automatic Google Gemini fallback for ambiguous natural-language math expressions.',
         summary2: 'SmartGrow is a modular Arduino & Embedded C++ IoT plant-watering system featured in the University of Malaya FSKTM Research Newsletter (July 2025).',
-        images: [],
-        videos: [],
+        images: [], videos: [],
         codeSnippet: {
           title: 'Hybrid AST Parser + Gemini Fallback (SpeakMath)',
           lang: 'PYTHON',
@@ -1559,7 +1249,7 @@ public class FlightService implements IFlightService {
     ];
 
     // =========================================================================
-    // 2. THEME STATE (CONTROLLED BY INTERACTIVE 3D LAMP!) & AMBIENT AUDIO (SPEAKER!)
+    // 2. THEME STATE (INTERACTIVE 3D LAMP) & AMBIENT AUDIO (INTERACTIVE SPEAKER)
     // =========================================================================
     let isLightMode = false;
     let soundOn = false;
@@ -1568,12 +1258,11 @@ public class FlightService implements IFlightService {
     let noteTimer = null;
     let musicStep = 0;
 
-    // Gentle Hollow Knight / Dirtmouth-inspired minor ambient piano arpeggio
     const AMBIENT_ARPS = [
-      [293.66, 349.23, 440.00, 523.25], // Dm7
-      [220.00, 261.63, 329.63, 440.00], // Am
-      [233.08, 293.66, 349.23, 440.00], // Bbmaj7
-      [220.00, 277.18, 329.63, 440.00]  // A
+      [293.66, 349.23, 440.00, 523.25],
+      [220.00, 261.63, 329.63, 440.00],
+      [233.08, 293.66, 349.23, 440.00],
+      [220.00, 277.18, 329.63, 440.00]
     ];
 
     function ensureAudio() {
@@ -1591,8 +1280,7 @@ public class FlightService implements IFlightService {
       const ctx = ensureAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
+      const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine';
       o.frequency.setValueAtTime(freq, now);
       o.frequency.exponentialRampToValueAtTime(freq * 1.22, now + 0.05);
@@ -1607,8 +1295,7 @@ public class FlightService implements IFlightService {
       const ctx = ensureAudio();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
+      const o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'triangle';
       o.frequency.setValueAtTime(isLightMode ? 480 : 320, now);
       o.frequency.exponentialRampToValueAtTime(isLightMode ? 720 : 210, now + 0.06);
@@ -1627,13 +1314,10 @@ public class FlightService implements IFlightService {
       musicStep += 1;
       const now = ctx.currentTime;
       notes.forEach((freq, i) => {
-        const o = ctx.createOscillator();
-        const f = ctx.createBiquadFilter();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
         o.type = 'triangle';
         o.frequency.setValueAtTime(freq, now + i * 0.28);
-        f.type = 'lowpass';
-        f.frequency.setValueAtTime(1100, now);
+        f.type = 'lowpass'; f.frequency.setValueAtTime(1100, now);
         g.gain.setValueAtTime(0.0001, now + i * 0.28);
         g.gain.exponentialRampToValueAtTime(0.022, now + i * 0.28 + 0.05);
         g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.28 + 1.9);
@@ -1683,13 +1367,9 @@ public class FlightService implements IFlightService {
       btn.classList.toggle('is-on', soundOn);
       document.getElementById('sound-icon-off').style.display = soundOn ? 'none' : 'block';
       document.getElementById('sound-icon-on').style.display = soundOn ? 'block' : 'none';
-      clearInterval(musicTimer);
-      clearInterval(noteTimer);
+      clearInterval(musicTimer); clearInterval(noteTimer);
       if (soundOn) {
-        ensureAudio();
-        playClickSfx(640);
-        playAmbientArp();
-        spawnFloatingNote();
+        ensureAudio(); playClickSfx(640); playAmbientArp(); spawnFloatingNote();
         musicTimer = setInterval(playAmbientArp, 2400);
         noteTimer = setInterval(spawnFloatingNote, 900);
         showToast('SPEAKER ON — HALLOWNEST AMBIENT');
@@ -1704,7 +1384,7 @@ public class FlightService implements IFlightService {
     document.getElementById('chip-speaker').addEventListener('click', toggleSpeakerSound);
 
     // =========================================================================
-    // 3. TEXT-SCRAMBLE REVEAL + CUSTOM CURSOR
+    // 3. SCRAMBLE STAMP & CUSTOM CURSOR
     // =========================================================================
     (function scrambleStamp() {
       const el = document.getElementById('hero-stamp');
@@ -1727,8 +1407,7 @@ public class FlightService implements IFlightService {
     let hovered3DLabel = '';
 
     window.addEventListener('mousemove', (e) => {
-      tx = e.clientX;
-      ty = e.clientY;
+      tx = e.clientX; ty = e.clientY;
       cursorEl.classList.add('is-ready');
     }, { passive: true });
 
@@ -1761,7 +1440,7 @@ public class FlightService implements IFlightService {
     requestAnimationFrame(animateCursor);
 
     // =========================================================================
-    // 4. UNIFIED PERSISTENT 3D WORLD (DESK -> STAND UP -> WALK JOURNEY -> BENCH)
+    // 4. UNIFIED 3D WORLD: DESK -> STAND UP -> STEP BACK -> 90° SIDE-SCROLL +X
     // =========================================================================
     const worldCanvas = document.getElementById('world-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -1769,59 +1448,57 @@ public class FlightService implements IFlightService {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.06;
 
     const scene = new THREE.Scene();
-    const darkBgColor = new THREE.Color('#0B0E17');
+    const darkBgColor = new THREE.Color('#0A0D16');
     const lightBgColor = new THREE.Color('#F4EFE6');
     scene.background = darkBgColor.clone();
-    scene.fog = new THREE.FogExp2('#0B0E17', 0.036);
+    scene.fog = new THREE.FogExp2('#0A0D16', 0.03);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.42;
+    scene.environmentIntensity = 0.45;
 
-    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 120);
-    camera.position.set(4.5, 4.6, 6.9);
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(4.5, 4.5, 6.8);
 
-    // Studio & Atmospheric Lighting (dynamically transitions Dark <-> Light!)
-    const hemiLight = new THREE.HemisphereLight('#8CB4FF', '#1C2236', 0.72);
+    const hemiLight = new THREE.HemisphereLight('#8CB4FF', '#1C2236', 0.78);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#DCEBFF', 0.9);
+    const keyLight = new THREE.DirectionalLight('#DCEBFF', 0.95);
     keyLight.position.set(6, 12, 8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 42;
-    keyLight.shadow.camera.left = -9;
-    keyLight.shadow.camera.right = 9;
-    keyLight.shadow.camera.top = 9;
-    keyLight.shadow.camera.bottom = -9;
+    keyLight.shadow.camera.left = -10;
+    keyLight.shadow.camera.right = 10;
+    keyLight.shadow.camera.top = 10;
+    keyLight.shadow.camera.bottom = -10;
     keyLight.shadow.bias = -0.0004;
     scene.add(keyLight);
+    scene.add(keyLight.target);
 
-    // Real Warm PointLight inside the Interactive 3D Desk Lamp (no cubemap shadow overhead)
-    const deskLampLight = new THREE.PointLight('#FFB966', 4.6, 12, 1.4);
-    deskLampLight.position.set(-1.35, 2.38, -0.58);
+    const deskLampLight = new THREE.PointLight('#FFB966', 4.8, 12, 1.4);
+    deskLampLight.position.set(-0.5, 2.38, -0.58);
     scene.add(deskLampLight);
 
-    // Helpers
+    // Biome accent light that smoothly tracks the Vessel walking left -> right!
+    const biomeLight = new THREE.PointLight('#5EEAD4', 0.0, 14, 1.4);
+    biomeLight.position.set(10, 2.6, 1.5);
+    scene.add(biomeLight);
+
     function clayMat(hex, roughness = 0.7, metalness = 0.05) {
       return new THREE.MeshStandardMaterial({ color: hex, roughness, metalness });
     }
     function roundedRectShape(w, h, r) {
       const s = new THREE.Shape();
       const x = -w / 2, y = -h / 2;
-      s.moveTo(x + r, y);
-      s.lineTo(x + w - r, y);
-      s.quadraticCurveTo(x + w, y, x + w, y + r);
-      s.lineTo(x + w, y + h - r);
-      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      s.lineTo(x + r, y + h);
-      s.quadraticCurveTo(x, y + h, x, y + h - r);
-      s.lineTo(x, y + r);
-      s.quadraticCurveTo(x, y, x + r, y);
+      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
       return s;
     }
     function makeRoundedSlab(w, h, d, r, mat) {
@@ -1833,33 +1510,25 @@ public class FlightService implements IFlightService {
       });
       geom.center();
       const mesh = new THREE.Mesh(geom, mat);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      mesh.castShadow = true; mesh.receiveShadow = true;
       return mesh;
     }
-
     function makeRubikFace(bgHex) {
-      const c = document.createElement('canvas');
-      c.width = 128; c.height = 128;
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
       const g = c.getContext('2d');
       g.fillStyle = '#181B24'; g.fillRect(0, 0, 128, 128);
       for (let r = 0; r < 3; r++) {
         for (let col = 0; col < 3; col++) {
-          g.fillStyle = bgHex;
-          g.beginPath(); g.roundRect(7 + col * 40, 7 + r * 40, 34, 34, 6); g.fill();
+          g.fillStyle = bgHex; g.beginPath(); g.roundRect(7 + col * 40, 7 + r * 40, 34, 34, 6); g.fill();
         }
       }
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
       return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 });
     }
-
     function createAnimatedMonitor(type) {
-      const c = document.createElement('canvas');
-      c.width = 320; c.height = 200;
+      const c = document.createElement('canvas'); c.width = 320; c.height = 200;
       const g = c.getContext('2d');
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
       function redraw(t) {
         g.fillStyle = '#131926'; g.fillRect(0, 0, 320, 200);
         ['#D93B43', '#F0B45A', '#7ED8FF'].forEach((col, i) => {
@@ -1871,9 +1540,7 @@ public class FlightService implements IFlightService {
             g.fillStyle = pal[i % pal.length];
             g.beginPath(); g.roundRect((i % 3) * 16 + 18, 30 + i * 14, 48 + ((i * 43) % 150), 6.5, 3); g.fill();
           }
-          if (Math.floor(t * 2.2) % 2 === 0) {
-            g.fillStyle = '#7ED8FF'; g.fillRect(142, 168, 7, 10);
-          }
+          if (Math.floor(t * 2.2) % 2 === 0) { g.fillStyle = '#7ED8FF'; g.fillRect(142, 168, 7, 10); }
         } else {
           g.fillStyle = '#1D273B'; g.beginPath(); g.roundRect(14, 28, 56, 156, 6); g.fill();
           g.fillStyle = '#D93B43'; g.beginPath(); g.roundRect(82, 28, 102, 56, 8); g.fill();
@@ -1891,22 +1558,21 @@ public class FlightService implements IFlightService {
       return { tex, redraw };
     }
 
-    // Ground Plane
-    const groundMat = clayMat('#111624', 0.92, 0.02);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 120), groundMat);
+    // Ground Plane extending far along +X for the 2.5D side-scrolling road
+    const groundMat = clayMat('#101522', 0.92, 0.02);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 60), groundMat);
     ground.rotation.x = -Math.PI / 2;
-    ground.position.set(0, 0, -20);
+    ground.position.set(34, 0, -4);
     ground.receiveShadow = true;
     scene.add(ground);
 
     // =========================================================================
-    // A. HERO WORKSPACE GROUP (DESK, INTERACTABLE LAMP, SPEAKER, HORNET, CHAIR)
+    // A. HERO DESK WORKSPACE (x = 1.25, z = 0)
     // =========================================================================
     const workspaceGroup = new THREE.Group();
-    workspaceGroup.position.set(1.25, 0, 0); // Positioned on right half of Hero
+    workspaceGroup.position.set(1.25, 0, 0);
     scene.add(workspaceGroup);
 
-    // Hallownest Crimson & Gold Concentric Rug
     const rug1 = makeRoundedSlab(4.9, 3.35, 0.05, 0.3, clayMat('#8F2630', 0.92));
     rug1.rotation.x = -Math.PI / 2; rug1.position.set(-0.15, 0.025, 0.55); workspaceGroup.add(rug1);
     const rug2 = makeRoundedSlab(4.0, 2.45, 0.055, 0.24, clayMat('#D69B4E', 0.92));
@@ -1914,7 +1580,6 @@ public class FlightService implements IFlightService {
     const rug3 = makeRoundedSlab(3.05, 1.62, 0.06, 0.2, clayMat('#B8323B', 0.92));
     rug3.rotation.x = -Math.PI / 2; rug3.position.set(-0.15, 0.038, 0.55); workspaceGroup.add(rug3);
 
-    // Desk Tabletop + Oak Legs
     const deskTop = makeRoundedSlab(4.3, 1.65, 0.12, 0.2, clayMat('#E9E4DB', 0.58));
     deskTop.rotation.x = -Math.PI / 2; deskTop.position.set(0, 1.42, -0.35); workspaceGroup.add(deskTop);
     const woodMat = clayMat('#8F6A4A', 0.78);
@@ -1924,12 +1589,10 @@ public class FlightService implements IFlightService {
       workspaceGroup.add(leg);
     }
 
-    // Animated Dual Monitors
     const monLeft = createAnimatedMonitor('ui');
     const monRight = createAnimatedMonitor('code');
     function makeMonitor(x, z, rotY, tex) {
-      const m = new THREE.Group();
-      m.position.set(x, 2.09, z); m.rotation.y = rotY;
+      const m = new THREE.Group(); m.position.set(x, 2.09, z); m.rotation.y = rotY;
       m.add(makeRoundedSlab(1.52, 0.96, 0.08, 0.11, clayMat('#242A3A', 0.5)));
       const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.82), new THREE.MeshBasicMaterial({ map: tex }));
       scr.position.z = 0.076; m.add(scr);
@@ -1942,14 +1605,13 @@ public class FlightService implements IFlightService {
     workspaceGroup.add(makeMonitor(-0.76, -0.8, 0.2, monLeft.tex));
     workspaceGroup.add(makeMonitor(0.82, -0.8, -0.2, monRight.tex));
 
-    // Keyboard & Mouse
     const kb = makeRoundedSlab(0.98, 0.35, 0.04, 0.05, clayMat('#2C3347', 0.6));
     kb.rotation.x = -Math.PI / 2; kb.position.set(0.04, 1.5, -0.1); workspaceGroup.add(kb);
     const mouse = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.085, 8, 14), clayMat('#D93B43', 0.5));
     mouse.rotation.x = Math.PI / 2; mouse.scale.set(1, 1, 0.6); mouse.position.set(0.76, 1.5, -0.06);
     workspaceGroup.add(mouse);
 
-    // *** INTERACTABLE 3D DESK LAMP (Switches Dark <-> Light Mode!) ***
+    // Interactable 3D Desk Lamp (Dark <-> Light)
     const lampGroup = new THREE.Group();
     lampGroup.position.set(-1.76, 1.48, -0.58);
     lampGroup.rotation.y = 0.55;
@@ -1961,10 +1623,8 @@ public class FlightService implements IFlightService {
     lampJoint.position.set(-0.16, 0.63, 0); lampGroup.add(lampJoint);
     const lampStem2 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.54, 14), clayMat('#D69B4E', 0.35, 0.55));
     lampStem2.position.set(0.04, 0.82, 0); lampStem2.rotation.z = -0.78; lampStem2.castShadow = true; lampGroup.add(lampStem2);
-
     const lampHeadGroup = new THREE.Group();
-    lampHeadGroup.position.set(0.24, 0.96, 0);
-    lampHeadGroup.rotation.z = -0.52;
+    lampHeadGroup.position.set(0.24, 0.96, 0); lampHeadGroup.rotation.z = -0.52;
     const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.32, 24, 1, false), clayMat('#D93B43', 0.48, 0.15));
     lampShade.position.y = -0.04; lampShade.castShadow = true; lampHeadGroup.add(lampShade);
     const lampBulbMat = new THREE.MeshStandardMaterial({ color: '#FFF3CC', emissive: '#FFBE66', emissiveIntensity: 2.2, roughness: 0.2 });
@@ -1973,10 +1633,9 @@ public class FlightService implements IFlightService {
     lampGroup.add(lampHeadGroup);
     workspaceGroup.add(lampGroup);
 
-    // *** INTERACTABLE 3D DESK SPEAKER (Toggles Ambient Music + Bouncing Woofer!) ***
+    // Interactable 3D Desk Speaker (Sound ON/OFF)
     const speakerGroup = new THREE.Group();
-    speakerGroup.position.set(1.74, 1.72, -0.14);
-    speakerGroup.rotation.y = 0.45;
+    speakerGroup.position.set(1.74, 1.72, -0.14); speakerGroup.rotation.y = 0.45;
     speakerGroup.add(makeRoundedSlab(0.36, 0.48, 0.3, 0.06, clayMat('#D69B4E', 0.55)));
     const spFace = makeRoundedSlab(0.27, 0.39, 0.03, 0.04, clayMat('#222838', 0.6));
     spFace.position.z = 0.155; speakerGroup.add(spFace);
@@ -1988,39 +1647,32 @@ public class FlightService implements IFlightService {
     tweeter.position.set(0, 0.11, 0.17); speakerGroup.add(tweeter);
     workspaceGroup.add(speakerGroup);
 
-    // *** INTERACTABLE MINIATURE HORNET FIGURINE (Click -> SHAW!) ***
+    // Miniature Hornet Desk Figurine
     const hornetGroup = new THREE.Group();
-    hornetGroup.position.set(-1.38, 1.48, 0.12);
-    hornetGroup.rotation.y = 0.48;
+    hornetGroup.position.set(-1.38, 1.48, 0.12); hornetGroup.rotation.y = 0.48;
     const hCloak = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.35, 22), clayMat('#D93B43', 0.65));
     hCloak.position.y = 0.175; hCloak.castShadow = true; hornetGroup.add(hCloak);
     const hHead = new THREE.Mesh(new THREE.SphereGeometry(0.125, 20, 18), clayMat('#F4EFE6', 0.48));
     hHead.position.y = 0.38; hHead.scale.set(0.95, 1.05, 0.9); hHead.castShadow = true; hornetGroup.add(hHead);
     for (const sx of [-0.06, 0.06]) {
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(sx, 0.44, 0),
-        new THREE.Vector3(sx * 1.48, 0.55, 0),
-        new THREE.Vector3(sx * 1.15, 0.65, 0.02)
-      ]);
+      const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(sx, 0.44, 0), new THREE.Vector3(sx * 1.48, 0.55, 0), new THREE.Vector3(sx * 1.15, 0.65, 0.02)]);
       hornetGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.026, 10, false), clayMat('#F4EFE6', 0.48)));
     }
     for (const ex of [-0.045, 0.045]) {
       const eye = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), clayMat('#11131A', 0.2));
       eye.position.set(ex, 0.37, 0.105); eye.scale.set(0.85, 1.25, 0.7); hornetGroup.add(eye);
     }
-    const needle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.015, 0.56, 10), clayMat('#CBD5E1', 0.3, 0.7));
-    needle.position.set(0.16, 0.26, -0.02); needle.rotation.z = -0.22; hornetGroup.add(needle);
+    const hNeedle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.015, 0.56, 10), clayMat('#CBD5E1', 0.3, 0.7));
+    hNeedle.position.set(0.16, 0.26, -0.02); hNeedle.rotation.z = -0.22; hornetGroup.add(hNeedle);
     workspaceGroup.add(hornetGroup);
 
-    // Rubik's Cube
+    // Rubik's Cube, Corkboard, Shelf, Plant, Chair
     const rubik = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), [
       makeRubikFace('#3B82F6'), makeRubikFace('#F0B45A'), makeRubikFace('#EDE9E0'),
       makeRubikFace('#FACC15'), makeRubikFace('#D93B43'), makeRubikFace('#34D399')
     ]);
-    rubik.position.set(1.26, 1.6, -0.06); rubik.rotation.y = 0.42; rubik.castShadow = true;
-    workspaceGroup.add(rubik);
+    rubik.position.set(1.26, 1.6, -0.06); rubik.rotation.y = 0.42; rubik.castShadow = true; workspaceGroup.add(rubik);
 
-    // Corkboard + Floating Shelf + Plant (cozy Hollow Knight studio props)
     const cork = makeRoundedSlab(2.1, 1.28, 0.08, 0.12, clayMat('#352B26', 0.9));
     cork.position.set(0.75, 3.22, -1.36); workspaceGroup.add(cork);
     const n1 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.54, 0.02), clayMat('#7ED8FF', 0.8));
@@ -2035,7 +1687,6 @@ public class FlightService implements IFlightService {
     const bk2 = makeRoundedSlab(0.18, 0.55, 0.32, 0.03, clayMat('#D93B43', 0.7));
     bk2.position.set(-1.48, 3.48, -1.18); workspaceGroup.add(bk2);
 
-    // Desk Chair (slides slightly back when Alnijam stands up!)
     const chairGroup = new THREE.Group();
     chairGroup.position.set(-0.04, 0, 0.68);
     workspaceGroup.add(chairGroup);
@@ -2052,7 +1703,6 @@ public class FlightService implements IFlightService {
       chairGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.032, 10, false), chromeMat));
     }
 
-    // Lush Potted Plant on Right Floor
     const plantGroup = new THREE.Group();
     plantGroup.position.set(2.45, 0, 0.8);
     workspaceGroup.add(plantGroup);
@@ -2069,97 +1719,135 @@ public class FlightService implements IFlightService {
     }
 
     // =========================================================================
-    // B. ARTICULATED CLAY ALNIJAM CHARACTER (SITTING -> STANDING -> WALKING!)
+    // B. HOLLOW KNIGHT VESSEL-HOODIE HERO AVATAR!
+    //    Iconic pale sculpted Vessel mask + curved horns + obsidian eyes
+    //    + Nijam's black hoodie & drawstring + Hornet crimson flowing scarf
+    //    + gleaming dev Nail blade on back!
     // =========================================================================
     const actor = new THREE.Group();
-    // Starts seated at the desk chair (world coords: workspaceGroup.x - 0.04 = 1.21, z = 0.68)
     actor.position.set(1.21, 0, 0.68);
     scene.add(actor);
 
-    const skinM = clayMat('#D8A37D', 0.72);
-    const shirtM = clayMat('#222735', 0.82);
-    const scarfM = clayMat('#D93B43', 0.68); // Hornet Crimson Scarf!
-    const pantsM = clayMat('#171A24', 0.86);
-    const hairM = clayMat('#1E1917', 0.84);
-    const shoeM = clayMat('#343A4A', 0.72);
-    const soleM = clayMat('#EDE9E0', 0.6);
+    const maskBoneM = clayMat('#F2EDE2', 0.48, 0.05);
+    const voidEyeM = new THREE.MeshStandardMaterial({ color: '#07090F', roughness: 0.15, metalness: 0.2 });
+    const hoodieM = clayMat('#1E222E', 0.85);
+    const hoodTrimM = clayMat('#2B3142', 0.78);
+    const crimsonM = clayMat('#D93B43', 0.62);
+    const lanyardM = clayMat('#F0B45A', 0.55);
+    const legDarkM = clayMat('#12151E', 0.88);
+    const bootM = clayMat('#292E3D', 0.72);
+    const soleM = clayMat('#EDE9E0', 0.55);
+    const nailSteelM = clayMat('#CBD5E1', 0.24, 0.78);
 
-    // Pelvis / Root pivot so we can raise hips smoothly from seated to standing!
     const hips = new THREE.Group();
-    hips.position.y = 0.96;
+    hips.position.y = 0.84;
     actor.add(hips);
 
-    // Upper body
     const upperBody = new THREE.Group();
     hips.add(upperBody);
 
-    const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.44, 14, 22), shirtM);
-    torso.position.y = 0.46; torso.scale.set(1.06, 1, 0.86); torso.castShadow = true;
-    upperBody.add(torso);
+    // Black Hoodie Torso (slightly tapered silhouette)
+    const hoodieBody = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.58, 22), hoodieM);
+    hoodieBody.position.y = 0.42; hoodieBody.scale.set(1.06, 1, 0.86); hoodieBody.castShadow = true;
+    upperBody.add(hoodieBody);
 
-    // Silksong Crimson Scarf wrapped around collar + fluttering tail
-    const scarfRing = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.075, 12, 24), scarfM);
-    scarfRing.rotation.x = Math.PI / 2; scarfRing.position.set(0, 0.76, 0.02); scarfRing.castShadow = true;
-    upperBody.add(scarfRing);
+    // Front Kangaroo Hoodie Pocket + Gold Lanyard Trim (nod to Nijam's photo!)
+    const pocket = makeRoundedSlab(0.36, 0.2, 0.06, 0.06, hoodTrimM);
+    pocket.position.set(0, 0.25, -0.25); upperBody.add(pocket);
+    const lanyard = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 20, Math.PI * 1.15), lanyardM);
+    lanyard.rotation.x = 1.15; lanyard.rotation.z = 2.6; lanyard.position.set(0, 0.58, -0.2);
+    upperBody.add(lanyard);
 
-    const scarfTail = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.42, 8, 12), scarfM);
-    scarfTail.position.set(0.14, 0.56, 0.25); scarfTail.rotation.x = 0.45; scarfTail.rotation.z = -0.18; scarfTail.castShadow = true;
+    // Fallen-Back Black Hoodie Hood behind neck
+    const hoodBack = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.095, 12, 24, Math.PI * 1.3), hoodTrimM);
+    hoodBack.rotation.x = 1.35; hoodBack.rotation.z = -0.5; hoodBack.position.set(0, 0.74, 0.14);
+    upperBody.add(hoodBack);
+
+    // Hornet Crimson Scarf Collar + Flowing Scarf Tail
+    const scarfCollar = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.078, 12, 26), crimsonM);
+    scarfCollar.rotation.x = Math.PI / 2; scarfCollar.position.set(0, 0.74, 0); scarfCollar.castShadow = true;
+    upperBody.add(scarfCollar);
+
+    const scarfTail = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.62, 14), crimsonM);
+    scarfTail.position.set(0.12, 0.54, 0.34); scarfTail.rotation.x = -1.95; scarfTail.rotation.z = -0.18; scarfTail.castShadow = true;
     upperBody.add(scarfTail);
 
-    // Head + Sculpted Layered Hair + Ears
+    // Gleaming Developer Nail Blade Slung Diagonally Across Back!
+    const nailGroup = new THREE.Group();
+    nailGroup.position.set(-0.08, 0.62, 0.31);
+    nailGroup.rotation.z = -0.55;
+    const blade = new THREE.Mesh(new THREE.ConeGeometry(0.068, 1.08, 6), nailSteelM);
+    blade.scale.set(1, 1, 0.35); blade.position.y = 0.14; blade.castShadow = true; nailGroup.add(blade);
+    const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.24, 10), clayMat('#D69B4E', 0.45, 0.4));
+    hilt.position.y = -0.45; nailGroup.add(hilt);
+    upperBody.add(nailGroup);
+
+    // *** ICONIC HOLLOW KNIGHT VESSEL MASK HEAD ***
     const headPivot = new THREE.Group();
-    headPivot.position.set(0, 1.14, 0);
+    headPivot.position.set(0, 1.15, 0);
     upperBody.add(headPivot);
 
-    const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 26, 22), skinM);
-    headMesh.scale.set(1, 0.96, 0.98); headMesh.castShadow = true; headPivot.add(headMesh);
-    for (const sx of [-0.35, 0.35]) {
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), skinM);
-      ear.position.set(sx, -0.02, 0.02); ear.scale.set(0.65, 1, 0.85); headPivot.add(ear);
-    }
-    const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.395, 26, 20, 0, Math.PI * 2, 0, Math.PI * 0.63), hairM);
-    hairCap.position.set(0, 0.04, 0.03); hairCap.rotation.x = -0.22; hairCap.castShadow = true; headPivot.add(hairCap);
-    const tuft1 = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 14), hairM);
-    tuft1.position.set(-0.13, 0.22, -0.13); tuft1.scale.set(1.2, 0.8, 1.15); headPivot.add(tuft1);
-    const tuft2 = new THREE.Mesh(new THREE.SphereGeometry(0.19, 16, 14), hairM);
-    tuft2.position.set(0.15, 0.2, -0.15); tuft2.scale.set(1.15, 0.78, 1.05); headPivot.add(tuft2);
+    // Rounded-rectangular slightly tapered bone Vessel Mask
+    const maskShell = makeRoundedSlab(0.76, 0.74, 0.56, 0.26, maskBoneM);
+    maskShell.castShadow = true;
+    headPivot.add(maskShell);
 
-    // Articulated Arms (Pivot at shoulders)
+    // Signature Sweeping Curved Vessel Horns! (Left & Right)
+    for (const side of [-1, 1]) {
+      const hornCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.24, 0.32, 0.0),
+        new THREE.Vector3(side * 0.36, 0.56, 0.0),
+        new THREE.Vector3(side * 0.28, 0.76, 0.02),
+        new THREE.Vector3(side * 0.16, 0.86, 0.04)
+      ]);
+      const horn = new THREE.Mesh(new THREE.TubeGeometry(hornCurve, 18, 0.075, 12, false), maskBoneM);
+      horn.castShadow = true;
+      headPivot.add(horn);
+
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.18, 12), maskBoneM);
+      tip.position.set(side * 0.12, 0.91, 0.045);
+      tip.rotation.z = side * 0.65;
+      headPivot.add(tip);
+    }
+
+    // Deep-set Dark Void Eye Sockets (on -Z front face since character faces -Z at desk, then turns +X!)
+    for (const ex of [-0.155, 0.155]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), voidEyeM);
+      eye.position.set(ex, -0.05, -0.275);
+      eye.scale.set(0.82, 1.24, 0.42);
+      eye.rotation.z = ex < 0 ? 0.14 : -0.14;
+      headPivot.add(eye);
+    }
+
+    // Articulated Hoodie Arms + Pale Mask-Glove Hands
     function createArm(side) {
       const pivot = new THREE.Group();
-      pivot.position.set(side * 0.37, 0.68, 0.02);
-      const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.125, 0.22, 14), shirtM);
-      sleeve.position.y = -0.1; sleeve.castShadow = true; pivot.add(sleeve);
-      const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.34, 10, 14), skinM);
-      arm.position.y = -0.34; arm.castShadow = true; pivot.add(arm);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), skinM);
-      hand.position.y = -0.54; pivot.add(hand);
+      pivot.position.set(side * 0.38, 0.66, 0);
+      const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.28, 10, 14), hoodieM);
+      sleeve.position.y = -0.18; sleeve.castShadow = true; pivot.add(sleeve);
+      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 10), maskBoneM);
+      hand.position.y = -0.4; pivot.add(hand);
       return pivot;
     }
     const leftArm = createArm(-1);
     const rightArm = createArm(1);
     upperBody.add(leftArm, rightArm);
 
-    // Articulated Legs (Hip Pivot + Knee Pivot so sitting -> standing -> walking is 100% real!)
+    // Articulated Compact Vessel Legs & Boots
     function createLeg(side) {
       const hip = new THREE.Group();
-      hip.position.set(side * 0.15, 0, 0);
-      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.105, 0.34, 10, 14), pantsM);
-      thigh.position.y = -0.2; thigh.castShadow = true; hip.add(thigh);
-
+      hip.position.set(side * 0.14, 0.04, 0);
+      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.28, 10, 14), legDarkM);
+      thigh.position.y = -0.18; thigh.castShadow = true; hip.add(thigh);
       const knee = new THREE.Group();
-      knee.position.set(0, -0.42, 0);
+      knee.position.set(0, -0.36, 0);
       hip.add(knee);
-
-      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.36, 10, 14), pantsM);
-      shin.position.y = -0.2; shin.castShadow = true; knee.add(shin);
-
-      const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.15, 10, 14), shoeM);
-      shoe.position.set(0, -0.44, -0.06); shoe.rotation.x = Math.PI / 2; shoe.castShadow = true; knee.add(shoe);
-
-      const sole = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.05, 0.34), soleM);
-      sole.position.set(0, -0.51, -0.06); knee.add(sole);
-
+      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.082, 0.28, 10, 14), legDarkM);
+      shin.position.y = -0.18; shin.castShadow = true; knee.add(shin);
+      const boot = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.14, 10, 14), bootM);
+      boot.position.set(0, -0.38, -0.05); boot.rotation.x = Math.PI / 2; boot.castShadow = true; knee.add(boot);
+      const sole = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.045, 0.3), soleM);
+      sole.position.set(0, -0.44, -0.05); knee.add(sole);
       return { hip, knee };
     }
     const leftLeg = createLeg(-1);
@@ -2167,101 +1855,131 @@ public class FlightService implements IFlightService {
     hips.add(leftLeg.hip, rightLeg.hip);
 
     // =========================================================================
-    // C. HALLOWNEST LANTERN WALKWAY (4 EXPERIENCE / EDUCATION MILESTONES + BENCH)
+    // C. 2.5D SIDE-SCROLLING LEFT-TO-RIGHT BIOME WORLD (x = 7 -> x = 62)
     // =========================================================================
-    const walkwayGroup = new THREE.Group();
-    scene.add(walkwayGroup);
+    const sideWorldGroup = new THREE.Group();
+    scene.add(sideWorldGroup);
 
-    // Cobblestone / Soul Path running from z = -2.5 to z = -28
-    const stoneMat = clayMat('#1E263B', 0.85);
-    for (let i = 0; i < 24; i++) {
-      const slab = makeRoundedSlab(1.8 + (i % 2) * 0.25, 0.72, 0.08, 0.16, stoneMat);
-      slab.rotation.x = -Math.PI / 2;
-      slab.position.set((i % 2 === 0 ? -0.15 : 0.15), 0.04, -2.5 - i * 1.15);
-      walkwayGroup.add(slab);
+    // Stone walkway path running left -> right (+X) at z = 2.0
+    const pathMat = clayMat('#1E2538', 0.88);
+    for (let i = 0; i < 48; i++) {
+      const stone = makeRoundedSlab(1.22, 1.55, 0.09, 0.14, pathMat);
+      stone.rotation.x = -Math.PI / 2;
+      stone.position.set(4.5 + i * 1.28, 0.045, 2.0 + (i % 2 === 0 ? -0.06 : 0.06));
+      sideWorldGroup.add(stone);
     }
 
-    // 4 Hollow Knight-Style Glowing Lantern Waypoints along the Walk Path!
-    const MILESTONE_Z = [-7.5, -13.5, -19.5, -25.5];
-    const lanterns = [];
+    // Multi-layer 2.5D Parallax Silhouettes (Far Pillars, Mid Cavern Arches, Foreground Foliage)
+    const farArchMat = clayMat('#141B2D', 0.95);
+    const midPillarMat = clayMat('#1B243B', 0.88);
+    for (let i = 0; i < 12; i++) {
+      const fx = 6 + i * 5.2;
+      const farPillar = makeRoundedSlab(1.3, 8.5 + (i % 3) * 1.8, 0.6, 0.25, farArchMat);
+      farPillar.position.set(fx, 4.0, -5.8 - (i % 2) * 1.5);
+      sideWorldGroup.add(farPillar);
 
-    MILESTONE_Z.forEach((zPos, idx) => {
-      const side = idx % 2 === 0 ? -1.85 : 1.85;
+      if (i % 2 === 0) {
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.34, 10, 24, Math.PI), midPillarMat);
+        arch.position.set(fx + 1.8, 2.8, -2.1);
+        sideWorldGroup.add(arch);
+      }
+    }
+
+    // 4 Biome Waypoint Landmarks along +X (matching Chapters 0..3!)
+    const BIOMES = [
+      { x: 11.5, accent: '#5EEAD4', sub: 'CHAPTER I · GREENPATH ARCHIVES', title: 'University of Malaya' },
+      { x: 24.5, accent: '#60A5FA', sub: 'CHAPTER II · CITY OF TEARS', title: 'WORQ · KL' },
+      { x: 37.5, accent: '#F59E0B', sub: 'CHAPTER III · EDGE WEAVERWORKS', title: 'Houzs Century' },
+      { x: 50.5, accent: '#D93B43', sub: 'CHAPTER IV · CITADEL CORE', title: 'Exact Asia Dev Centre' }
+    ];
+
+    const biomeLanterns = [];
+    BIOMES.forEach((b, idx) => {
       const lg = new THREE.Group();
-      lg.position.set(side, 0, zPos);
+      lg.position.set(b.x, 0, 0.85);
 
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, 2.35, 12), clayMat('#2B344D', 0.6, 0.3));
-      post.position.y = 1.17; post.castShadow = true; lg.add(post);
+      // Ornate Hallownest Signpost / Lantern
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 2.65, 12), clayMat('#2B344D', 0.6, 0.35));
+      post.position.y = 1.32; post.castShadow = true; lg.add(post);
+      const arm = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.035, 8, 16, Math.PI), clayMat('#2B344D', 0.6, 0.35));
+      arm.position.set(0.28, 2.62, 0); lg.add(arm);
 
-      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.032, 8, 16, Math.PI), clayMat('#2B344D', 0.6, 0.3));
-      hook.position.set(-Math.sign(side) * 0.22, 2.32, 0); lg.add(hook);
+      const orbMat = new THREE.MeshStandardMaterial({ color: b.accent, emissive: b.accent, emissiveIntensity: 0.6, roughness: 0.2 });
+      const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 1), orbMat);
+      orb.position.set(0.56, 2.34, 0); lg.add(orb);
 
-      const orbMat = new THREE.MeshStandardMaterial({
-        color: '#AEE4FF',
-        emissive: '#7ED8FF',
-        emissiveIntensity: 0.35,
-        roughness: 0.2
-      });
-      const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 1), orbMat);
-      orb.position.set(-Math.sign(side) * 0.42, 2.1, 0); lg.add(orb);
+      // Biome-specific 3D sculptural props behind the path!
+      if (idx === 0) {
+        // Greenpath glowing moss bushes
+        for (let k = -1; k <= 1; k += 2) {
+          const bush = new THREE.Mesh(new THREE.SphereGeometry(0.58, 14, 12), clayMat('#2B6E5B', 0.8));
+          bush.scale.set(1.2, 0.85, 0.9); bush.position.set(k * 1.4, 0.38, -0.4); lg.add(bush);
+        }
+      } else if (idx === 1) {
+        // City of Tears blue tall crystal spires
+        for (let k = 0; k < 3; k++) {
+          const spire = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.4 + k * 0.45, 5), clayMat('#264A7A', 0.35, 0.2));
+          spire.position.set(-1.3 + k * 1.2, 0.7, -0.6); lg.add(spire);
+        }
+      } else if (idx === 2) {
+        // Houzs Century golden gear/edge cubes
+        const cube = makeRoundedSlab(0.82, 0.82, 0.82, 0.12, clayMat('#C47F1C', 0.5, 0.25));
+        cube.position.set(-1.4, 0.75, -0.4); cube.rotation.set(0.4, 0.6, 0.2); lg.add(cube);
+      } else {
+        // Exact Citadel crimson banner pillars
+        for (const sx of [-1.4, 1.4]) {
+          const ban = makeRoundedSlab(0.55, 1.9, 0.08, 0.08, clayMat('#9E242B', 0.7));
+          ban.position.set(sx, 1.4, -0.5); lg.add(ban);
+        }
+      }
 
-      walkwayGroup.add(lg);
-      lanterns.push({ group: lg, orb, orbMat, z: zPos, x: side - Math.sign(side) * 0.42 });
+      sideWorldGroup.add(lg);
+      biomeLanterns.push({ orb, orbMat, x: b.x, color: new THREE.Color(b.accent) });
     });
 
-    const activeLanternLight = new THREE.PointLight('#7ED8FF', 0.5, 9, 1.5);
-    activeLanternLight.position.set(-1.4, 2.05, -7.5);
-    scene.add(activeLanternLight);
-
-    // Hollow Knight-Inspired Iron Bench + Floating Crimson-Sealed Envelopes at Contact End (z = -31.5)
+    // Contact Iron Bench at end of path (x = 59.5, z = 2.0)
     const benchGroup = new THREE.Group();
-    benchGroup.position.set(1.1, 0, -31.5);
-    benchGroup.rotation.y = -0.35;
-    walkwayGroup.add(benchGroup);
-
-    const ironMat = clayMat('#2A334A', 0.5, 0.45);
-    const benchSeat = makeRoundedSlab(2.2, 0.68, 0.08, 0.08, ironMat);
-    benchSeat.rotation.x = -Math.PI / 2; benchSeat.position.y = 0.78; benchGroup.add(benchSeat);
-    const benchBack = makeRoundedSlab(2.2, 0.76, 0.07, 0.1, ironMat);
-    benchBack.position.set(0, 1.24, -0.32); benchGroup.add(benchBack);
+    benchGroup.position.set(59.5, 0, 1.75);
+    sideWorldGroup.add(benchGroup);
+    const ironM = clayMat('#2A334A', 0.48, 0.45);
+    const bSeat = makeRoundedSlab(2.2, 0.7, 0.08, 0.08, ironM);
+    bSeat.rotation.x = -Math.PI / 2; bSeat.position.y = 0.78; benchGroup.add(bSeat);
+    const bBack = makeRoundedSlab(2.2, 0.78, 0.07, 0.1, ironM);
+    bBack.position.set(0, 1.24, -0.33); benchGroup.add(bBack);
     for (const sx of [-0.9, 0.9]) {
-      const bLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.78, 12), ironMat);
+      const bLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.78, 12), ironM);
       bLeg.position.set(sx, 0.39, 0); benchGroup.add(bLeg);
     }
-    const benchLight = new THREE.PointLight('#FFB966', 2.4, 9, 1.5);
-    benchLight.position.set(-1.3, 2.2, 0.5);
-    benchGroup.add(benchLight);
 
-    // Floating envelopes around bench
     const floatingEnvelopes = [];
     for (let i = 0; i < 4; i++) {
       const eg = new THREE.Group();
       const ex = (i - 1.5) * 0.95;
-      const ey = 1.65 + (i % 2) * 0.38;
-      const ez = 0.4 + (i % 2 === 0 ? 0.4 : -0.35);
+      const ey = 1.75 + (i % 2) * 0.35;
+      const ez = 0.3 + (i % 2 === 0 ? 0.35 : -0.3);
       eg.position.set(ex, ey, ez);
-      eg.add(makeRoundedSlab(0.62, 0.4, 0.04, 0.04, clayMat('#F4EFE6', 0.6)));
-      const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.03, 14), clayMat('#D93B43', 0.45));
+      eg.add(makeRoundedSlab(0.6, 0.38, 0.04, 0.04, clayMat('#F4EFE6', 0.6)));
+      const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.03, 14), crimsonM);
       seal.rotation.x = Math.PI / 2; seal.position.z = 0.03; eg.add(seal);
       benchGroup.add(eg);
       floatingEnvelopes.push({ mesh: eg, baseY: ey, phase: i * 1.4 });
     }
 
-    // Floating Hallownest Soul Spores / Fireflies throughout the world
-    const sporeCount = 110;
+    // Floating Hallownest Soul Spores across the side-scrolling road
+    const sporeCount = 130;
     const sporeGeom = new THREE.BufferGeometry();
     const sporePos = new Float32Array(sporeCount * 3);
     for (let i = 0; i < sporeCount; i++) {
-      sporePos[i * 3] = (Math.random() - 0.5) * 18;
-      sporePos[i * 3 + 1] = 0.4 + Math.random() * 5.2;
-      sporePos[i * 3 + 2] = 4 - Math.random() * 40;
+      sporePos[i * 3] = -4 + Math.random() * 72;
+      sporePos[i * 3 + 1] = 0.35 + Math.random() * 5.2;
+      sporePos[i * 3 + 2] = -4.5 + Math.random() * 8.5;
     }
     sporeGeom.setAttribute('position', new THREE.BufferAttribute(sporePos, 3));
     const sporeMat = new THREE.PointsMaterial({ color: '#AEE4FF', size: 0.075, transparent: true, opacity: 0.68 });
     scene.add(new THREE.Points(sporeGeom, sporeMat));
 
     // =========================================================================
-    // 5. 3D RAYCASTING FOR LAMP, SPEAKER & HORNET FIGURINE
+    // 5. RAYCASTING FOR DESK LAMP, SPEAKER & HORNET
     // =========================================================================
     const raycaster = new THREE.Raycaster();
     const ptr = new THREE.Vector2();
@@ -2271,7 +1989,7 @@ public class FlightService implements IFlightService {
     let mx = 0, my = 0;
 
     function checkHover3D(clientX, clientY) {
-      if (document.body.classList.contains('case-open') || smoothProgress > 0.16) {
+      if (document.body.classList.contains('case-open') || window.scrollY > window.innerHeight * 0.45) {
         hovered3DLabel = '';
         return null;
       }
@@ -2303,7 +2021,7 @@ public class FlightService implements IFlightService {
     }, { passive: true });
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('a, button, .case-overlay, .topbar, .project-card, .contact-card, .milestone-card')) return;
+      if (e.target.closest('a, button, .case-overlay, .topbar, .project-card, .contact-card, .chapter-card')) return;
       const hit = checkHover3D(e.clientX, e.clientY);
       if (hit === 'lamp') toggleLampTheme(true);
       else if (hit === 'speaker') toggleSpeakerSound();
@@ -2315,57 +2033,83 @@ public class FlightService implements IFlightService {
     });
 
     // =========================================================================
-    // 6. BUTTER-SMOOTH SCROLL CHOREOGRAPHY (SITTING -> STANDING -> WALKING -> BENCH)
+    // 6. SCROLL CHOREOGRAPHY:
+    //    HERO DESK -> STAND UP -> STEP BACK (+Z) -> 90° ORBIT -> 2.5D SIDE-SCROLL (+X) -> BENCH
     // =========================================================================
-    let targetProgress = 0;
-    let smoothProgress = 0;
-    let themeBlend = 0; // 0 = Hallownest Dark, 1 = White Palace Light
-
-    const topbar = document.getElementById('topbar');
+    const standupEl = document.getElementById('standup-spacer');
+    const standupCaption = document.getElementById('standup-caption');
+    const aboutEl = document.getElementById('about');
+    const projectsEl = document.getElementById('projects');
+    const contactEl = document.getElementById('contact');
     const brandCube = document.getElementById('brand-cube');
     const scrollCue = document.getElementById('scroll-cue');
-    const journeyIntro = document.getElementById('journey-intro');
-    const milestoneCards = Array.from(document.querySelectorAll('.milestone-card'));
     const navItems = Array.from(document.querySelectorAll('[data-nav]'));
-    const aboutSec = document.getElementById('about');
-    const projSec = document.getElementById('projects');
-    const contactSec = document.getElementById('contact');
 
-    function updateScrollTargets() {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      targetProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const chapterCards = Array.from(document.querySelectorAll('.chapter-card'));
+    const walkSteps = Array.from(document.querySelectorAll('.walk-step'));
+    const walkFill = document.getElementById('walk-progress-fill');
+    const biomeSubEl = document.getElementById('biome-sub');
+    const biomeTitleEl = document.getElementById('biome-title');
+    const stickyEl = document.querySelector('.sidescroll-sticky');
 
-      scrollCue.classList.toggle('is-hidden', window.scrollY > 40);
-      brandCube.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.5);
+    // Normalized sub-progress state computed directly from real section layout!
+    let standProgress = 0;  // 0..1 while scrolling through standup-spacer
+    let sideProgress = 0;   // 0..1 while pinned inside #about sidescroll-section
+    let contactProgress = 0; // 0..1 approaching #contact bench
+    let activeChapter = 0;
 
-      const introRect = journeyIntro.getBoundingClientRect();
-      journeyIntro.classList.toggle('is-visible', introRect.top < window.innerHeight * 0.85);
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function smoothstep(a, b, x) { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
-      milestoneCards.forEach((card) => {
-        const r = card.getBoundingClientRect();
-        const inBand = r.top < window.innerHeight * 0.78 && r.bottom > window.innerHeight * 0.14;
-        card.classList.toggle('is-active', inBand);
-      });
+    function onScrollLayout() {
+      const sy = window.scrollY;
+      const vh = window.innerHeight;
+      scrollCue.classList.toggle('is-hidden', sy > 40);
+      brandCube.classList.toggle('is-visible', sy > vh * 0.45);
 
-      const aTop = aboutSec.getBoundingClientRect().top;
-      const pTop = projSec.getBoundingClientRect().top;
-      const cTop = contactSec.getBoundingClientRect().top;
+      // 1. Stand-up & Step-back phase: from Hero top (y=120) through end of standup-spacer
+      const standStart = vh * 0.12;
+      const standEnd = aboutEl.offsetTop;
+      standProgress = clamp01((sy - standStart) / Math.max(1, standEnd - standStart));
+      standupCaption.classList.toggle('is-shown', standProgress > 0.18 && standProgress < 0.92);
+
+      // 2. Pinned 2.5D Side-Scroll phase: while scrolling inside #about
+      const sideStart = aboutEl.offsetTop;
+      const sideSpan = Math.max(1, aboutEl.offsetHeight - vh);
+      sideProgress = clamp01((sy - sideStart) / sideSpan);
+
+      // 3. Contact Bench phase: approaching bottom of page
+      const contactStart = projectsEl.offsetTop + projectsEl.offsetHeight * 0.55;
+      const contactSpan = Math.max(1, (document.documentElement.scrollHeight - vh) - contactStart);
+      contactProgress = clamp01((sy - contactStart) / contactSpan);
+
+      // Update active Experience/Education chapter based on sideProgress
+      const chIdx = Math.min(3, Math.floor(sideProgress * 3.999));
+      if (chIdx !== activeChapter || true) {
+        activeChapter = chIdx;
+        chapterCards.forEach((c, i) => c.classList.toggle('is-active', i === chIdx));
+        walkSteps.forEach((w, i) => w.classList.toggle('is-active', i === chIdx));
+        const b = BIOMES[chIdx];
+        biomeSubEl.textContent = b.sub;
+        biomeTitleEl.textContent = b.title;
+        stickyEl.style.setProperty('--biome-accent', b.accent);
+        walkFill.style.width = `${Math.round(sideProgress * 100)}%`;
+      }
+
+      // Top nav active pill
+      const aTop = aboutEl.getBoundingClientRect().top;
+      const pTop = projectsEl.getBoundingClientRect().top;
+      const cTop = contactEl.getBoundingClientRect().top;
       let active = '';
-      if (cTop <= window.innerHeight * 0.55) active = 'contact';
-      else if (pTop <= window.innerHeight * 0.45) active = 'projects';
-      else if (aTop <= window.innerHeight * 0.55) active = 'about';
+      if (cTop <= vh * 0.55) active = 'contact';
+      else if (pTop <= vh * 0.45) active = 'projects';
+      else if (aTop <= vh * 0.5) active = 'about';
       navItems.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === active));
     }
 
-    window.addEventListener('scroll', updateScrollTargets, { passive: true });
-    updateScrollTargets();
-
-    function smoothstep(edge0, edge1, x) {
-      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-      return t * t * (3 - 2 * t);
-    }
-
-    function lerp(a, b, t) { return a + (b - a) * t; }
+    window.addEventListener('scroll', onScrollLayout, { passive: true });
+    onScrollLayout();
 
     function resizeWorld() {
       renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -2375,36 +2119,39 @@ public class FlightService implements IFlightService {
     window.addEventListener('resize', resizeWorld);
     resizeWorld();
 
-    const startT = performance.now();
-    let lastScreenTick = 0;
+    // Smoothly damped state variables
+    let sStand = 0, sSide = 0, sContact = 0, themeBlend = 0;
     const camTarget = new THREE.Vector3(1.15, 1.45, -0.1);
     const desiredCamPos = new THREE.Vector3();
     const desiredLook = new THREE.Vector3();
+    const startT = performance.now();
+    let lastScreenTick = 0;
 
     function animate(now) {
       requestAnimationFrame(animate);
       if (document.body.classList.contains('case-open')) return;
       const t = (now - startT) / 1000;
 
-      // Damped silky scroll progress (eliminates jerky scroll transitions!)
-      const prevSmooth = smoothProgress;
-      smoothProgress += (targetProgress - smoothProgress) * 0.075;
-      const scrollVelocity = Math.abs(smoothProgress - prevSmooth) * 140;
+      // Damped scroll interpolation
+      const prevSide = sSide;
+      sStand += (standProgress - sStand) * 0.09;
+      sSide += (sideProgress - sSide) * 0.09;
+      sContact += (contactProgress - sContact) * 0.09;
+      const sideVel = Math.abs(sSide - prevSide);
 
-      // Smoothly blend 3D lighting & atmosphere between Hallownest Dark & White Palace Light
+      // Smooth Dark <-> Light atmosphere
       themeBlend += ((isLightMode ? 1 : 0) - themeBlend) * 0.08;
       scene.background.lerpColors(darkBgColor, lightBgColor, themeBlend);
       scene.fog.color.copy(scene.background);
-      scene.fog.density = lerp(0.036, 0.018, themeBlend);
-      groundMat.color.lerpColors(new THREE.Color('#101522'), new THREE.Color('#ECE4D7'), themeBlend);
-      hemiLight.intensity = lerp(0.75, 1.38, themeBlend);
-      keyLight.intensity = lerp(0.85, 1.45, themeBlend);
-      scene.environmentIntensity = lerp(0.38, 0.62, themeBlend);
-      deskLampLight.intensity = lerp(5.2, 1.4, themeBlend);
+      scene.fog.density = lerp(0.03, 0.015, themeBlend);
+      groundMat.color.lerpColors(new THREE.Color('#0E1320'), new THREE.Color('#ECE4D7'), themeBlend);
+      hemiLight.intensity = lerp(0.78, 1.42, themeBlend);
+      keyLight.intensity = lerp(0.92, 1.45, themeBlend);
+      scene.environmentIntensity = lerp(0.42, 0.65, themeBlend);
+      deskLampLight.intensity = lerp(5.0, 1.3, themeBlend);
       lampBulbMat.emissiveIntensity = lerp(2.4, 0.6, themeBlend);
       sporeMat.opacity = lerp(0.68, 0.25, themeBlend);
 
-      // Refresh monitor screens at ~6fps
       if (now - lastScreenTick > 160) {
         lastScreenTick = now;
         monLeft.redraw(t);
@@ -2412,63 +2159,81 @@ public class FlightService implements IFlightService {
       }
 
       // =====================================================================
-      // CHOREOGRAPHY TIMELINE:
-      // 0.00 -> 0.14 : Seated at Desk (typing + greeting spin on load)
-      // 0.14 -> 0.25 : Chair slides back, Character STANDS UP & turns toward path
-      // 0.25 -> 0.68 : Character WALKS along Lantern Path (z: 0 -> -27)
-      // 0.68 -> 0.86 : Soft atmospheric transition behind Projects
-      // 0.86 -> 1.00 : Character rests by the Contact Bench (z: -31.2)
+      // CHARACTER CHOREOGRAPHY:
+      // 1) sStand 0.00 -> 0.42 : Chair slides back slightly, Vessel STANDS UP
+      // 2) sStand 0.38 -> 0.78 : Vessel turns & STEPS BACK a bit (+Z: 0.68 -> 2.0)
+      // 3) sStand 0.72 -> 1.00 : Vessel turns +X (side-scrolling profile facing right!)
+      // 4) sSide  0.00 -> 1.00 : Vessel WALKS left-to-right (x: 4.5 -> 53.5)
+      // 5) sContact 0  -> 1    : Vessel walks to Bench (x: 59.5) & SITS DOWN
       // =====================================================================
-      const standT = smoothstep(0.11, 0.24, smoothProgress);
-      const walkT = smoothstep(0.22, 0.68, smoothProgress);
-      const benchT = smoothstep(0.84, 0.98, smoothProgress);
+      const standUp = smoothstep(0.04, 0.42, sStand);
+      const stepBack = smoothstep(0.36, 0.78, sStand);
+      const turnRight = smoothstep(0.68, 0.96, sStand);
+      const benchArrive = smoothstep(0.2, 0.92, sContact);
 
-      // Chair slides smoothly back as Alnijam gets up
-      chairGroup.position.z = lerp(0.68, 1.25, standT);
+      // Chair slides gently back when standing up
+      chairGroup.position.z = lerp(0.68, 1.15, standUp);
 
-      // Character Position
-      const actorX = lerp(1.21, 0.0, smoothstep(0.18, 0.28, smoothProgress));
-      const actorZ = lerp(0.68, -26.8, walkT);
-      const finalX = lerp(actorX, 1.05, benchT);
-      const finalZ = lerp(actorZ, -31.2, benchT);
-      actor.position.set(finalX, 0, finalZ);
+      // World Position
+      const deskX = 1.21;
+      const startWalkX = 4.2;
+      const endWalkX = 53.5;
+      const benchX = 59.5;
 
-      // Character Rotation: faces monitors (0) -> turns toward walkway (0) -> slight angle at bench
-      const introSpin = (t < 1.8 && smoothProgress < 0.05) ? Math.sin(Math.min(1, t / 0.9) * Math.PI * 0.5) * 2.4 : 0;
-      const benchTurn = lerp(0, Math.PI - 0.35, benchT);
-      actor.rotation.y += ((introSpin + benchTurn) - actor.rotation.y) * 0.1;
+      const xFromStand = lerp(deskX, startWalkX, turnRight);
+      const xAlongPath = lerp(startWalkX, endWalkX, sSide);
+      const xFinal = sSide > 0.005 ? lerp(xAlongPath, benchX, benchArrive) : xFromStand;
 
-      // SITTING -> STANDING -> WALKING Articulation!
-      const isWalking = smoothProgress > 0.22 && smoothProgress < 0.72;
-      const walkCycle = walkT * 46 + (isWalking ? Math.sin(t * 2.2) * 0.15 : 0);
-      const walkAmp = smoothstep(0.22, 0.27, smoothProgress) * (1 - smoothstep(0.66, 0.72, smoothProgress));
-      const legSwing = Math.sin(walkCycle) * 0.62 * walkAmp;
-      const walkBob = Math.abs(Math.sin(walkCycle)) * 0.065 * walkAmp;
+      const zStepBack = lerp(0.68, 2.0, stepBack);
+      const zFinal = lerp(zStepBack, 1.75, benchArrive);
 
-      // Hips height: seated (0.86) -> standing (0.94 + walkBob) -> bench seated (0.82)
-      hips.position.y = lerp(lerp(0.84, 0.95, standT) + walkBob, 0.8, benchT);
+      actor.position.set(xFinal, 0, zFinal);
 
-      // Seated bent legs (hip -1.45, knee +1.45) -> Standing straight (0, 0) -> Walk swing -> Bench sit!
-      const sitFactor = (1 - standT) + benchT;
-      leftLeg.hip.rotation.x = lerp(legSwing, -1.42, Math.min(1, sitFactor));
-      leftLeg.knee.rotation.x = lerp(Math.max(0, -legSwing * 0.75), 1.42, Math.min(1, sitFactor));
-      rightLeg.hip.rotation.x = lerp(-legSwing, -1.42, Math.min(1, sitFactor));
-      rightLeg.knee.rotation.x = lerp(Math.max(0, legSwing * 0.75), 1.42, Math.min(1, sitFactor));
+      // World Rotation:
+      // At desk: 0 (facing -Z monitors)
+      // Stepping back: turns slightly toward +Z/+X -> then -Math.PI / 2 (facing +X right!)
+      // At bench: turns back toward camera (Math.PI) to sit facing viewer!
+      const introSpin = (t < 1.8 && sStand < 0.04) ? Math.sin(Math.min(1, t / 0.9) * Math.PI * 0.5) * 2.4 : 0;
+      const turnToSide = lerp(0, -Math.PI / 2, turnRight);
+      const turnAtBench = lerp(turnToSide, Math.PI, benchArrive);
+      actor.rotation.y = introSpin + turnAtBench;
 
-      // Arms: typing at desk -> swinging naturally while walking -> waving at contact bench!
-      const typingBob = Math.sin(t * 11) * 0.06 * (1 - standT);
-      leftArm.rotation.x = lerp(-1.18 + typingBob, -legSwing * 0.7, standT) * (1 - benchT) + (-0.4 * benchT);
-      rightArm.rotation.x = benchT > 0.5
-        ? -2.35 + Math.sin(t * 5.2) * 0.28
-        : lerp(-1.18 - typingBob, legSwing * 0.7, standT);
+      // Leg & Arm Walk Cycle (active during stepBack, side-scrolling walk, and approach to bench)
+      const stepBackWalkAmp = smoothstep(0.36, 0.45, sStand) * (1 - smoothstep(0.85, 0.98, sStand));
+      const sideWalkAmp = smoothstep(0.0, 0.05, sSide) * (1 - smoothstep(0.96, 1.0, sSide));
+      const benchApproachAmp = smoothstep(0.15, 0.3, sContact) * (1 - smoothstep(0.82, 0.96, sContact));
+      const totalWalkAmp = Math.max(stepBackWalkAmp * 0.7, sideWalkAmp, benchApproachAmp * 0.8);
 
-      // Crimson Scarf flutter
-      scarfTail.rotation.x = 0.42 + walkAmp * 0.35 + Math.sin(t * 4.5 + scrollVelocity) * 0.14;
+      const walkPhase = sStand * 14 + sSide * 58 + sContact * 12;
+      const legSwing = Math.sin(walkPhase) * 0.65 * totalWalkAmp;
+      const walkBob = Math.abs(Math.sin(walkPhase)) * 0.065 * totalWalkAmp;
 
-      // Head subtle look
-      headPivot.rotation.y = Math.sin(t * 1.1) * 0.09;
+      // Hips height: seated (0.82) -> standing (0.94 + walkBob) -> bench seated (0.80)
+      hips.position.y = lerp(lerp(0.82, 0.94, standUp) + walkBob, 0.8, benchArrive);
 
-      // Desk Interactive Micro-Animations (Lamp tilt, Speaker pulse, Hornet hop)
+      // Seated bent legs -> Standing / Walking -> Bench Sit
+      const sitFactor = Math.min(1, (1 - standUp) + smoothstep(0.82, 0.98, sContact));
+      leftLeg.hip.rotation.x = lerp(legSwing, -1.42, sitFactor);
+      leftLeg.knee.rotation.x = lerp(Math.max(0, -legSwing * 0.75), 1.42, sitFactor);
+      rightLeg.hip.rotation.x = lerp(-legSwing, -1.42, sitFactor);
+      rightLeg.knee.rotation.x = lerp(Math.max(0, legSwing * 0.75), 1.42, sitFactor);
+
+      // Arms: typing at desk -> natural walk swing -> gentle wave at bench!
+      const typingBob = Math.sin(t * 11) * 0.06 * (1 - standUp);
+      leftArm.rotation.x = lerp(-1.18 + typingBob, -legSwing * 0.72, standUp) * (1 - benchArrive) + (-0.35 * benchArrive);
+      rightArm.rotation.x = benchArrive > 0.75
+        ? -2.35 + Math.sin(t * 5.0) * 0.28
+        : lerp(-1.18 - typingBob, legSwing * 0.72, standUp);
+
+      // Flowing crimson scarf
+      scarfTail.rotation.x = -1.95 - totalWalkAmp * 0.38 - Math.sin(t * 5.0 + sideVel * 80) * 0.12;
+      headPivot.rotation.y = Math.sin(t * 1.1) * 0.08 * (1 - turnRight);
+
+      // Keep directional shadow frustum centered near actor
+      keyLight.position.set(actor.position.x + 6, 12, 8);
+      keyLight.target.position.set(actor.position.x, 0, 1);
+
+      // Desk Interactive Micro-Animations
       if (lampClickImpulse > 0) {
         lampClickImpulse = Math.max(0, lampClickImpulse - 0.06);
         lampHeadGroup.rotation.z = -0.52 - Math.sin(lampClickImpulse * Math.PI) * 0.24;
@@ -2490,67 +2255,62 @@ public class FlightService implements IFlightService {
         hornetGroup.position.y = 1.48;
       }
 
-      // Light up nearby Hallownest Lanterns & guide shared lantern light to closest milestone
-      let closestLantern = lanterns[0];
-      let closestDist = Infinity;
-      lanterns.forEach((l) => {
-        const dist = Math.abs(actor.position.z - l.z);
-        const proximity = Math.max(0, 1 - dist / 5.5);
-        l.orbMat.emissiveIntensity = 0.35 + proximity * 2.2;
-        l.orb.rotation.y = t * 0.9;
-        if (dist < closestDist) { closestDist = dist; closestLantern = l; }
+      // Guide shared Biome Light & Lanterns as Vessel walks left -> right
+      let closestB = biomeLanterns[0], minDist = Infinity;
+      biomeLanterns.forEach((bl) => {
+        const d = Math.abs(actor.position.x - bl.x);
+        const prox = Math.max(0, 1 - d / 6.5);
+        bl.orbMat.emissiveIntensity = 0.45 + prox * 2.4;
+        bl.orb.rotation.y = t * 0.9;
+        if (d < minDist) { minDist = d; closestB = bl; }
       });
-      if (closestLantern) {
-        activeLanternLight.position.x += (closestLantern.x - activeLanternLight.position.x) * 0.12;
-        activeLanternLight.position.z += (closestLantern.z - activeLanternLight.position.z) * 0.12;
-        activeLanternLight.intensity = 0.35 + Math.max(0, 1 - closestDist / 6.0) * 4.2;
+      if (closestB) {
+        biomeLight.position.x += (closestB.x + 0.5 - biomeLight.position.x) * 0.1;
+        biomeLight.color.lerp(closestB.color, 0.08);
+        biomeLight.intensity = sStand > 0.5 ? (0.4 + Math.max(0, 1 - minDist / 7) * 4.5) * (1 - benchArrive * 0.5) : 0;
       }
 
-      // Float contact envelopes
       floatingEnvelopes.forEach((fe) => {
         fe.mesh.position.y = fe.baseY + Math.sin(t * 1.4 + fe.phase) * 0.1;
         fe.mesh.rotation.y += 0.006;
       });
 
-      // Gentle rising Hallownest spores
       const spArr = sporeGeom.attributes.position.array;
       for (let i = 0; i < sporeCount; i++) {
         spArr[i * 3 + 1] += 0.0035;
-        if (spArr[i * 3 + 1] > 5.8) spArr[i * 3 + 1] = 0.4;
+        if (spArr[i * 3 + 1] > 5.6) spArr[i * 3 + 1] = 0.35;
       }
       sporeGeom.attributes.position.needsUpdate = true;
 
       // =====================================================================
-      // CONTINUOUS DAMPED CAMERA PATH (ZERO HARD CUTS!)
+      // CAMERA TRANSITION:
+      // 1) Hero Desk: Isometric angle (x: 4.5, y: 4.5, z: 6.8)
+      // 2) Stand-up & Step-back: Camera drops & pivots 90° to side-scroll view!
+      // 3) Side-Scrolling Walk: Follows actor.x + lead offset, facing straight -Z!
+      // 4) Contact Bench: Frames actor resting on the bench next to Contact card!
       // =====================================================================
-      const mobileShift = window.innerWidth < 960 ? 1.15 : 0;
-      if (smoothProgress < 0.24) {
-        // Hero -> Stand-up orbit
-        const u = smoothstep(0.0, 0.24, smoothProgress);
-        desiredCamPos.set(
-          lerp(5.1 - mobileShift, 2.8, u) + mx * 0.42 * (1 - u),
-          lerp(4.6, 3.0, u) - my * 0.25 * (1 - u),
-          lerp(6.9, 4.4, u)
-        );
-        desiredLook.set(lerp(0.6 + mobileShift * 0.4, actor.position.x, u), lerp(1.5, 1.45, u), lerp(-0.2, actor.position.z, u));
-      } else if (smoothProgress < 0.78) {
-        // Smooth follow-cam tracking Alnijam walking along the lantern path!
-        const walkFollowX = Math.sin(walkT * Math.PI * 2) * 1.45;
-        desiredCamPos.set(walkFollowX + mx * 0.3, 2.65 - my * 0.15, actor.position.z + 5.8);
-        desiredLook.set(actor.position.x, 1.35, actor.position.z - 1.5);
-      } else {
-        // Glide smoothly into Contact Bench scene
-        const u = smoothstep(0.78, 0.96, smoothProgress);
-        desiredCamPos.set(
-          lerp(0.2, -1.6, u) + mx * 0.35,
-          lerp(2.65, 2.35, u),
-          lerp(actor.position.z + 5.8, -26.2, u)
-        );
-        desiredLook.set(lerp(0, 0.7, u), 1.2, lerp(actor.position.z - 1.5, -31.5, u));
+      const mobileShift = window.innerWidth < 960 ? 1.1 : 0;
+      const heroCamPos = new THREE.Vector3(4.6 - mobileShift + mx * 0.4, 4.5 - my * 0.25, 6.8);
+      const heroLook = new THREE.Vector3(0.45 + mobileShift * 0.35, 1.45, -0.15);
+
+      const sideCamPos = new THREE.Vector3(actor.position.x + 1.35 + mx * 0.22, 2.05 - my * 0.12, 10.6);
+      const sideLook = new THREE.Vector3(actor.position.x + 1.35, 1.65, 1.2);
+
+      const benchCamPos = new THREE.Vector3(58.0 + mx * 0.35, 2.35 - my * 0.15, 7.6);
+      const benchLook = new THREE.Vector3(59.1, 1.25, 1.7);
+
+      // Blend Hero -> Side-Scroller during standup, then Side-Scroller -> Bench at bottom
+      const orbitT = smoothstep(0.28, 0.96, sStand);
+      desiredCamPos.lerpVectors(heroCamPos, sideCamPos, orbitT);
+      desiredLook.lerpVectors(heroLook, sideLook, orbitT);
+
+      if (sContact > 0.01) {
+        desiredCamPos.lerp(benchCamPos, benchArrive);
+        desiredLook.lerp(benchLook, benchArrive);
       }
 
-      camera.position.lerp(desiredCamPos, 0.085);
-      camTarget.lerp(desiredLook, 0.085);
+      camera.position.lerp(desiredCamPos, 0.09);
+      camTarget.lerp(desiredLook, 0.09);
       camera.lookAt(camTarget);
 
       renderer.render(scene, camera);
