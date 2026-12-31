@@ -4,39 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alnijam Mohd Asari — Software Engineer</title>
-  <meta name="description" content="Alnijam Bin Mohd Asari — L2 Software Engineer at Exact in Melaka, Malaysia. .NET backends, Cloudflare Workers ERPs, automation, and applied AI." />
+  <meta name="description" content="Alnijam Bin Mohd Asari — L2 Software Engineer at Exact in Melaka, Malaysia. .NET systems, Cloudflare Workers ERPs, workflow automation, and AI web apps." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Urbanist:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0c0c0d;
-      --bg-elev: #131315;
-      --bg-hover: #171618;
-      --ink: #e8e4dc;
-      --ink-dim: #928d84;
-      --ink-faint: #57534c;
-      --line: #21201f;
-      --line-strong: #32302e;
-      --accent: #d9483b;
-      --accent-soft: rgba(217, 72, 59, 0.14);
-      --ok: #5ea873;
-      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    html.paper {
-      --bg: #f5f2eb;
-      --bg-elev: #ece8de;
-      --bg-hover: #e6e1d5;
-      --ink: #191816;
-      --ink-dim: #5c574f;
-      --ink-faint: #8f897f;
-      --line: #ded9cd;
-      --line-strong: #c8c1b3;
-      --accent: #c2362a;
-      --accent-soft: rgba(194, 54, 42, 0.1);
-      --ok: #2d7a47;
+      --cream: #FAF4EC;
+      --beige: #EDE3D5;
+      --beige-deep: #E2D5C2;
+      --sand: #EDE1CE;
+      --ink: #232325;
+      --ink-muted: #6C655D;
+      --navy: #1C3468;
+      --orange: #FF7A00;
+      --orange-hover: #EB6E00;
+      --cobalt-top: #081A4B;
+      --cobalt-bot: #10388C;
+      --cyan: #00D2FF;
+      --font-display: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-pixel: "Silkscreen", "JetBrains Mono", ui-monospace, monospace;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
     }
 
     *, *::before, *::after {
@@ -45,24 +33,21 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--bg);
+      background: var(--cream);
       color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.65;
+      font-family: var(--font-display);
       -webkit-font-smoothing: antialiased;
     }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--cream);
       color: var(--ink);
-      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    ::selection {
-      background: var(--accent);
-      color: #ffffff;
+    body.case-open {
+      overflow: hidden;
     }
 
     a {
@@ -73,2023 +58,2537 @@
     button {
       font: inherit;
       color: inherit;
-      background: none;
       border: none;
+      background: none;
       padding: 0;
       cursor: pointer;
     }
 
-    /* Layout Shell — Inspired by Brittany Chiang / Paco Coursey editorial restraint */
-    .shell {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
-      gap: 72px;
-      align-items: start;
+    /* Custom smooth circular cursor (desktop pointer only) */
+    @media (hover: hover) and (pointer: fine) {
+      .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 1.8px solid var(--ink);
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-100px, -100px, 0);
+        transition: width 180ms cubic-bezier(.22,1,.36,1),
+                    height 180ms cubic-bezier(.22,1,.36,1),
+                    background-color 180ms ease,
+                    border-color 180ms ease,
+                    opacity 180ms ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .custom-cursor.on-dark {
+        border-color: #ffffff;
+      }
+
+      .custom-cursor.is-arrow {
+        width: 54px;
+        height: 54px;
+        background-color: var(--cursor-accent, var(--orange));
+        border-color: transparent;
+      }
+
+      .custom-cursor.is-pointer {
+        width: 38px;
+        height: 38px;
+        background-color: rgba(255, 122, 0, 0.14);
+        border-color: var(--orange);
+      }
+
+      .custom-cursor .cursor-arrow {
+        opacity: 0;
+        transform: translateX(-4px);
+        transition: opacity 150ms ease, transform 180ms ease;
+      }
+
+      .custom-cursor.is-arrow .cursor-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
 
-    /* Left Sticky Rail */
-    .rail {
-      position: sticky;
+    @media (hover: none), (pointer: coarse) {
+      .custom-cursor { display: none !important; }
+    }
+
+    /* Fixed Floating Top Header */
+    .topbar {
+      position: fixed;
       top: 0;
-      height: 100vh;
-      padding: 56px 0 40px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 20px 32px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .topbar > * {
+      pointer-events: auto;
+    }
+
+    .brand-cube {
+      justify-self: start;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--beige);
+      color: var(--ink);
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      letter-spacing: -0.05em;
+      box-shadow: 0 6px 18px rgba(35, 35, 37, 0.08);
+      opacity: 0;
+      transform: translateY(-8px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease, background-color 220ms ease, color 220ms ease;
     }
 
-    .brand-name {
-      margin: 0;
-      font-size: 1.75rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+    .brand-cube.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
 
-    .brand-role {
-      margin: 8px 0 0;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--ink-dim);
+    .brand-cube:hover {
+      transform: translateY(-2px) scale(1.03);
     }
 
-    .brand-pitch {
-      margin: 18px 0 0;
-      font-size: 0.94rem;
-      color: var(--ink-dim);
-      max-width: 28ch;
-      line-height: 1.6;
-    }
-
-    .rail-nav {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .rail-nav a {
+    .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 6px 0;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink-faint);
-      transition: color 140ms ease;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--beige);
+      box-shadow: 0 6px 24px rgba(35, 35, 37, 0.06);
+      transition: background-color 260ms ease, box-shadow 260ms ease;
     }
 
-    .rail-nav a .nav-bar {
-      width: 18px;
-      height: 1px;
-      background: var(--line-strong);
-      transition: width 180ms ease, background-color 180ms ease;
-    }
-
-    .rail-nav a:hover,
-    .rail-nav a.is-active {
+    .nav-pill a {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       color: var(--ink);
+      transition: background-color 200ms ease, color 200ms ease;
     }
 
-    .rail-nav a.is-active .nav-bar,
-    .rail-nav a:hover .nav-bar {
-      width: 34px;
-      background: var(--accent);
+    .nav-pill a:hover {
+      background: rgba(35, 35, 37, 0.06);
     }
 
-    .rail-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .nav-pill a.is-active {
+      background: var(--orange);
+      color: #ffffff;
     }
 
-    .rail-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink-dim);
-    }
-
-    .rail-links a,
-    .rail-links button {
-      transition: color 140ms ease;
-    }
-
-    .rail-links a:hover,
-    .rail-links button:hover {
-      color: var(--ink);
-    }
-
-    .rail-meta {
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-faint);
-    }
-
-    .meta-controls {
+    .topbar-right {
+      justify-self: end;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .kbd-btn {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-dim);
-      padding: 2px 6px;
-      border: 1px solid var(--line-strong);
-      border-radius: 3px;
-      transition: border-color 140ms ease, color 140ms ease;
+    .cta-pill {
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 20px rgba(255, 122, 0, 0.28);
+      transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
     }
 
-    .kbd-btn:hover {
-      border-color: var(--ink-dim);
+    .cta-pill:hover {
+      background: var(--orange-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(255, 122, 0, 0.34);
+    }
+
+    .sound-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--beige);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 160ms ease, background-color 240ms ease, color 240ms ease;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .sound-btn.is-on {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Dark/Cobalt Header Adaptation when over About section */
+    .topbar.on-dark .nav-pill {
+      background: rgba(8, 22, 62, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 210, 255, 0.22);
+    }
+
+    .topbar.on-dark .nav-pill a {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .topbar.on-dark .nav-pill a.is-active {
+      background: var(--cyan);
+      color: #061539;
+    }
+
+    .topbar.on-dark .brand-cube,
+    .topbar.on-dark .sound-btn {
+      background: rgba(8, 22, 62, 0.75);
+      color: #ffffff;
+      border: 1px solid rgba(0, 210, 255, 0.22);
+    }
+
+    .topbar.on-dark .sound-btn.is-on {
+      background: var(--cyan);
+      color: #061539;
+    }
+
+    /* =========================================================================
+       SECTION 1: HERO (Warm Cream + Full 3D Clay Desk Diorama)
+       ========================================================================= */
+    .hero-curtain {
+      position: relative;
+      z-index: 10;
+      background: var(--cream);
+      border-radius: 0 0 44px 44px;
+      box-shadow: 0 24px 60px rgba(8, 26, 75, 0.22);
+      overflow: hidden;
+    }
+
+    .hero {
+      max-width: 1280px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 96px 40px 44px;
+      display: grid;
+      grid-template-columns: minmax(290px, 0.92fr) minmax(320px, 1.18fr);
+      align-items: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 4;
+      padding-left: 16px;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-size: clamp(3.1rem, 6.2vw, 5.15rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.035em;
       color: var(--ink);
     }
 
-    .secret-counter {
+    .stamp-badge {
+      display: inline-block;
+      margin-top: 16px;
+      margin-left: 42px;
+      padding: 8px 16px;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: clamp(0.82rem, 1.25vw, 1.05rem);
+      letter-spacing: 0.06em;
+      transform: rotate(-3.5deg);
+      box-shadow: 0 10px 24px rgba(28, 52, 104, 0.22);
+      user-select: none;
+    }
+
+    .hero-sub {
+      margin: 28px 0 0;
+      max-width: 38ch;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .hero-micro-hint {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-dim);
-      transition: color 150ms ease;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--beige);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
-    .secret-counter:hover {
-      color: var(--accent);
-    }
-
-    .secret-counter.pulse {
-      color: var(--accent);
-    }
-
-    /* Right Editorial Column */
-    .main {
-      padding: 48px 0 96px;
-      min-width: 0;
-    }
-
-    /* Embedded Playable Ink Horizon (Seamless, zero SaaS box) */
-    .stage-block {
-      margin-bottom: 52px;
-    }
-
-    .stage-wrap {
+    .hero-stage {
       position: relative;
       width: 100%;
-      height: 176px;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-      cursor: crosshair;
-      user-select: none;
-      -webkit-user-select: none;
+      height: min(640px, 76vh);
+      min-height: 430px;
     }
 
-    .stage-wrap canvas {
+    .hero-stage canvas {
       display: block;
       width: 100%;
       height: 100%;
-      touch-action: manipulation;
     }
 
-    .stage-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-faint);
+    /* Floating music notes from yellow speaker */
+    .music-notes {
+      position: absolute;
+      right: 16%;
+      bottom: 28%;
+      pointer-events: none;
+      z-index: 6;
     }
 
-    .stage-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .music-note {
+      position: absolute;
+      font-size: 20px;
+      font-weight: 800;
+      animation: floatNote 2.1s ease-out forwards;
     }
 
-    .stage-actions button {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-dim);
-      transition: color 140ms ease;
+    @keyframes floatNote {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.7) rotate(-10deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(26px, -74px) scale(1.15) rotate(16deg); }
     }
 
-    .stage-actions button:hover,
-    .stage-actions button.is-on {
-      color: var(--accent);
-    }
-
-    /* Sections */
-    .sec {
-      padding-top: 56px;
-    }
-
-    .sec:first-of-type {
-      padding-top: 0;
-    }
-
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-bottom: 14px;
-      margin-bottom: 24px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sec-title {
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-dim);
-    }
-
-    .prose {
-      margin: 0;
-      color: var(--ink-dim);
-      max-width: 62ch;
-    }
-
-    .prose + .prose {
-      margin-top: 14px;
-    }
-
-    .prose strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .prose em {
-      color: var(--ink);
-      font-style: italic;
-    }
-
-    /* Experience List — Clean two-column editorial rows */
-    .exp-list {
+    /* Bottom scroll mouse cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      opacity: 0.72;
+      transition: opacity 280ms ease;
+      pointer-events: none;
     }
 
-    .exp-row {
+    .scroll-cue.is-hidden {
+      opacity: 0;
+    }
+
+    .mouse-icon {
+      width: 22px;
+      height: 34px;
+      border: 2.2px solid var(--ink);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .mouse-icon::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      width: 3px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--ink);
+      transform: translateX(-50%);
+      animation: wheelBob 1.6s ease-in-out infinite;
+    }
+
+    @keyframes wheelBob {
+      0%, 100% { transform: translate(-50%, 0); opacity: 1; }
+      60% { transform: translate(-50%, 8px); opacity: 0.35; }
+    }
+
+    /* =========================================================================
+       SECTION 2: ABOUT — COBALT HOLOGRAM CHAMBER (Scroll-driven 3D Scan)
+       ========================================================================= */
+    .about-chamber {
+      position: relative;
+      margin-top: -44px;
+      padding: 130px 32px 136px;
+      background: radial-gradient(circle at 50% 42%, #1443A8 0%, #0A2261 52%, #06133A 100%);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Subtle floor perspective grid inside cobalt chamber only (signature David Heckhoff About look) */
+    .chamber-floor {
+      position: absolute;
+      left: -15%;
+      right: -15%;
+      bottom: -80px;
+      height: 340px;
+      background-image:
+        linear-gradient(to right, rgba(0, 210, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 210, 255, 0.14) 1px, transparent 1px);
+      background-size: 56px 56px;
+      transform: perspective(500px) rotateX(68deg);
+      mask-image: radial-gradient(ellipse 60% 70% at 50% 30%, black 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 30%, black 20%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .chamber-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .holo-grid {
       display: grid;
-      grid-template-columns: 126px minmax(0, 1fr);
-      gap: 20px;
-      padding: 18px 12px;
-      margin: 0 -12px;
-      border-radius: 4px;
-      transition: background-color 140ms ease, opacity 160ms ease;
-    }
-
-    .exp-list:hover .exp-row {
-      opacity: 0.55;
-    }
-
-    .exp-list:hover .exp-row:hover {
-      opacity: 1;
-      background: var(--bg-hover);
-    }
-
-    .exp-date {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-faint);
-      padding-top: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .exp-role {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .exp-org {
-      color: var(--ink-dim);
-      font-weight: 400;
-    }
-
-    .exp-desc {
-      margin: 8px 0 0;
-      font-size: 0.9rem;
-      color: var(--ink-dim);
-      line-height: 1.6;
-    }
-
-    .inline-tags {
-      margin-top: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-faint);
-    }
-
-    /* Projects List — Filterable, expandable editorial index */
-    .filter-row {
-      display: flex;
+      grid-template-columns: minmax(260px, 1fr) minmax(260px, 380px) minmax(260px, 1fr);
       align-items: center;
-      gap: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      overflow-x: auto;
+      gap: 28px;
     }
 
-    .filter-btn {
-      color: var(--ink-faint);
-      white-space: nowrap;
-      transition: color 140ms ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-    }
-
-    .filter-btn.is-active {
-      color: var(--accent);
-    }
-
-    .proj-list {
+    .holo-stage-wrap {
+      position: relative;
+      height: 440px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
-    .proj-item {
-      border-bottom: 1px solid var(--line);
-      transition: opacity 160ms ease;
-    }
-
-    .proj-item:last-child {
-      border-bottom: none;
-    }
-
-    .proj-list:hover .proj-item {
-      opacity: 0.58;
-    }
-
-    .proj-list:hover .proj-item:hover,
-    .proj-list:hover .proj-item.is-open {
-      opacity: 1;
-    }
-
-    .proj-trigger {
+    .holo-stage-wrap canvas {
       width: 100%;
-      text-align: left;
-      padding: 16px 12px;
-      margin: 0 -12px;
-      width: calc(100% + 24px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 16px;
-      align-items: baseline;
-      border-radius: 4px;
-      transition: background-color 140ms ease;
-    }
-
-    .proj-trigger:hover {
-      background: var(--bg-hover);
-    }
-
-    .proj-head-line {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .proj-name {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .proj-cat {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--ink-faint);
-    }
-
-    .proj-summary {
-      margin: 4px 0 0;
-      font-size: 0.89rem;
-      color: var(--ink-dim);
-    }
-
-    .proj-year {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-faint);
-      white-space: nowrap;
-    }
-
-    .proj-detail {
-      display: none;
-      padding: 0 0 18px 0;
-    }
-
-    .proj-item.is-open .proj-detail {
+      height: 100%;
       display: block;
     }
 
-    .proj-detail p {
-      margin: 0 0 10px;
-      font-size: 0.88rem;
-      color: var(--ink-dim);
-      max-width: 60ch;
+    .pedestal-readout {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 14px;
+      border-radius: 6px;
+      background: rgba(5, 18, 52, 0.85);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 0 22px rgba(0, 210, 255, 0.25);
     }
 
-    .proj-points {
-      margin: 0 0 12px;
-      padding-left: 18px;
-      font-size: 0.86rem;
-      color: var(--ink-dim);
-    }
-
-    .proj-points li {
-      margin-bottom: 4px;
-    }
-
-    .proj-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-
-    .proj-links a {
-      color: var(--ink);
-      border-bottom: 1px solid var(--line-strong);
-      padding-bottom: 1px;
-      transition: border-color 140ms ease, color 140ms ease;
-    }
-
-    .proj-links a:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* Stack Table — Zero fake percentage bars */
-    .stack-table {
+    .hud-col {
       display: flex;
       flex-direction: column;
-    }
-
-    .stack-row {
-      display: grid;
-      grid-template-columns: 126px minmax(0, 1fr);
       gap: 20px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.88rem;
     }
 
-    .stack-row:last-child {
-      border-bottom: none;
+    .hud-box {
+      position: relative;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(6, 20, 58, 0.68);
+      border: 1px solid rgba(0, 210, 255, 0.34);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 32px rgba(2, 8, 28, 0.35);
+      opacity: 0.35;
+      transform: translateY(14px);
+      transition: opacity 420ms ease, transform 420ms ease, border-color 300ms ease;
     }
 
-    .stack-key {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ink-faint);
+    .hud-box.is-scanned {
+      opacity: 1;
+      transform: translateY(0);
+      border-color: rgba(0, 210, 255, 0.65);
     }
 
-    .stack-val {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--ink-dim);
-      line-height: 1.7;
-    }
-
-    /* Inline Unix Terminal */
-    .term-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-    }
-
-    .term-log {
-      padding: 16px;
-      max-height: 280px;
-      overflow-y: auto;
-      line-height: 1.65;
-    }
-
-    .term-line {
-      margin: 0 0 6px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .term-line.dim { color: var(--ink-dim); }
-    .term-line.faint { color: var(--ink-faint); }
-    .term-line.accent { color: var(--accent); }
-    .term-line.ok { color: var(--ok); }
-
-    .term-form {
+    .hud-label {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+      margin: 0 0 8px;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-top: 1px solid var(--line);
     }
 
-    .term-prompt {
-      color: var(--accent);
-      white-space: nowrap;
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
     }
 
-    .term-input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: none;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      outline: none;
+    .hud-box p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
     }
 
-    .term-input::placeholder {
-      color: var(--ink-faint);
-    }
-
-    .term-hints {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 8px 16px 12px;
-      font-size: 0.75rem;
-      color: var(--ink-faint);
-    }
-
-    .term-hints button {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-faint);
-      transition: color 120ms ease;
-    }
-
-    .term-hints button:hover {
-      color: var(--ink);
-    }
-
-    /* Footer */
-    .colophon {
-      margin-top: 64px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-faint);
-    }
-
-    /* Command Palette (⌘K) & Secrets Overlay */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(8, 8, 9, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 14vh 16px 16px;
-    }
-
-    .overlay.is-open {
-      display: flex;
-    }
-
-    .palette {
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-elev);
-      border: 1px solid var(--line-strong);
-      border-radius: 6px;
-      overflow: hidden;
-      font-family: var(--font-mono);
-    }
-
-    .palette-input {
-      width: 100%;
-      padding: 14px 16px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    .palette-list {
-      max-height: 280px;
-      overflow-y: auto;
-      padding: 6px;
-    }
-
-    .palette-item {
-      width: 100%;
-      text-align: left;
-      padding: 9px 10px;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: var(--ink-dim);
-    }
-
-    .palette-item:hover,
-    .palette-item.is-selected {
-      background: var(--bg-hover);
-      color: var(--ink);
-    }
-
-    .palette-item span:last-child {
-      font-size: 0.74rem;
-      color: var(--ink-faint);
-    }
-
-    .secrets-body {
-      padding: 16px;
+    .hud-skills {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 0.8rem;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    .secret-row {
+    .hud-skills li::before {
+      content: "▸ ";
+      color: var(--cyan);
+    }
+
+    /* Compact Experience Timeline inside Chamber */
+    .exp-strip {
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(0, 210, 255, 0.22);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .exp-node {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(5, 17, 50, 0.54);
+      border: 1px solid rgba(0, 210, 255, 0.22);
+    }
+
+    .exp-node-year {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+
+    .exp-node h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .exp-node-org {
+      margin: 2px 0 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+
+    .exp-node p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* =========================================================================
+       SECTION 3: PROJECTS (Warm Cream Rounded Curtain + 2-Column Showcase Grid)
+       ========================================================================= */
+    .projects-curtain {
+      position: relative;
+      z-index: 10;
+      margin-top: -44px;
+      background: var(--cream);
+      border-radius: 44px;
+      padding: 96px 40px 104px;
+      box-shadow: 0 -18px 50px rgba(6, 19, 58, 0.22);
+    }
+
+    .projects-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .projects-head {
+      margin-bottom: 48px;
+    }
+
+    .selected-stamp {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      margin-bottom: 10px;
+    }
+
+    .section-h2 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--ink);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      padding: 14px;
+      border-radius: 28px;
+      background: transparent;
+      transition: background-color 220ms ease, transform 240ms cubic-bezier(.22,1,.36,1);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .project-card:hover {
+      background: var(--beige);
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(35, 35, 37, 0.08);
+    }
+
+    .project-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 360ms cubic-bezier(.22,1,.36,1);
+    }
+
+    .project-card:hover .project-thumb svg {
+      transform: scale(1.03);
+    }
+
+    .project-meta {
+      padding: 2px 6px 6px;
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
     }
 
-    .secret-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .secret-row .s-name { color: var(--ink); }
-    .secret-row .s-hint { color: var(--ink-faint); font-size: 0.75rem; }
-    .secret-row.is-found .s-name { color: var(--accent); }
-
-    /* Quiet inline notification */
-    .whisper {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 50;
-      padding: 8px 12px;
-      background: var(--bg-elev);
-      border: 1px solid var(--line-strong);
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
+    .project-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--ink);
-      opacity: 0;
-      transform: translateY(6px);
-      pointer-events: none;
-      transition: opacity 180ms ease, transform 180ms ease;
     }
 
-    .whisper.is-shown {
+    .project-sub {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .project-tag-mini {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* 6th Dashed CTA Card — Signature David Heckhoff touch */
+    .new-project-card {
+      padding: 28px;
+      border-radius: 28px;
+      border: 2.5px dashed #CFC3B1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      min-height: 290px;
+      transition: border-color 200ms ease, background-color 200ms ease, transform 220ms ease;
+    }
+
+    .new-project-card:hover {
+      border-color: var(--orange);
+      background: var(--beige);
+      transform: translateY(-4px);
+    }
+
+    .plus-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--beige);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .new-project-card:hover .plus-circle {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .new-project-card h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .new-project-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 28ch;
+    }
+
+    /* =========================================================================
+       SECTION 4: CONTACT BAND (Warm Sand + 3D Interactive Parcel Scene)
+       ========================================================================= */
+    .contact-band {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 40px 56px;
+    }
+
+    .contact-card {
+      background: var(--sand);
+      border-radius: 38px;
+      padding: 56px 52px;
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(260px, 0.95fr);
+      align-items: center;
+      gap: 32px;
+      overflow: hidden;
+    }
+
+    .contact-copy h2 {
+      margin: 0;
+      font-size: clamp(2.3rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+    }
+
+    .contact-copy p {
+      margin: 16px 0 28px;
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      max-width: 38ch;
+      line-height: 1.6;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(35, 35, 37, 0.06);
+      transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .social-circle:hover {
+      background: var(--orange);
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    .email-chip {
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .email-chip:hover {
+      background: var(--orange);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .contact-stage {
+      height: 300px;
+      position: relative;
+    }
+
+    .contact-stage canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 40px 44px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .back-top {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--beige);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .back-top:hover {
+      background: var(--orange);
+      color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    .footer-right {
+      justify-self: end;
+      display: flex;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    /* =========================================================================
+       DYNAMIC-THEMED CASE STUDY VIEW (Inspired by david-hckh.com /project/<slug>)
+       ========================================================================= */
+    .case-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--case-bg, #0E1B3A);
+      color: var(--case-fg, #ffffff);
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(28px);
+      transition: opacity 260ms ease, transform 300ms cubic-bezier(.22,1,.36,1);
+    }
+
+    .case-overlay.is-open {
       opacity: 1;
+      pointer-events: auto;
       transform: translateY(0);
     }
 
+    .case-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .case-topbar > * { pointer-events: auto; }
+
+    .case-back {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--case-panel, rgba(255,255,255,0.12));
+      color: var(--case-fg, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .case-back:hover {
+      transform: scale(1.07);
+      background: var(--case-accent, #38BDF8);
+      color: #ffffff;
+    }
+
+    .case-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 32px 72px;
+    }
+
+    .case-header {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr);
+      gap: 36px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .case-title {
+      margin: 0;
+      font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+    }
+
+    .case-tags {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .case-tag {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .case-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .case-cta {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--case-accent, #38BDF8);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .case-cta:hover { transform: translateY(-2px); opacity: 0.94; }
+
+    .case-cta.secondary {
+      background: var(--case-panel, rgba(255,255,255,0.12));
+      color: var(--case-fg, #ffffff);
+    }
+
+    .case-summary {
+      font-size: 1.04rem;
+      line-height: 1.7;
+      color: var(--case-muted, rgba(255,255,255,0.82));
+      margin: 0;
+    }
+
+    .case-summary + .case-summary {
+      margin-top: 14px;
+    }
+
+    /* Rounded-top showcase container with notched caption tabs */
+    .case-showcase {
+      background: var(--case-panel, #17274E);
+      border-radius: 34px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .showcase-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--case-bg, #0E1B3A);
+    }
+
+    .showcase-notch {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      padding: 10px 20px;
+      border-radius: 18px 0 0 0;
+      background: var(--case-panel, #17274E);
+      color: var(--case-fg, #ffffff);
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .case-highlights {
+      padding: 28px 28px 54px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .hl-item {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--case-panel, rgba(255,255,255,0.06));
+    }
+
+    .hl-num {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      color: var(--case-accent, #38BDF8);
+      margin-bottom: 8px;
+    }
+
+    .hl-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--case-muted, rgba(255,255,255,0.85));
+    }
+
+    .next-project-btn {
+      margin: 40px auto 0;
+      padding: 14px 22px;
+      border-radius: 22px;
+      background: var(--case-panel, rgba(255,255,255,0.1));
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: transform 180ms ease;
+    }
+
+    .next-project-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .next-thumb {
+      width: 78px;
+      height: 50px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .next-label {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      color: var(--case-accent, #38BDF8);
+      text-align: left;
+    }
+
+    .next-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    /* Subtle Easter egg toast */
+    .egg-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      z-index: 120;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .egg-toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     /* Responsive */
-    @media (max-width: 900px) {
-      .shell {
+    @media (max-width: 980px) {
+      .hero {
         grid-template-columns: 1fr;
-        gap: 0;
+        padding: 100px 24px 36px;
+        min-height: auto;
       }
+      .hero-copy { padding-left: 0; }
+      .stamp-badge { margin-left: 12px; }
+      .hero-stage { height: 420px; min-height: 360px; }
 
-      .rail {
-        position: static;
-        height: auto;
-        padding: 36px 0 24px;
-        gap: 24px;
-      }
+      .holo-grid { grid-template-columns: 1fr; }
+      .holo-stage-wrap { height: 340px; order: -1; }
+      .exp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-      .rail-nav {
-        margin-top: 20px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 14px;
-      }
-
-      .rail-nav a .nav-bar {
-        display: none;
-      }
-
-      .main {
-        padding: 12px 0 72px;
-      }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-card { grid-template-columns: 1fr; padding: 36px 28px; }
+      .contact-stage { height: 240px; }
+      .case-header { grid-template-columns: 1fr; gap: 20px; }
     }
 
-    @media (max-width: 560px) {
-      .exp-row,
-      .stack-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 14px 16px;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
       }
-
-      .stage-wrap {
-        height: 152px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      .nav-pill a { padding: 7px 11px; font-size: 11.5px; }
+      .cta-pill { display: none; }
+      .exp-strip { grid-template-columns: 1fr; }
+      .projects-curtain { padding: 64px 20px 76px; border-radius: 30px; }
+      .contact-band { padding: 0 20px 36px; }
+      .footer { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 12px 20px 36px; }
+      .footer-right { justify-self: center; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Left Sticky Editorial Rail -->
-    <aside class="rail">
-      <div>
-        <h1 class="brand-name">Alnijam Mohd Asari</h1>
-        <p class="brand-role">L2 Software Engineer · Exact</p>
-        <p class="brand-pitch">
-          Building .NET accounting systems, Cloudflare edge ERPs, and automations that replace spreadsheet chaos.
-        </p>
-
-        <nav class="rail-nav" aria-label="Sections">
-          <a href="#about" class="is-active"><span class="nav-bar"></span>01 About</a>
-          <a href="#experience"><span class="nav-bar"></span>02 Experience</a>
-          <a href="#projects"><span class="nav-bar"></span>03 Projects</a>
-          <a href="#stack"><span class="nav-bar"></span>04 Stack</a>
-          <a href="#terminal"><span class="nav-bar"></span>05 Shell</a>
-        </nav>
-      </div>
-
-      <div class="rail-footer">
-        <div class="rail-links">
-          <a href="https://github.com/nijam001" target="_blank" rel="noopener noreferrer">github ↗</a>
-          <a href="https://www.linkedin.com/in/alnijambinmohdasari" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
-          <button id="btn-email" type="button">email</button>
-          <a href="https://nijammohd.my" target="_blank" rel="noopener noreferrer">nijammohd.my</a>
-        </div>
-
-        <div class="rail-meta">
-          <span>Melaka, MY</span>
-          <div class="meta-controls">
-            <button id="btn-secrets" type="button" class="secret-counter" title="Discoverable easter eggs">0/5</button>
-            <button id="btn-theme" type="button" class="kbd-btn" title="Switch Ink / Paper theme">ink</button>
-            <button id="btn-palette" type="button" class="kbd-btn" title="Command palette">⌘K</button>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Right Content Column -->
-    <main class="main">
-      <!-- Seamless Playable Ink Horizon -->
-      <section class="stage-block" aria-label="Interactive horizon runner">
-        <div id="stage-wrap" class="stage-wrap">
-          <canvas id="horizon-canvas"></canvas>
-        </div>
-        <div class="stage-bar">
-          <span id="stage-readout">scroll to travel · space jump · click/x slash</span>
-          <div class="stage-actions">
-            <span id="stage-score"></span>
-            <button id="btn-arcade" type="button">[play bug runner]</button>
-            <button id="btn-sfx" type="button">sfx:off</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 01 ABOUT -->
-      <section id="about" class="sec">
-        <div class="sec-head">
-          <h2 class="sec-title">01 / About</h2>
-        </div>
-        <p class="prose">
-          I'm a Software Engineering graduate from <strong>University of Malaya</strong> currently working as an L2 Software Engineer at <strong>Exact Asia Development Centre</strong> in Melaka, maintaining financial and cashflow systems in <strong>.NET</strong> and keeping customer SLAs green.
-        </p>
-        <p class="prose">
-          Before Exact, I built a Cloudflare-hosted manufacturing and logistics ERP at <strong>Houzs Century</strong> and wrote internal automations at <strong>WORQ</strong>. Most of the work I care about boils down to two things: modernizing legacy code without breaking production, and turning repetitive spreadsheet work into quiet, dependable software. Off the clock, I'm still working my way through <em>Hollow Knight: Silksong</em>.
-        </p>
-      </section>
-
-      <!-- 02 EXPERIENCE -->
-      <section id="experience" class="sec">
-        <div class="sec-head">
-          <h2 class="sec-title">02 / Experience</h2>
-        </div>
-        <div class="exp-list">
-          <article class="exp-row">
-            <div class="exp-date">2026 — NOW</div>
-            <div>
-              <h3 class="exp-role">L2 Software Engineer <span class="exp-org">· Exact Asia Development Centre</span></h3>
-              <p class="exp-desc">
-                Maintain core financial and cashflow workflows in Exact Online. Resolved 30+ critical customer defects within strict SLAs, migrated legacy modules to modern .NET, and sped up root-cause debugging across Splunk, Azure DevOps, and SSMS.
-              </p>
-              <div class="inline-tags">C# · .NET · SQL Server · Azure DevOps · Splunk</div>
-            </div>
-          </article>
-
-          <article class="exp-row">
-            <div class="exp-date">FEB — JUL 2026</div>
-            <div>
-              <h3 class="exp-role">IT Executive <span class="exp-org">· Houzs Century Sdn. Bhd.</span></h3>
-              <p class="exp-desc">
-                Built a unified ERP web app on Cloudflare Workers and D1 that moved 4 operational teams off spreadsheets. Shipped custom .NET Web APIs over Cloudflare Tunnels (-25% latency), unified 3 accounting systems, and deployed n8n WhatsApp workflows (-40% response time).
-              </p>
-              <div class="inline-tags">React · Hono · Cloudflare Workers · D1 · .NET · n8n</div>
-            </div>
-          </article>
-
-          <article class="exp-row">
-            <div class="exp-date">2024 — 2025</div>
-            <div>
-              <h3 class="exp-role">IT Intern <span class="exp-org">· WORQ</span></h3>
-              <p class="exp-desc">
-                Wrote 10+ Google Apps Scripts automating cross-department data sync (saving 15+ manual hours every week), shipped an internal ERP resource tool, and built automated reporting pipelines for operations.
-              </p>
-              <div class="inline-tags">Google Apps Script · Internal ERP · Data Pipelines</div>
-            </div>
-          </article>
-
-          <article class="exp-row">
-            <div class="exp-date">2022 — 2026</div>
-            <div>
-              <h3 class="exp-role">B.Sc. Computer Science (Software Engineering) <span class="exp-org">· University of Malaya</span></h3>
-              <p class="exp-desc">
-                CGPA 3.49 (Foundation of Physical Science CGPA 3.88; SPM 9A at SMK Seri Tanjong, Melaka). Focused on software maintenance, distributed components, applied ML, and IoT.
-              </p>
-              <div class="inline-tags">Software Engineering · AI / ML · Systems · IoT</div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 03 PROJECTS -->
-      <section id="projects" class="sec">
-        <div class="sec-head">
-          <h2 class="sec-title">03 / Selected Work</h2>
-          <div id="proj-filters" class="filter-row"></div>
-        </div>
-        <div id="proj-list" class="proj-list"></div>
-      </section>
-
-      <!-- 04 STACK -->
-      <section id="stack" class="sec">
-        <div class="sec-head">
-          <h2 class="sec-title">04 / Stack</h2>
-        </div>
-        <div class="stack-table">
-          <div class="stack-row">
-            <div class="stack-key">Languages</div>
-            <div class="stack-val">C#, Python, TypeScript, JavaScript, Java, C++, SQL, PHP</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-key">Frameworks</div>
-            <div class="stack-val">.NET, React + Vite, Hono, Node.js (Express), Spring Boot, OSGi, Socket.io, Web2py</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-key">Cloud &amp; Ops</div>
-            <div class="stack-val">Cloudflare (Workers, Pages, D1, R2, Tunnels), Azure DevOps, Docker, Splunk, SSMS, GCP, n8n</div>
-          </div>
-          <div class="stack-row">
-            <div class="stack-key">AI &amp; Hardware</div>
-            <div class="stack-val">Google Gemini (RAG), Scikit-learn, Pandas, NumPy, Arduino, Embedded C++</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05 SHELL -->
-      <section id="terminal" class="sec">
-        <div class="sec-head">
-          <h2 class="sec-title">05 / Shell</h2>
-        </div>
-        <div class="term-box">
-          <div id="term-log" class="term-log"></div>
-          <form id="term-form" class="term-form">
-            <span class="term-prompt">nijam@melaka:~$</span>
-            <input id="term-input" class="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="help, neofetch, git log, play, shaw..." />
-          </form>
-          <div class="term-hints">
-            <button type="button" data-cmd="neofetch">neofetch</button>
-            <button type="button" data-cmd="git log">git log</button>
-            <button type="button" data-cmd="ls projects">ls projects</button>
-            <button type="button" data-cmd="shaw">shaw</button>
-            <button type="button" data-cmd="play">play</button>
-          </div>
-        </div>
-      </section>
-
-      <footer class="colophon">
-        <span>Alnijam Bin Mohd Asari · 2026</span>
-        <span>Hand-coded HTML/CSS/Canvas · Zero frameworks</span>
-      </footer>
-    </main>
+  <!-- Smooth Custom Cursor -->
+  <div id="cursor" class="custom-cursor" aria-hidden="true">
+    <span class="cursor-arrow">→</span>
   </div>
 
-  <!-- Command Palette (⌘K) -->
-  <div id="overlay-palette" class="overlay" role="dialog" aria-modal="true" aria-label="Command palette">
-    <div class="palette">
-      <input id="palette-input" class="palette-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to section, run a command..." />
-      <div id="palette-list" class="palette-list"></div>
+  <!-- Floating Top Header -->
+  <header id="topbar" class="topbar">
+    <button id="brand-cube" type="button" class="brand-cube" aria-label="Back to top">&lt;&gt;</button>
+
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#about" data-nav="about">ABOUT</a>
+      <a href="#projects" data-nav="projects">PROJECTS</a>
+      <a href="#contact" data-nav="contact">CONTACT</a>
+    </nav>
+
+    <div class="topbar-right">
+      <a href="mailto:nijammohd12@gmail.com" class="cta-pill" data-cursor="pointer">GET IN TOUCH</a>
+      <button id="sound-btn" type="button" class="sound-btn" aria-label="Enable sounds" title="Toggle lo-fi synth & UI sounds" data-cursor="pointer">
+        <svg id="sound-icon-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+        <svg id="sound-icon-on" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
     </div>
-  </div>
+  </header>
 
-  <!-- Quiet Secrets Drawer -->
-  <div id="overlay-secrets" class="overlay" role="dialog" aria-modal="true" aria-label="Discovered secrets">
-    <div class="palette">
-      <div style="padding: 12px 16px; border-bottom: 1px solid var(--line); display:flex; justify-content:space-between; font-size:0.8rem;">
-        <span>easter eggs</span>
-        <button id="btn-close-secrets" type="button" style="color:var(--ink-faint);">esc</button>
+  <!-- SECTION 1: HERO CURTAIN -->
+  <div class="hero-curtain">
+    <section id="hero" class="hero">
+      <div class="hero-copy">
+        <h1 class="hero-name">Alnijam<br />Mohd Asari</h1>
+        <div id="hero-stamp" class="stamp-badge" aria-label="Software Engineer">SOFTWARE ENGINEER</div>
+        <p class="hero-sub">
+          L2 Software Engineer at Exact in Melaka, Malaysia — building .NET accounting systems, Cloudflare Workers ERPs, and automations that replace spreadsheet chaos.
+        </p>
+        <div class="hero-micro-hint">
+          <span>Click the desk Hornet figurine or toggle sound</span>
+        </div>
       </div>
-      <div id="secrets-body" class="secrets-body"></div>
-    </div>
+
+      <div id="hero-stage" class="hero-stage">
+        <canvas id="hero-canvas"></canvas>
+        <div id="music-notes" class="music-notes" aria-hidden="true"></div>
+      </div>
+
+      <div id="scroll-cue" class="scroll-cue" aria-hidden="true">
+        <div class="mouse-icon"></div>
+        <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 2 8 8 14 2"></polyline>
+        </svg>
+      </div>
+    </section>
   </div>
 
-  <div id="whisper" class="whisper" aria-live="polite"></div>
+  <!-- SECTION 2: ABOUT — COBALT 3D HOLOGRAM SCANNER CHAMBER -->
+  <section id="about" class="about-chamber">
+    <div class="chamber-floor" aria-hidden="true"></div>
+    <div class="chamber-inner">
+      <div class="holo-grid">
+        <!-- Left HUD Callouts -->
+        <div class="hud-col">
+          <div class="hud-box" data-hud="1">
+            <h2 class="hud-label"><span class="hud-dot"></span>ALNIJAM / MELAKA, MY</h2>
+            <p>
+              University of Malaya Software Engineering graduate (CGPA 3.49), currently an <strong>L2 Software Engineer</strong> at <strong>Exact Asia Development Centre</strong> keeping core financial &amp; cashflow systems rock-solid under tight SLAs.
+            </p>
+          </div>
+          <div class="hud-box" data-hud="2">
+            <h2 class="hud-label"><span class="hud-dot"></span>WHAT I LOVE BUILDING</h2>
+            <p>
+              Modernizing legacy monoliths without breaking production, replacing messy spreadsheets with edge-hosted ERPs, and wiring practical AI &amp; n8n workflows. Off-hours: still working on beating <em>Hollow Knight: Silksong</em>.
+            </p>
+          </div>
+        </div>
 
-  <script>
-    (function () {
-      'use strict';
+        <!-- Center 3D Hologram Pedestal -->
+        <div id="holo-stage-wrap" class="holo-stage-wrap">
+          <canvas id="holo-canvas"></canvas>
+          <div id="pedestal-counter" class="pedestal-readout">000</div>
+        </div>
 
-      // =======================================================================
-      // DATA
-      // =======================================================================
-      const PROJECTS = [
-        {
-          id: 'houzs-erp',
-          name: 'Houzs Total ERP',
-          category: 'Full-Stack',
-          year: '2026',
-          summary: 'Edge-hosted logistics & manufacturing ERP replacing spreadsheets across 4 teams.',
-          detail: 'Built to eliminate manual re-entry across 3 accounting tools and automate shortest-trip revenue calculations for delivery and manufacturing operations.',
-          points: [
-            'React + Vite frontend backed by Hono on Cloudflare Workers, D1 SQLite, and R2 object storage.',
-            'AutoCount accounting integration isolated as a dedicated Worker microservice with Resend emails.',
-            'Modules for Sales Orders, Purchase Orders, QMS, Trip Routing, and Project Tracking.'
-          ],
-          stack: 'React · Vite · Hono · Cloudflare Workers · D1 · R2 · AutoCount API',
-          links: [
-            { label: 'nijammohd.my', url: 'https://nijammohd.my' },
-            { label: 'github', url: 'https://github.com/nijam001' }
-          ]
-        },
-        {
-          id: 'ai-lesson-planner',
-          name: 'AI Lesson Planner',
-          category: 'AI / ML',
-          year: '2025–26',
-          summary: 'Gemini RAG + Socket.io lesson planning studio aligned to Malaysian Scheme of Work.',
-          detail: 'Automates 60-minute curriculum-aligned lesson planning for educators using uploaded syllabus materials, teacher pattern history, and live generation streams.',
-          points: [
-            'Material-grounded Google Gemini RAG pipeline with structured JSON output validation.',
-            'Socket.io WebSocket status alerts during long-running plan generation.',
-            'Token-gated school registration and teacher lesson-pattern analyzer.'
-          ],
-          stack: 'Google Gemini · RAG · MongoDB · Express · React · Node.js · Socket.io',
-          links: [
-            { label: 'live app', url: 'https://ai-lesson-planning.vercel.app/' },
-            { label: 'source', url: 'https://github.com/nijam001/AI-Lesson-Planner' }
-          ]
-        },
-        {
-          id: 'skynet',
-          name: 'Skynet',
-          category: 'Systems',
-          year: '2025–26',
-          summary: 'Refactored a monolithic legacy flight management system into dynamic OSGi modules.',
-          detail: 'Applied component-based software architecture to break apart a tightly coupled Java flight system into independently deployable OSGi + Spring bundles.',
-          points: [
-            'Isolated core booking and scheduling domains into dynamic OSGi service bundles.',
-            'Containerized the entire build and runtime stack with Docker for reproducible local runs.'
-          ],
-          stack: 'Java · Spring Framework · OSGi · Docker',
-          links: [
-            { label: 'source', url: 'https://github.com/PinkyP17/Skynet' }
-          ]
-        },
-        {
-          id: 'sahana-eden',
-          name: 'Sahana Eden Maintenance',
-          category: 'Systems',
-          year: '2025–26',
-          summary: 'Led legacy stabilization and bug hunting on the open-source disaster relief platform.',
-          detail: 'Maintenance lead for a legacy Web2py codebase—tracking down PDF export TypeErrors, untangling brittle controllers, and rewriting contributor docs.',
-          points: [
-            'Diagnosed deep Web2py runtime and PDF generation regressions without breaking downstream endpoints.',
-            'Containerized local maintenance setup in Docker and updated developer documentation.'
-          ],
-          stack: 'Python · Web2py · Docker · SCSS · JavaScript',
-          links: [
-            { label: 'source', url: 'https://github.com/nijam001/Sahana-Eden' }
-          ]
-        },
-        {
-          id: 'speakmath',
-          name: 'SpeakMath',
-          category: 'AI / ML',
-          year: '2025–26',
-          summary: 'Hybrid natural-language math parser with deterministic verification + Gemini fallback.',
-          detail: 'Validates and evaluates structured math expressions natively first, escalating only ambiguous natural-language queries to Google Gemini.',
-          points: [
-            'Custom syntax checker catches malformed expressions before evaluation.',
-            'Hybrid routing keeps deterministic math fast and exact while handling messy human phrasing.'
-          ],
-          stack: 'Python · Custom Parser · Google Gemini',
-          links: [
-            { label: 'source', url: 'https://github.com/nijam001/SpeakMath' }
-          ]
-        },
-        {
-          id: 'smartgrow',
-          name: 'SmartGrow',
-          category: 'IoT',
-          year: '2025',
-          summary: 'Modular Arduino plant-watering system featured in the UM FSKTM Newsletter.',
-          detail: 'Designed modular sensor-driven watering hardware and embedded C++ firmware under formal software process quality workflows.',
-          points: [
-            'Automated soil-moisture sensing and relay actuation on Arduino microcontrollers.',
-            'Published in the University of Malaya FSKTM Research Newsletter (July 2025).'
-          ],
-          stack: 'Arduino · Embedded C++ · Microcontrollers',
-          links: [
-            { label: 'newsletter pdf', url: 'https://fsktm.um.edu.my/fsktm/doc/research/newsletter/July25/16-july.pdf' }
-          ]
-        },
-        {
-          id: 'diabetes-ml',
-          name: 'Diabetes Risk Classifier',
-          category: 'AI / ML',
-          year: '2024',
-          summary: 'Multi-class clinical ML classifier hitting 98% accuracy with Random Forest.',
-          detail: 'Cleaned clinical records (missing values, outliers, normalization) and benchmarked KNN, Logistic Regression, and Random Forest across Non-Diabetic, Pre-Diabetic, and Diabetic classes.',
-          points: [
-            'Achieved 98% accuracy using Random Forest after systematic EDA and feature scaling.'
-          ],
-          stack: 'Python · Pandas · NumPy · Scikit-learn · Colab',
-          links: [
-            { label: 'github', url: 'https://github.com/nijam001' }
-          ]
-        }
-      ];
+        <!-- Right HUD Skills -->
+        <div class="hud-col">
+          <div class="hud-box" data-hud="3">
+            <h2 class="hud-label"><span class="hud-dot"></span>CORE SKILLS</h2>
+            <ul class="hud-skills">
+              <li>C# &amp; .NET (Legacy Modernization)</li>
+              <li>React, Vite &amp; TypeScript</li>
+              <li>Cloudflare Workers, D1 &amp; Hono</li>
+              <li>Python, Google Gemini &amp; RAG</li>
+              <li>Azure DevOps, Docker, Splunk &amp; SSMS</li>
+              <li>n8n, Google Apps Script &amp; Arduino IoT</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
-      const SECRETS = [
-        { id: 'slash', name: 'needle strike', hint: 'slash a bug in the top horizon runner' },
-        { id: 'neofetch', name: 'neofetch', hint: 'run neofetch in the shell' },
-        { id: 'shaw', name: 'shaw!', hint: 'summon hornet in the shell' },
-        { id: 'gitlog', name: 'git log', hint: 'inspect commit history in the shell' },
-        { id: 'konami', name: '↑↑↓↓←→←→ba', hint: 'classic cheat code anywhere on the page' }
-      ];
+      <!-- Compact Experience Timeline -->
+      <div class="exp-strip">
+        <article class="exp-node">
+          <div class="exp-node-year">2026 — NOW</div>
+          <h3>L2 Software Engineer</h3>
+          <div class="exp-node-org">Exact Asia Dev Centre · Melaka</div>
+          <p>Resolved 30+ critical SLA bugs, modernized legacy .NET modules, and maintained Exact Online financial &amp; cashflow features.</p>
+        </article>
+        <article class="exp-node">
+          <div class="exp-node-year">FEB — JUL 2026</div>
+          <h3>IT Executive (Contract)</h3>
+          <div class="exp-node-org">Houzs Century · Kuala Lumpur</div>
+          <p>Shipped Houzs Total ERP on Cloudflare Workers/D1 for 4 teams, cut API latency 25% via .NET/Tunnels, and automated ops with n8n (-40% response time).</p>
+        </article>
+        <article class="exp-node">
+          <div class="exp-node-year">2024 — 2025</div>
+          <h3>IT Intern</h3>
+          <div class="exp-node-org">WORQ · Kuala Lumpur</div>
+          <p>Built 10+ Google Apps Scripts saving 15+ manual hours weekly, launched an internal ERP resource tool, and automated executive reporting.</p>
+        </article>
+        <article class="exp-node">
+          <div class="exp-node-year">2022 — 2026</div>
+          <h3>B.Sc. Software Engineering</h3>
+          <div class="exp-node-org">University of Malaya · KL</div>
+          <p>Graduated CGPA 3.49 (Foundation 3.88; SPM 9A). Published SmartGrow IoT in UM FSKTM Newsletter &amp; led Sahana Eden maintenance.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      // =======================================================================
-      // STATE & PERSISTENCE
-      // =======================================================================
-      const STORE_KEY = 'nijam_folio_v3';
-      let state = {
-        theme: 'ink',
-        sfx: false,
-        bestScore: 0,
-        secrets: {},
-        hornetMode: false
-      };
+  <!-- SECTION 3: PROJECTS CURTAIN -->
+  <section id="projects" class="projects-curtain">
+    <div class="projects-inner">
+      <div class="projects-head">
+        <div class="selected-stamp">SELECTED</div>
+        <h2 class="section-h2">Projects</h2>
+      </div>
+      <div id="projects-grid" class="projects-grid"></div>
+    </div>
+  </section>
 
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
-      } catch (_) {}
+  <!-- SECTION 4: CONTACT BAND -->
+  <section id="contact" class="contact-band">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <h2>Let's work<br />together!</h2>
+        <p>
+          Looking for an engineer who cares about clean architecture, fast shipping, and turning messy workflows into dependable tools? Drop a note anytime.
+        </p>
+        <div class="social-row">
+          <button id="copy-email-btn" type="button" class="email-chip" data-cursor="pointer">nijammohd12@gmail.com</button>
+          <a href="https://github.com/nijam001" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub" data-cursor="pointer">GH</a>
+          <a href="https://www.linkedin.com/in/alnijambinmohdasari" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn" data-cursor="pointer">in</a>
+          <a href="https://nijammohd.my" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Website" data-cursor="pointer">MY</a>
+        </div>
+      </div>
+      <div id="contact-stage" class="contact-stage">
+        <canvas id="contact-canvas"></canvas>
+      </div>
+    </div>
+  </section>
 
-      function persist() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>© 2026 Alnijam Bin Mohd Asari</span>
+    <button id="back-top" type="button" class="back-top" aria-label="Back to top" data-cursor="pointer">↑</button>
+    <div class="footer-right">
+      <span>Melaka, Malaysia</span>
+      <span>Three.js + Web Audio</span>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC CASE STUDY OVERLAY (/project/<slug> experience) -->
+  <div id="case-overlay" class="case-overlay" role="dialog" aria-modal="true" aria-label="Project case study">
+    <div class="case-topbar">
+      <button id="case-back" type="button" class="case-back" aria-label="Back to projects" data-cursor="pointer">&lt;</button>
+      <div id="case-slug-pill" style="font-family:var(--font-pixel); font-size:12px; opacity:0.75;"></div>
+    </div>
+    <div id="case-content" class="case-inner"></div>
+  </div>
+
+  <div id="egg-toast" class="egg-toast" aria-live="polite"></div>
+
+  <script type="module">
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    // =========================================================================
+    // 1. REAL PROJECT DATA + CUSTOM DYNAMIC CASE-STUDY THEMES & SVG ARTWORKS
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: 'houzs-erp',
+        title: 'Houzs Total ERP',
+        short: 'Edge-hosted logistics & manufacturing ERP on Cloudflare Workers.',
+        tag: 'FULLSTACK',
+        theme: { bg: '#121D36', panel: '#1B2A4D', fg: '#FFFFFF', muted: '#C4D2EC', accent: '#FF7A00' },
+        pills: [
+          { name: 'React + Vite', color: '#0284C7' },
+          { name: 'Hono', color: '#E36002' },
+          { name: 'Cloudflare Workers', color: '#F38020' },
+          { name: 'D1 SQLite', color: '#2563EB' },
+          { name: 'R2 & Resend', color: '#0D9488' }
+        ],
+        summary1: 'Architected an end-to-end industrial ERP web application for Houzs Century to replace fragmented spreadsheets across 4 internal operational and manufacturing teams.',
+        summary2: 'Combines Sales Orders, Purchase Orders, Quality Management, Project Tracking, and automatic shortest-trip routing to maximize revenue per delivery run—backed by a Worker-hosted AutoCount accounting microservice.',
+        highlights: [
+          'Moved 4 operational teams off error-prone spreadsheets into a single edge-hosted web platform.',
+          'Built custom .NET Web APIs connected to SQL Server over Cloudflare Tunnels, cutting network latency by 25%.',
+          'Deployed n8n WhatsApp notification triggers and automated Google Sheets sync, slashing manual response time by 40%.'
+        ],
+        liveUrl: 'https://nijammohd.my',
+        repoUrl: 'https://github.com/nijam001',
+        art: () => `
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="400" fill="#142240"/>
+            <circle cx="520" cy="80" r="140" fill="#FF7A00" opacity="0.16"/>
+            <rect x="44" y="42" width="552" height="316" rx="18" fill="#1C2E54" stroke="#2D4678" stroke-width="2"/>
+            <rect x="68" y="66" width="130" height="268" rx="12" fill="#142240"/>
+            <rect x="84" y="88" width="84" height="12" rx="6" fill="#FF7A00"/>
+            <rect x="84" y="118" width="96" height="10" rx="5" fill="#46639A"/>
+            <rect x="84" y="142" width="76" height="10" rx="5" fill="#324B7C"/>
+            <rect x="84" y="166" width="88" height="10" rx="5" fill="#324B7C"/>
+            <rect x="84" y="190" width="68" height="10" rx="5" fill="#324B7C"/>
+            <rect x="218" y="66" width="170" height="92" rx="14" fill="#233966"/>
+            <text x="236" y="96" fill="#9BB3DE" font-family="monospace" font-size="13">TRIPS OPTIMIZED</text>
+            <text x="236" y="136" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="34">-25% LAT</text>
+            <rect x="404" y="66" width="168" height="92" rx="14" fill="#233966"/>
+            <text x="422" y="96" fill="#9BB3DE" font-family="monospace" font-size="13">OPS RESPONSE</text>
+            <text x="422" y="136" fill="#38D9A9" font-family="sans-serif" font-weight="900" font-size="34">-40% TIME</text>
+            <rect x="218" y="176" width="354" height="158" rx="14" fill="#142240"/>
+            <path d="M248 296 L310 246 L378 268 L452 214 L540 226" fill="none" stroke="#FF7A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="248" cy="296" r="7" fill="#FFFFFF"/>
+            <circle cx="310" cy="246" r="7" fill="#FFFFFF"/>
+            <circle cx="378" cy="268" r="7" fill="#FFFFFF"/>
+            <circle cx="452" cy="214" r="8" fill="#FF7A00"/>
+            <circle cx="540" cy="226" r="7" fill="#38D9A9"/>
+            <text x="242" y="204" fill="#9BB3DE" font-family="monospace" font-size="13">CLOUDFLARE WORKERS · D1 · AUTOCOUNT</text>
+          </svg>`
+      },
+      {
+        id: 'ai-lesson-planner',
+        title: 'AI Lesson Planner',
+        short: 'Google Gemini RAG + Socket.io lesson studio for Malaysian educators.',
+        tag: 'AI / FULLSTACK',
+        theme: { bg: '#F4F7FB', panel: '#E2ECFA', fg: '#172033', muted: '#4A5975', accent: '#2563EB' },
+        pills: [
+          { name: 'Google Gemini', color: '#2563EB' },
+          { name: 'RAG', color: '#0891B2' },
+          { name: 'MERN Stack', color: '#059669' },
+          { name: 'Socket.io', color: '#1E293B' }
+        ],
+        summary1: 'Full-stack MERN web platform built to automate Scheme of Work (SoW) aligned 60-minute lesson plans for Malaysian teachers using Google Gemini with Retrieval-Augmented Generation.',
+        summary2: 'Features real-time Socket.io status notifications during generation, school token registration flows, and teacher lesson-pattern analytics so generated plans match each classroom style.',
+        highlights: [
+          'Material-grounded Gemini RAG prompt builder tailored to Malaysian syllabus Scheme of Work (SoW) structures.',
+          'Live Socket.io WebSocket status alerts keep educators updated throughout AI plan generation.',
+          'Deployed live on Vercel with teacher pattern analysis and token-gated school onboarding.'
+        ],
+        liveUrl: 'https://ai-lesson-planning.vercel.app/',
+        repoUrl: 'https://github.com/nijam001/AI-Lesson-Planner',
+        art: () => `
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="400" fill="#E8F0FC"/>
+            <circle cx="110" cy="340" r="130" fill="#2563EB" opacity="0.12"/>
+            <rect x="48" y="42" width="544" height="316" rx="20" fill="#FFFFFF" stroke="#C8DAFA" stroke-width="2"/>
+            <rect x="76" y="72" width="210" height="24" rx="8" fill="#2563EB"/>
+            <text x="90" y="89" fill="#FFFFFF" font-family="monospace" font-size="13" font-weight="700">GEMINI RAG STUDIO</text>
+            <rect x="430" y="72" width="134" height="24" rx="12" fill="#DCFCE7"/>
+            <text x="450" y="88" fill="#15803D" font-family="monospace" font-size="12" font-weight="700">SOCKET LIVE</text>
+            <rect x="76" y="120" width="290" height="206" rx="14" fill="#F4F8FF" stroke="#D7E5FC"/>
+            <rect x="96" y="144" width="180" height="14" rx="7" fill="#1E3A8A"/>
+            <rect x="96" y="172" width="246" height="10" rx="5" fill="#94A3B8"/>
+            <rect x="96" y="192" width="224" height="10" rx="5" fill="#94A3B8"/>
+            <rect x="96" y="212" width="236" height="10" rx="5" fill="#94A3B8"/>
+            <rect x="96" y="246" width="110" height="32" rx="10" fill="#2563EB"/>
+            <text x="116" y="266" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="13">GENERATE</text>
+            <rect x="386" y="120" width="178" height="94" rx="14" fill="#1E293B"/>
+            <text x="404" y="152" fill="#38BDF8" font-family="monospace" font-size="12">SoW CONTEXT</text>
+            <rect x="404" y="168" width="136" height="8" rx="4" fill="#475569"/>
+            <rect x="404" y="186" width="108" height="8" rx="4" fill="#475569"/>
+            <rect x="386" y="232" width="178" height="94" rx="14" fill="#DBEAFE"/>
+            <text x="404" y="264" fill="#1D4ED8" font-family="monospace" font-size="12" font-weight="700">60-MIN PLAN</text>
+            <text x="404" y="298" fill="#1E3A8A" font-family="sans-serif" font-weight="900" font-size="26">VERCEL ↗</text>
+          </svg>`
+      },
+      {
+        id: 'skynet',
+        title: 'Skynet Flight OSGi',
+        short: 'Legacy monolithic flight system refactored into dynamic OSGi modules.',
+        tag: 'SYSTEMS',
+        theme: { bg: '#0D1B2A', panel: '#1B2F47', fg: '#F8FAFC', muted: '#B8CBE0', accent: '#38BDF8' },
+        pills: [
+          { name: 'Java', color: '#EA580C' },
+          { name: 'Spring Framework', color: '#16A34A' },
+          { name: 'OSGi', color: '#0284C7' },
+          { name: 'Docker', color: '#2563EB' }
+        ],
+        summary1: 'Modernized a tightly coupled legacy flight management monolith using Component-Based Software Development principles.',
+        summary2: 'Decomposed core flight scheduling and booking domains into dynamic OSGi bundles wired with Spring Framework, then containerized the full stack with Docker for one-command team setups.',
+        highlights: [
+          'Broke apart monolithic Java packages into hot-swappable OSGi service bundles.',
+          'Integrated Spring Framework dependency wiring across clean module boundaries.',
+          'Packaged consistent multi-service development and runtime containers in Docker.'
+        ],
+        liveUrl: 'https://github.com/PinkyP17/Skynet',
+        repoUrl: 'https://github.com/PinkyP17/Skynet',
+        art: () => `
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="400" fill="#0F2034"/>
+            <line x1="180" y1="200" x2="320" y2="110" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 6"/>
+            <line x1="180" y1="200" x2="320" y2="290" stroke="#38BDF8" stroke-width="3" stroke-dasharray="6 6"/>
+            <line x1="320" y1="110" x2="480" y2="200" stroke="#34D399" stroke-width="3"/>
+            <line x1="320" y1="290" x2="480" y2="200" stroke="#34D399" stroke-width="3"/>
+            <rect x="76" y="156" width="144" height="88" rx="18" fill="#1B3452" stroke="#38BDF8" stroke-width="2.5"/>
+            <text x="148" y="196" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="16">OSGi CORE</text>
+            <text x="148" y="218" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="12">BUNDLE 01</text>
+            <rect x="256" y="66" width="144" height="84" rx="18" fill="#1B3452" stroke="#34D399" stroke-width="2.5"/>
+            <text x="328" y="106" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="16">FLIGHT SVC</text>
+            <text x="328" y="128" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="12">SPRING</text>
+            <rect x="256" y="250" width="144" height="84" rx="18" fill="#1B3452" stroke="#F59E0B" stroke-width="2.5"/>
+            <text x="328" y="290" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="16">BOOKING</text>
+            <text x="328" y="312" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="12">DYNAMIC</text>
+            <rect x="444" y="156" width="128" height="88" rx="18" fill="#2563EB"/>
+            <text x="508" y="196" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="16">DOCKER</text>
+            <text x="508" y="218" text-anchor="middle" fill="#DBEAFE" font-family="monospace" font-size="12">DEPLOY</text>
+          </svg>`
+      },
+      {
+        id: 'sahana-eden',
+        title: 'Sahana Eden',
+        short: 'Open-source disaster management legacy maintenance & stabilization.',
+        tag: 'MAINTENANCE',
+        theme: { bg: '#102A24', panel: '#193E36', fg: '#F4FAF7', muted: '#B6D6CC', accent: '#34D399' },
+        pills: [
+          { name: 'Python', color: '#2563EB' },
+          { name: 'Web2py', color: '#059669' },
+          { name: 'Docker', color: '#0284C7' },
+          { name: 'SCSS / JS', color: '#D97706' }
+        ],
+        summary1: 'Led the maintenance team stabilizing the open-source Sahana Eden humanitarian disaster management platform built on Web2py.',
+        summary2: 'Hunted down stubborn runtime and PDF generation TypeErrors, refactored brittle spaghetti code paths, and overhauled developer documentation so future contributors can onboard cleanly.',
+        highlights: [
+          'Tracked and patched critical Web2py PDF export & controller regressions.',
+          'Refactored tangled legacy code while preserving backward compatibility.',
+          'Containerized the legacy stack and updated maintainer guides.'
+        ],
+        liveUrl: 'https://github.com/nijam001/Sahana-Eden',
+        repoUrl: 'https://github.com/nijam001/Sahana-Eden',
+        art: () => `
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="400" fill="#123029"/>
+            <circle cx="320" cy="200" r="140" fill="none" stroke="#34D399" stroke-width="2" opacity="0.22"/>
+            <circle cx="320" cy="200" r="92" fill="none" stroke="#34D399" stroke-width="2" opacity="0.35"/>
+            <circle cx="320" cy="200" r="44" fill="#34D399" opacity="0.2"/>
+            <circle cx="320" cy="200" r="10" fill="#34D399"/>
+            <rect x="64" y="54" width="218" height="72" rx="14" fill="#1A453B" stroke="#2D6A5B"/>
+            <text x="84" y="84" fill="#34D399" font-family="monospace" font-size="12">WEB2PY LEGACY</text>
+            <text x="84" y="108" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="18">BUGS PATCHED ✓</text>
+            <rect x="378" y="274" width="200" height="72" rx="14" fill="#1A453B" stroke="#2D6A5B"/>
+            <text x="398" y="304" fill="#A7F3D0" font-family="monospace" font-size="12">DISASTER RELIEF</text>
+            <text x="398" y="328" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="18">SAHANA EDEN</text>
+          </svg>`
+      },
+      {
+        id: 'speakmath-smartgrow',
+        title: 'SpeakMath & SmartGrow',
+        short: 'Hybrid Python/Gemini math parser + UM-published Arduino IoT watering system.',
+        tag: 'PARSER + IOT',
+        theme: { bg: '#231917', panel: '#342522', fg: '#FAF4EC', muted: '#D4C3B8', accent: '#E85D4A' },
+        pills: [
+          { name: 'Python Parser', color: '#2563EB' },
+          { name: 'Google Gemini', color: '#EA580C' },
+          { name: 'Arduino C++', color: '#0D9488' },
+          { name: 'UM Newsletter', color: '#D97706' }
+        ],
+        summary1: 'SpeakMath pairs a custom syntax-verifying Python parser with an automatic Google Gemini fallback for ambiguous natural-language math expressions—keeping deterministic math exact while handling human phrasing.',
+        summary2: 'SmartGrow is a modular Arduino & Embedded C++ IoT plant-watering system developed under formal Software Process Quality practices and featured in the University of Malaya FSKTM Research Newsletter (July 2025).',
+        highlights: [
+          'SpeakMath: formal syntax verifier catches malformed input before evaluation and routes complex queries to Gemini.',
+          'SmartGrow: automated soil-moisture sensing and actuator firmware in Embedded C++.',
+          'Also built a Random Forest Diabetes Risk Classifier hitting 98% clinical accuracy.'
+        ],
+        liveUrl: 'https://fsktm.um.edu.my/fsktm/doc/research/newsletter/July25/16-july.pdf',
+        repoUrl: 'https://github.com/nijam001/SpeakMath',
+        art: () => `
+          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="400" fill="#261B18"/>
+            <rect x="44" y="46" width="264" height="308" rx="18" fill="#362622"/>
+            <text x="68" y="88" fill="#FF8C69" font-family="monospace" font-size="13" font-weight="700">SPEAKMATH.PY</text>
+            <rect x="68" y="112" width="216" height="48" rx="10" fill="#261B18"/>
+            <text x="84" y="141" fill="#FAF4EC" font-family="monospace" font-size="14">"sum of 42 and 9"</text>
+            <text x="176" y="186" text-anchor="middle" fill="#FF8C69" font-family="monospace" font-size="18">↓</text>
+            <rect x="68" y="202" width="216" height="52" rx="10" fill="#E85D4A"/>
+            <text x="176" y="233" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="18">AST → 51</text>
+            <text x="68" y="290" fill="#D4C3B8" font-family="monospace" font-size="12">FALLBACK: GEMINI LLM</text>
+            <rect x="332" y="46" width="264" height="308" rx="18" fill="#1E352D"/>
+            <text x="356" y="88" fill="#4ADE80" font-family="monospace" font-size="13" font-weight="700">SMARTGROW IOT</text>
+            <circle cx="464" cy="196" r="56" fill="#284B3F"/>
+            <path d="M464 232 L464 176 M464 202 C436 196 432 168 462 174 M464 190 C492 184 496 156 466 164" fill="none" stroke="#4ADE80" stroke-width="6" stroke-linecap="round"/>
+            <text x="464" y="296" text-anchor="middle" fill="#FAF4EC" font-family="sans-serif" font-weight="800" font-size="15">UM FSKTM PUBLISHED</text>
+            <text x="464" y="318" text-anchor="middle" fill="#86EFAC" font-family="monospace" font-size="12">ARDUINO · EMBEDDED C++</text>
+          </svg>`
       }
+    ];
 
-      // =======================================================================
-      // SUBTLE AUDIO (OFF BY DEFAULT)
-      // =======================================================================
-      let audioCtx = null;
-      function beep(freq, dur, type = 'triangle', vol = 0.04) {
-        if (!state.sfx) return;
+    // =========================================================================
+    // 2. WEB AUDIO LO-FI CHORD SYNTH + UI SFX (Starts Muted, Plays Floating Notes)
+    // =========================================================================
+    let soundOn = false;
+    let audioCtx = null;
+    let lofiTimer = null;
+    let noteTimer = null;
+    let chordStep = 0;
+
+    const LOFI_CHORDS = [
+      [261.63, 329.63, 392.00, 493.88], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00], // Am7
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00]  // G6
+    ];
+
+    function ensureAudio() {
+      if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        const now = audioCtx.currentTime;
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(vol, now + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        o.connect(g);
-        g.connect(audioCtx.destination);
-        o.start(now);
-        o.stop(now + dur + 0.01);
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playUiPop(freq = 580) {
+      if (!soundOn) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, now);
+      o.frequency.exponentialRampToValueAtTime(freq * 1.25, now + 0.055);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.045, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(now);
+      o.stop(now + 0.09);
+    }
+
+    function playLofiChord() {
+      if (!soundOn) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const notes = LOFI_CHORDS[chordStep % LOFI_CHORDS.length];
+      chordStep += 1;
+      const now = ctx.currentTime;
+      notes.forEach((freq, idx) => {
+        const o = ctx.createOscillator();
+        const f = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(freq, now + idx * 0.05);
+        f.type = 'lowpass';
+        f.frequency.setValueAtTime(920, now);
+        g.gain.setValueAtTime(0.0001, now + idx * 0.05);
+        g.gain.exponentialRampToValueAtTime(0.016, now + idx * 0.05 + 0.25);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+        o.connect(f);
+        f.connect(g);
+        g.connect(ctx.destination);
+        o.start(now + idx * 0.05);
+        o.stop(now + 2.5);
+      });
+    }
+
+    function spawnFloatingNote() {
+      if (!soundOn) return;
+      const wrap = document.getElementById('music-notes');
+      const el = document.createElement('span');
+      const glyphs = ['♪', '♫', '♩'];
+      const colors = ['#FF7A00', '#1C3468', '#00A8E8', '#E85D4A'];
+      el.className = 'music-note';
+      el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+      el.style.left = `${(Math.random() - 0.5) * 26}px`;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    function setSound(enabled) {
+      soundOn = enabled;
+      const btn = document.getElementById('sound-btn');
+      btn.classList.toggle('is-on', soundOn);
+      btn.setAttribute('aria-label', soundOn ? 'Disable sounds' : 'Enable sounds');
+      document.getElementById('sound-icon-off').style.display = soundOn ? 'none' : 'block';
+      document.getElementById('sound-icon-on').style.display = soundOn ? 'block' : 'none';
+      clearInterval(lofiTimer);
+      clearInterval(noteTimer);
+      if (soundOn) {
+        ensureAudio();
+        playUiPop(620);
+        playLofiChord();
+        spawnFloatingNote();
+        lofiTimer = setInterval(playLofiChord, 2600);
+        noteTimer = setInterval(spawnFloatingNote, 950);
+      }
+    }
+
+    document.getElementById('sound-btn').addEventListener('click', () => setSound(!soundOn));
+
+    // =========================================================================
+    // 3. TEXT-SCRAMBLE REVEAL ON HERO STAMP ("SOFTWARE ENGINEER")
+    // =========================================================================
+    function scrambleText(el, finalText) {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#';
+      let frame = 0;
+      const total = 26;
+      const id = setInterval(() => {
+        frame += 1;
+        const revealed = Math.floor((frame / total) * finalText.length);
+        let out = '';
+        for (let i = 0; i < finalText.length; i++) {
+          if (finalText[i] === ' ') out += ' ';
+          else if (i < revealed) out += finalText[i];
+          else out += chars[Math.floor(Math.random() * chars.length)];
+        }
+        el.textContent = out;
+        if (frame >= total) {
+          el.textContent = finalText;
+          clearInterval(id);
+        }
+      }, 34);
+    }
+    scrambleText(document.getElementById('hero-stamp'), 'SOFTWARE ENGINEER');
+
+    // =========================================================================
+    // 4. CUSTOM SMOOTH CURSOR
+    // =========================================================================
+    const cursorEl = document.getElementById('cursor');
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+
+    window.addEventListener('mousemove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener('mouseover', (e) => {
+      const arrowTarget = e.target.closest('[data-cursor="arrow"]');
+      const ptrTarget = e.target.closest('[data-cursor="pointer"], a, button');
+      cursorEl.classList.remove('is-arrow', 'is-pointer');
+      if (arrowTarget) {
+        const accent = arrowTarget.dataset.cursorAccent || '';
+        cursorEl.style.setProperty('--cursor-accent', accent || 'var(--orange)');
+        cursorEl.classList.add('is-arrow');
+      } else if (ptrTarget) {
+        cursorEl.classList.add('is-pointer');
+      }
+    });
+
+    function animateCursor() {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      const half = cursorEl.offsetWidth / 2;
+      cursorEl.style.transform = `translate3d(${cx - half}px, ${cy - half}px, 0)`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+
+    // =========================================================================
+    // 5. TOAST HELPER
+    // =========================================================================
+    let eggTimer = null;
+    function showEggToast(msg) {
+      const el = document.getElementById('egg-toast');
+      el.textContent = msg;
+      el.classList.add('is-shown');
+      clearTimeout(eggTimer);
+      eggTimer = setTimeout(() => el.classList.remove('is-shown'), 2600);
+    }
+
+    // =========================================================================
+    // 6. THREE.JS CLAYMORPHISM HELPERS
+    // =========================================================================
+    function clayMat(hex, roughness = 0.72, metalness = 0.04) {
+      return new THREE.MeshStandardMaterial({ color: hex, roughness, metalness });
+    }
+
+    function roundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const x = -w / 2, y = -h / 2;
+      s.moveTo(x + r, y);
+      s.lineTo(x + w - r, y);
+      s.quadraticCurveTo(x + w, y, x + w, y + r);
+      s.lineTo(x + w, y + h - r);
+      s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      s.lineTo(x + r, y + h);
+      s.quadraticCurveTo(x, y + h, x, y + h - r);
+      s.lineTo(x, y + r);
+      s.quadraticCurveTo(x, y, x + r, y);
+      return s;
+    }
+
+    function makeRoundedSlab(w, h, d, r, mat) {
+      const geom = new THREE.ExtrudeGeometry(roundedRectShape(w, h, r), {
+        depth: d,
+        bevelEnabled: true,
+        bevelThickness: Math.min(0.06, d * 0.35),
+        bevelSize: Math.min(0.06, r * 0.35),
+        bevelSegments: 4,
+        curveSegments: 8
+      });
+      geom.center();
+      const mesh = new THREE.Mesh(geom, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    function makeCodeScreenTexture(variant) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 160;
+      const g = c.getContext('2d');
+      g.fillStyle = '#242731';
+      g.fillRect(0, 0, 256, 160);
+      if (variant === 'code') {
+        const colors = ['#FF9E64', '#7AA2F7', '#9ECE6A', '#E0AF68', '#F7768E', '#7DCFFF'];
+        for (let i = 0; i < 11; i++) {
+          const indent = (i % 3) * 14 + 18;
+          g.fillStyle = colors[i % colors.length];
+          g.fillRect(indent, 18 + i * 12, 40 + ((i * 37) % 120), 6);
+        }
+      } else {
+        // Left monitor: ERP dashboard layout
+        g.fillStyle = '#323746';
+        g.fillRect(14, 16, 46, 128);
+        g.fillStyle = '#FF7A00';
+        g.fillRect(72, 16, 80, 48);
+        g.fillStyle = '#38BDF8';
+        g.fillRect(162, 16, 80, 48);
+        g.fillStyle = '#323746';
+        g.fillRect(72, 76, 170, 68);
+        g.fillStyle = '#34D399';
+        g.fillRect(86, 112, 26, 20);
+        g.fillRect(122, 98, 26, 34);
+        g.fillRect(158, 90, 26, 42);
+        g.fillRect(194, 104, 26, 28);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // =========================================================================
+    // 7. HERO 3D ISOMETRIC CLAY DESK DIORAMA (Interactive + Hornet Figurine!)
+    // =========================================================================
+    (function buildHeroScene() {
+      const container = document.getElementById('hero-stage');
+      const canvas = document.getElementById('hero-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(5.4, 4.9, 6.4);
+      camera.lookAt(0.1, 0.95, 0);
+
+      // Soft warm studio lighting
+      scene.add(new THREE.HemisphereLight('#FFFBF4', '#E4D2BE', 1.35));
+      const key = new THREE.DirectionalLight('#FFF7EB', 1.35);
+      key.position.set(6, 10, 7);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.near = 1;
+      key.shadow.camera.far = 26;
+      key.shadow.camera.left = -5.5;
+      key.shadow.camera.right = 5.5;
+      key.shadow.camera.top = 5.5;
+      key.shadow.camera.bottom = -5.5;
+      key.shadow.bias = -0.0005;
+      scene.add(key);
+
+      const fill = new THREE.DirectionalLight('#DCEBFF', 0.45);
+      fill.position.set(-6, 5, -3);
+      scene.add(fill);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      // Invisible shadow catcher floor
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 24),
+        new THREE.ShadowMaterial({ opacity: 0.12 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      root.add(floor);
+
+      // Warm Orange & Gold Concentric Rug (signature warm studio ground)
+      const rugGroup = new THREE.Group();
+      const rug1 = makeRoundedSlab(4.6, 3.2, 0.05, 0.28, clayMat('#F28B1D', 0.9));
+      rug1.rotation.x = -Math.PI / 2;
+      rug1.position.set(-0.2, 0.025, 0.55);
+      rugGroup.add(rug1);
+
+      const rug2 = makeRoundedSlab(3.75, 2.35, 0.055, 0.22, clayMat('#F7D35C', 0.9));
+      rug2.rotation.x = -Math.PI / 2;
+      rug2.position.set(-0.2, 0.032, 0.55);
+      rugGroup.add(rug2);
+
+      const rug3 = makeRoundedSlab(2.85, 1.55, 0.06, 0.18, clayMat('#ED8217', 0.9));
+      rug3.rotation.x = -Math.PI / 2;
+      rug3.position.set(-0.2, 0.038, 0.55);
+      rugGroup.add(rug3);
+      root.add(rugGroup);
+
+      // Desk (Matte White Top + 4 Wooden Legs)
+      const deskTop = makeRoundedSlab(3.85, 1.55, 0.12, 0.18, clayMat('#FFFFFF', 0.6));
+      deskTop.rotation.x = -Math.PI / 2;
+      deskTop.position.set(0, 1.42, -0.35);
+      root.add(deskTop);
+
+      const woodMat = clayMat('#C89B6E', 0.8);
+      for (const [lx, lz] of [[-1.6, -0.88], [1.6, -0.88], [-1.6, 0.18], [1.6, 0.18]]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.055, 1.38, 16), woodMat);
+        leg.position.set(lx, 0.69, lz);
+        leg.castShadow = true;
+        leg.receiveShadow = true;
+        root.add(leg);
       }
 
-      // =======================================================================
-      // QUIET WHISPER & SECRETS
-      // =======================================================================
-      let whisperTimer = null;
-      function whisper(msg) {
-        const el = document.getElementById('whisper');
-        el.textContent = msg;
-        el.classList.add('is-shown');
-        clearTimeout(whisperTimer);
-        whisperTimer = setTimeout(() => el.classList.remove('is-shown'), 2400);
+      // Dual Monitors
+      function makeMonitor(x, z, rotY, texType) {
+        const mGroup = new THREE.Group();
+        mGroup.position.set(x, 2.08, z);
+        mGroup.rotation.y = rotY;
+        const body = makeRoundedSlab(1.48, 0.94, 0.08, 0.1, clayMat('#3B3D4D', 0.55));
+        mGroup.add(body);
+        const screen = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.32, 0.78),
+          new THREE.MeshBasicMaterial({ map: makeCodeScreenTexture(texType) })
+        );
+        screen.position.z = 0.075;
+        mGroup.add(screen);
+        const neck = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.36, 0.08), clayMat('#4C4F61', 0.5));
+        neck.position.set(0, -0.52, -0.04);
+        neck.castShadow = true;
+        mGroup.add(neck);
+        const base = makeRoundedSlab(0.56, 0.34, 0.03, 0.06, clayMat('#4C4F61', 0.5));
+        base.rotation.x = -Math.PI / 2;
+        base.position.set(0, -0.66, 0.02);
+        mGroup.add(base);
+        return mGroup;
       }
 
-      function unlockSecret(id) {
-        if (state.secrets[id]) return false;
-        const item = SECRETS.find((s) => s.id === id);
-        if (!item) return false;
-        state.secrets[id] = true;
-        persist();
-        renderSecrets();
-        beep(660, 0.07);
-        setTimeout(() => beep(880, 0.09), 65);
-        const btn = document.getElementById('btn-secrets');
-        btn.classList.add('pulse');
-        setTimeout(() => btn.classList.remove('pulse'), 1400);
-        whisper(`discovered: ${item.name} (${Object.keys(state.secrets).length}/${SECRETS.length})`);
-        return true;
+      root.add(makeMonitor(-0.78, -0.78, 0.22, 'ui'));
+      root.add(makeMonitor(0.74, -0.78, -0.2, 'code'));
+
+      // Cute Keyboard
+      const kb = makeRoundedSlab(0.95, 0.34, 0.04, 0.06, clayMat('#E6E2DC', 0.65));
+      kb.rotation.x = -Math.PI / 2;
+      kb.position.set(0.05, 1.5, -0.1);
+      root.add(kb);
+
+      // Yellow Desk Speaker (right side)
+      const speaker = makeRoundedSlab(0.32, 0.42, 0.28, 0.05, clayMat('#F4A623', 0.65));
+      speaker.position.set(1.52, 1.72, -0.22);
+      speaker.rotation.y = -0.35;
+      root.add(speaker);
+      const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.04, 20), clayMat('#3B3D4D', 0.6));
+      cone.rotation.x = Math.PI / 2;
+      cone.position.set(1.47, 1.72, -0.06);
+      cone.rotation.z = 0.35;
+      root.add(cone);
+
+      // Mini Rubik's Cube
+      const rubik = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), [
+        clayMat('#2F81F7'), clayMat('#F59E0B'), clayMat('#FFFFFF'),
+        clayMat('#FACC15'), clayMat('#EF4444'), clayMat('#22C55E')
+      ]);
+      rubik.position.set(1.16, 1.6, -0.12);
+      rubik.rotation.y = 0.4;
+      rubik.castShadow = true;
+      root.add(rubik);
+
+      // Signature Alnijam Easter Egg: Cute Miniature Hornet Figurine on Left Desk!
+      const hornetGroup = new THREE.Group();
+      hornetGroup.position.set(-1.44, 1.48, -0.08);
+      hornetGroup.rotation.y = 0.35;
+      const hCloak = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 18), clayMat('#D9382E', 0.7));
+      hCloak.position.y = 0.16;
+      hCloak.castShadow = true;
+      hornetGroup.add(hCloak);
+      const hHead = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 16), clayMat('#FFFFFF', 0.55));
+      hHead.position.y = 0.36;
+      hHead.castShadow = true;
+      hornetGroup.add(hHead);
+      for (const sx of [-0.06, 0.06]) {
+        const horn = new THREE.Mesh(new THREE.ConeGeometry(0.038, 0.17, 12), clayMat('#FFFFFF', 0.55));
+        horn.position.set(sx, 0.48, 0);
+        horn.rotation.z = sx > 0 ? -0.3 : 0.3;
+        hornetGroup.add(horn);
+      }
+      for (const ex of [-0.045, 0.045]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), clayMat('#1A1A1D', 0.3));
+        eye.position.set(ex, 0.36, 0.105);
+        hornetGroup.add(eye);
+      }
+      root.add(hornetGroup);
+
+      // Pencil Cup
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.24, 16), clayMat('#D8C3AA', 0.78));
+      cup.position.set(-1.14, 1.6, -0.22);
+      cup.castShadow = true;
+      root.add(cup);
+      const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 8), clayMat('#38BDF8', 0.6));
+      p1.position.set(-1.17, 1.72, -0.22);
+      p1.rotation.z = 0.14;
+      root.add(p1);
+      const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.32, 8), clayMat('#FB7185', 0.6));
+      p2.position.set(-1.11, 1.71, -0.2);
+      p2.rotation.z = -0.16;
+      root.add(p2);
+
+      // Cantilever Desk Chair + Stylized Clay Developer Avatar
+      const chairAvatar = new THREE.Group();
+      chairAvatar.position.set(-0.08, 0, 0.65);
+      root.add(chairAvatar);
+
+      // Chair frame & seat
+      const seat = makeRoundedSlab(0.86, 0.78, 0.1, 0.12, clayMat('#F8F5F0', 0.65));
+      seat.rotation.x = -Math.PI / 2;
+      seat.position.set(0, 0.88, 0);
+      chairAvatar.add(seat);
+      const back = makeRoundedSlab(0.82, 0.88, 0.1, 0.14, clayMat('#F8F5F0', 0.65));
+      back.position.set(0, 1.32, 0.36);
+      back.rotation.x = 0.1;
+      chairAvatar.add(back);
+
+      const metalMat = clayMat('#9DA3AE', 0.4, 0.35);
+      for (const sx of [-0.36, 0.36]) {
+        const legV = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.84, 12), metalMat);
+        legV.position.set(sx, 0.44, -0.32);
+        chairAvatar.add(legV);
+        const legB = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.72, 12), metalMat);
+        legB.rotation.x = Math.PI / 2;
+        legB.position.set(sx, 0.04, 0.02);
+        chairAvatar.add(legB);
       }
 
-      function renderSecrets() {
-        const found = Object.keys(state.secrets).length;
-        document.getElementById('btn-secrets').textContent = `${found}/${SECRETS.length}`;
-        document.getElementById('secrets-body').innerHTML = SECRETS.map((s) => {
-          const ok = Boolean(state.secrets[s.id]);
-          return `
-            <div class="secret-row ${ok ? 'is-found' : ''}">
-              <span class="s-name">${ok ? '✓' : '·'} ${s.name}</span>
-              <span class="s-hint">${ok ? 'found' : s.hint}</span>
-            </div>
-          `;
-        }).join('');
+      // Stylized Clay Avatar (Alnijam)
+      const skinMat = clayMat('#D6A27E', 0.72);
+      const shirtMat = clayMat('#2E313A', 0.82);
+      const hairMat = clayMat('#25201D', 0.85);
+
+      const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.46, 12, 20), shirtMat);
+      torso.position.set(0, 1.46, 0.02);
+      torso.castShadow = true;
+      chairAvatar.add(torso);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 24, 20), skinMat);
+      head.position.set(0, 2.12, 0.0);
+      head.castShadow = true;
+      chairAvatar.add(head);
+
+      const hair = new THREE.Mesh(new THREE.SphereGeometry(0.405, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+      hair.position.set(0, 2.17, 0.03);
+      hair.rotation.x = -0.18;
+      hair.castShadow = true;
+      chairAvatar.add(hair);
+
+      const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.42, 8, 12), skinMat);
+      armL.position.set(-0.4, 1.56, -0.24);
+      armL.rotation.x = 1.2;
+      armL.rotation.z = -0.2;
+      armL.castShadow = true;
+      chairAvatar.add(armL);
+
+      const armR = new THREE.Mesh(new THREE.CapsuleGeometry(0.1, 0.42, 8, 12), skinMat);
+      armR.position.set(0.4, 1.56, -0.24);
+      armR.rotation.x = 1.2;
+      armR.rotation.z = 0.2;
+      armR.castShadow = true;
+      chairAvatar.add(armR);
+
+      // Potted Plant on Right Floor
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.56, 20), clayMat('#C4A88B', 0.8));
+      pot.position.set(2.35, 0.28, 0.85);
+      pot.castShadow = true;
+      root.add(pot);
+      const potRim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.44, 0.14, 20), clayMat('#FFFFFF', 0.65));
+      potRim.position.set(2.35, 0.58, 0.85);
+      root.add(potRim);
+      for (let i = 0; i < 4; i++) {
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), clayMat('#76C82B', 0.62));
+        leaf.scale.set(0.55, 1.65, 0.28);
+        leaf.position.set(2.35 + Math.cos(i * 1.57) * 0.16, 0.96, 0.85 + Math.sin(i * 1.57) * 0.16);
+        leaf.rotation.z = Math.cos(i * 1.57) * 0.32;
+        leaf.rotation.x = Math.sin(i * 1.57) * 0.32;
+        leaf.castShadow = true;
+        root.add(leaf);
       }
 
-      // =======================================================================
-      // THEME
-      // =======================================================================
-      function readPalette() {
-        const cs = getComputedStyle(document.documentElement);
-        const g = (k, fb) => cs.getPropertyValue(k).trim() || fb;
-        return {
-          bg: g('--bg', '#0c0c0d'),
-          ink: g('--ink', '#e8e4dc'),
-          dim: g('--ink-dim', '#928d84'),
-          faint: g('--ink-faint', '#57534c'),
-          line: g('--line', '#21201f'),
-          accent: g('--accent', '#d9483b'),
-          ok: g('--ok', '#5ea873')
-        };
-      }
+      // Floating Wall Corkboard + Pinned Notes
+      const cork = makeRoundedSlab(2.05, 1.25, 0.08, 0.1, clayMat('#B89C7D', 0.88));
+      cork.position.set(0.75, 3.22, -1.32);
+      root.add(cork);
+      const note1 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.56, 0.02), clayMat('#9CC3F0', 0.8));
+      note1.position.set(0.32, 3.28, -1.24);
+      note1.rotation.z = 0.08;
+      root.add(note1);
+      const pin1 = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), clayMat('#F2647D', 0.5));
+      pin1.position.set(0.3, 3.5, -1.2);
+      root.add(pin1);
+      const note2 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.54, 0.02), clayMat('#FFFFFF', 0.8));
+      note2.position.set(1.18, 3.04, -1.24);
+      note2.rotation.z = -0.09;
+      root.add(note2);
+      const pin2 = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), clayMat('#F2647D', 0.5));
+      pin2.position.set(1.18, 3.25, -1.2);
+      root.add(pin2);
 
-      let palette = readPalette();
+      // Floating Shelf + Books + Mini Cactus
+      const shelf = makeRoundedSlab(1.18, 0.42, 0.08, 0.06, clayMat('#DFCEB9', 0.8));
+      shelf.rotation.x = -Math.PI / 2;
+      shelf.position.set(-1.35, 3.16, -1.16);
+      root.add(shelf);
+      const bk1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.52, 0.34), clayMat('#B9C4D4', 0.75));
+      bk1.position.set(-1.66, 3.46, -1.18);
+      root.add(bk1);
+      const bk2 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.56, 0.34), clayMat('#F59E0B', 0.72));
+      bk2.position.set(-1.46, 3.48, -1.18);
+      root.add(bk2);
+      const cPot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), clayMat('#FFFFFF', 0.65));
+      cPot.position.set(-1.12, 3.32, -1.16);
+      root.add(cPot);
+      const cactus = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.16, 8, 12), clayMat('#65C431', 0.7));
+      cactus.position.set(-1.12, 3.52, -1.16);
+      root.add(cactus);
 
-      function applyTheme() {
-        document.documentElement.classList.toggle('paper', state.theme === 'paper');
-        document.getElementById('btn-theme').textContent = state.theme === 'paper' ? 'paper' : 'ink';
-        palette = readPalette();
-      }
+      // Raycaster for clicking the tiny Hornet figurine on the desk!
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let hornetHop = 0;
 
-      document.getElementById('btn-theme').addEventListener('click', () => {
-        state.theme = state.theme === 'paper' ? 'ink' : 'paper';
-        persist();
-        applyTheme();
-        beep(440, 0.04);
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        if (raycaster.intersectObjects(hornetGroup.children, true).length > 0) {
+          hornetHop = 1;
+          playUiPop(880);
+          showEggToast('SHAW! HORNET APPROVES THIS CLEAN REFACTOR');
+        }
       });
 
-      document.getElementById('btn-sfx').addEventListener('click', () => {
-        state.sfx = !state.sfx;
-        persist();
-        syncSfxBtn();
-        if (state.sfx) beep(520, 0.05);
-      });
+      // Mouse parallax
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
 
-      function syncSfxBtn() {
-        const btn = document.getElementById('btn-sfx');
-        btn.textContent = state.sfx ? 'sfx:on' : 'sfx:off';
-        btn.classList.toggle('is-on', state.sfx);
+      function resize() {
+        const r = container.getBoundingClientRect();
+        const w = Math.max(200, r.width);
+        const h = Math.max(200, r.height);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
       }
+      new ResizeObserver(resize).observe(container);
+      resize();
 
-      // =======================================================================
-      // PROJECTS RENDERING & INLINE EXPANSION
-      // =======================================================================
-      let activeFilter = 'All';
-      let openProjectId = 'houzs-erp';
+      let visible = true;
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0.05 }).observe(container);
 
-      function renderProjects() {
-        const cats = ['All', ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
-        document.getElementById('proj-filters').innerHTML = cats.map((c) => `
-          <button type="button" data-filter="${c}" class="filter-btn ${activeFilter === c ? 'is-active' : ''}">${c}</button>
-        `).join('');
+      const startT = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (!visible) return;
+        const t = (now - startT) / 1000;
 
-        const items = activeFilter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === activeFilter);
-        document.getElementById('proj-list').innerHTML = items.map((p) => {
-          const isOpen = openProjectId === p.id;
-          return `
-            <article class="proj-item ${isOpen ? 'is-open' : ''}">
-              <button type="button" class="proj-trigger" data-proj="${p.id}" aria-expanded="${isOpen}">
-                <div>
-                  <div class="proj-head-line">
-                    <span class="proj-name">${p.name}</span>
-                    <span class="proj-cat">${p.category}</span>
-                  </div>
-                  <p class="proj-summary">${p.summary}</p>
-                </div>
-                <span class="proj-year">${p.year}</span>
-              </button>
-              <div class="proj-detail">
-                <p>${p.detail}</p>
-                <ul class="proj-points">
-                  ${p.points.map((pt) => `<li>${pt}</li>`).join('')}
-                </ul>
-                <div class="inline-tags" style="margin-bottom:12px;">${p.stack}</div>
-                <div class="proj-links">
-                  ${p.links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} ↗</a>`).join('')}
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      document.getElementById('proj-filters').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-filter]');
-        if (!btn) return;
-        activeFilter = btn.dataset.filter;
-        beep(480, 0.03);
-        renderProjects();
-      });
-
-      document.getElementById('proj-list').addEventListener('click', (e) => {
-        const trigger = e.target.closest('[data-proj]');
-        if (!trigger) return;
-        const id = trigger.dataset.proj;
-        openProjectId = openProjectId === id ? null : id;
-        beep(520, 0.03);
-        renderProjects();
-      });
-
-      // =======================================================================
-      // SCROLL-SYNCED RAIL NAV
-      // =======================================================================
-      const navLinks = Array.from(document.querySelectorAll('.rail-nav a'));
-      const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-
-      function syncActiveNav() {
-        const y = window.scrollY + 140;
-        let current = sections[0];
-        for (const sec of sections) {
-          if (sec.offsetTop <= y) current = sec;
-        }
-        navLinks.forEach((a) => {
-          a.classList.toggle('is-active', current && a.getAttribute('href') === `#${current.id}`);
-        });
-      }
-
-      window.addEventListener('scroll', syncActiveNav, { passive: true });
-
-      // =======================================================================
-      // PLAYABLE INK-AND-CRIMSON HORIZON RUNNER
-      // =======================================================================
-      const stageWrap = document.getElementById('stage-wrap');
-      const canvas = document.getElementById('horizon-canvas');
-      const ctx = canvas.getContext('2d');
-
-      const MILESTONES = [
-        { pct: 0.12, label: 'MELAKA' },
-        { pct: 0.34, label: 'UM' },
-        { pct: 0.56, label: 'WORQ' },
-        { pct: 0.76, label: 'HOUZS' },
-        { pct: 0.92, label: 'EXACT' }
-      ];
-
-      const BUG_LABELS = ['NullRef', '502', 'LegacyDLL', 'Web2py', 'Timeout', 'Race'];
-
-      const runner = {
-        arcade: false,
-        x: 92,
-        y: 0,
-        vy: 0,
-        grounded: true,
-        coyote: 0,
-        facing: 1,
-        walkPhase: 0,
-        slashTimer: 0,
-        slashCooldown: 0,
-        hitstop: 0,
-        score: 0,
-        bugs: [],
-        sparks: [],
-        spawnIn: 0.9,
-        scrollX: 0,
-        scarf: Array.from({ length: 6 }, () => ({ x: 92, y: 0 }))
-      };
-
-      const held = new Set();
-      let cw = 640;
-      let ch = 176;
-
-      function resizeCanvas() {
-        const r = stageWrap.getBoundingClientRect();
-        cw = Math.max(300, r.width);
-        ch = Math.max(140, r.height);
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(cw * dpr);
-        canvas.height = Math.floor(ch * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      new ResizeObserver(resizeCanvas).observe(stageWrap);
-      resizeCanvas();
-
-      function groundY() {
-        return ch - 34;
-      }
-
-      function spawnSparks(x, y, color, count = 10) {
-        for (let i = 0; i < count; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const sp = 50 + Math.random() * 140;
-          runner.sparks.push({
-            x, y,
-            vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - 40,
-            life: 0.3 + Math.random() * 0.25,
-            max: 0.55,
-            color
-          });
-        }
-      }
-
-      function doJump() {
-        if (runner.grounded || runner.coyote > 0) {
-          runner.vy = -345;
-          runner.grounded = false;
-          runner.coyote = 0;
-          beep(360, 0.06, 'triangle', 0.035);
-          spawnSparks(runner.x, groundY(), palette.faint, 5);
-        }
-      }
-
-      function doSlash() {
-        if (runner.slashCooldown > 0) return;
-        runner.slashTimer = 0.16;
-        runner.slashCooldown = 0.26;
-        beep(740, 0.045, 'sawtooth', 0.03);
-
-        // Check bug hits in front of runner
-        const reach = state.hornetMode ? 78 : 62;
-        const hx = runner.x + runner.facing * (reach * 0.55);
-        const hy = groundY() + runner.y - 16;
-
-        for (let i = runner.bugs.length - 1; i >= 0; i--) {
-          const b = runner.bugs[i];
-          if (Math.hypot(b.x - hx, b.y - hy) < reach * 0.72) {
-            runner.bugs.splice(i, 1);
-            runner.score += 1;
-            runner.hitstop = 0.035;
-            if (runner.score > state.bestScore) {
-              state.bestScore = runner.score;
-              persist();
-            }
-            spawnSparks(b.x, b.y, palette.accent, 14);
-            beep(980, 0.05, 'triangle', 0.05);
-            unlockSecret('slash');
-            updateStageReadout();
-          }
-        }
-      }
-
-      function toggleArcade(forceOn) {
-        runner.arcade = typeof forceOn === 'boolean' ? forceOn : !runner.arcade;
-        runner.bugs = [];
-        runner.score = 0;
-        runner.spawnIn = 0.55;
-        if (runner.arcade) {
-          runner.x = Math.min(110, cw * 0.22);
-          runner.facing = 1;
-          beep(520, 0.06);
-        }
-        document.getElementById('btn-arcade').textContent = runner.arcade ? '[stop runner]' : '[play bug runner]';
-        document.getElementById('btn-arcade').classList.toggle('is-on', runner.arcade);
-        updateStageReadout();
-      }
-
-      function updateStageReadout() {
-        const readout = document.getElementById('stage-readout');
-        const scoreEl = document.getElementById('stage-score');
-        if (runner.arcade) {
-          readout.textContent = 'arcade · space jump · click or x to slash bugs';
-          scoreEl.textContent = `patched:${runner.score}  best:${state.bestScore}`;
+        // Opening entrance spin-hello during first 2.6 seconds
+        let targetRotY = 0;
+        if (t < 1.8) {
+          targetRotY = Math.sin(Math.min(1, t / 0.9) * Math.PI * 0.5) * 2.5;
         } else {
-          readout.textContent = 'scroll to travel · ← → move · space jump · click slash';
-          scoreEl.textContent = state.bestScore > 0 ? `best:${state.bestScore}` : '';
+          targetRotY = 0;
         }
-      }
+        chairAvatar.rotation.y += (targetRotY - chairAvatar.rotation.y) * 0.08;
 
-      document.getElementById('btn-arcade').addEventListener('click', () => toggleArcade());
+        // Subtle typing bob
+        armL.position.y = 1.56 + Math.sin(t * 11) * 0.02;
+        armR.position.y = 1.56 + Math.cos(t * 11) * 0.02;
+        head.rotation.y = Math.sin(t * 1.1) * 0.08;
 
-      stageWrap.addEventListener('pointerdown', (e) => {
-        const r = stageWrap.getBoundingClientRect();
-        const px = e.clientX - r.left;
-        if (!runner.arcade) {
-          // Click to face & slash or start jumping
-          runner.facing = px >= runner.x ? 1 : -1;
-          if (Math.abs(px - runner.x) > 70) {
-            runner.x = Math.max(24, Math.min(cw - 24, runner.x + runner.facing * 42));
-            runner.walkPhase += 1.2;
-          }
-          doSlash();
+        // Hornet hop Easter egg
+        if (hornetHop > 0) {
+          hornetHop = Math.max(0, hornetHop - 0.045);
+          hornetGroup.position.y = 1.48 + Math.sin(hornetHop * Math.PI) * 0.35;
+          hornetGroup.rotation.y += 0.22;
         } else {
-          // In arcade: tap left half to jump, right half to slash (or slash if bug near)
-          const nearBug = runner.bugs.some((b) => Math.abs(b.x - runner.x) < 90);
-          if (nearBug || px > cw * 0.45) {
-            doSlash();
-          } else {
-            doJump();
-          }
-        }
-      });
-
-      let manualScrollOverride = 0;
-
-      function updateRunner(dt) {
-        if (runner.hitstop > 0) {
-          runner.hitstop -= dt;
-          return;
+          hornetGroup.position.y = 1.48;
         }
 
-        if (runner.slashTimer > 0) runner.slashTimer -= dt;
-        if (runner.slashCooldown > 0) runner.slashCooldown -= dt;
+        // Smooth camera parallax
+        camera.position.x += (5.4 + mx * 0.55 - camera.position.x) * 0.05;
+        camera.position.y += (4.9 - my * 0.35 - camera.position.y) * 0.05;
+        camera.lookAt(0.1, 1.35, -0.2);
 
-        // Horizontal movement
-        let move = 0;
-        if (held.has('ArrowLeft') || held.has('KeyA')) move -= 1;
-        if (held.has('ArrowRight') || held.has('KeyD')) move += 1;
-
-        if (move !== 0) {
-          manualScrollOverride = 4;
-          runner.facing = move;
-          runner.x = Math.max(22, Math.min(cw - 22, runner.x + move * 190 * dt));
-          runner.walkPhase += dt * 13;
-        } else if (!runner.arcade && manualScrollOverride <= 0) {
-          // Gentle scroll-synced travel along career milestones
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-          const targetX = 36 + pct * (cw - 72);
-          const diff = targetX - runner.x;
-          if (Math.abs(diff) > 1.5) {
-            runner.facing = diff > 0 ? 1 : -1;
-            runner.x += diff * Math.min(1, dt * 8);
-            runner.walkPhase += dt * Math.min(16, Math.abs(diff) * 0.35);
-          }
-        } else {
-          if (manualScrollOverride > 0) manualScrollOverride -= dt;
-          if (runner.arcade) {
-            runner.walkPhase += dt * 12;
-            runner.scrollX = (runner.scrollX + 145 * dt) % 64;
-          }
-        }
-
-        // Jump physics with coyote time
-        if (!runner.grounded) {
-          runner.vy += 980 * dt;
-          runner.y += runner.vy * dt;
-          if (runner.y >= 0) {
-            runner.y = 0;
-            runner.vy = 0;
-            runner.grounded = true;
-          }
-        } else {
-          runner.coyote = 0.09;
-        }
-        if (!runner.grounded && runner.coyote > 0) runner.coyote -= dt;
-
-        // Flowing crimson scarf verlet trail
-        const neckX = runner.x - runner.facing * 2;
-        const neckY = groundY() + runner.y - 20;
-        runner.scarf[0].x = neckX;
-        runner.scarf[0].y = neckY;
-        for (let i = 1; i < runner.scarf.length; i++) {
-          const prev = runner.scarf[i - 1];
-          const cur = runner.scarf[i];
-          const windX = runner.arcade ? -18 : -runner.facing * 6;
-          cur.x += (prev.x + windX * 0.45 - cur.x) * Math.min(1, dt * 20);
-          cur.y += (prev.y + Math.sin(performance.now() * 0.008 + i) * 1.4 - cur.y) * Math.min(1, dt * 18);
-        }
-
-        // Arcade bug spawning & collision
-        if (runner.arcade) {
-          runner.spawnIn -= dt;
-          if (runner.spawnIn <= 0) {
-            const flying = Math.random() < 0.35;
-            runner.bugs.push({
-              x: cw + 34,
-              y: flying ? groundY() - 36 : groundY() - 11,
-              speed: 150 + Math.min(130, runner.score * 6) + Math.random() * 45,
-              label: BUG_LABELS[Math.floor(Math.random() * BUG_LABELS.length)],
-              wobble: Math.random() * 6
-            });
-            runner.spawnIn = Math.max(0.62, 1.35 - runner.score * 0.025);
-          }
-
-          const py = groundY() + runner.y - 14;
-          for (let i = runner.bugs.length - 1; i >= 0; i--) {
-            const b = runner.bugs[i];
-            b.x -= b.speed * dt;
-            b.wobble += dt * 9;
-            if (Math.hypot(b.x - runner.x, b.y - py) < 18) {
-              // Hit — gentle reset of current streak, keep playing smoothly
-              spawnSparks(runner.x, py, palette.ink, 12);
-              beep(160, 0.14, 'sawtooth', 0.045);
-              runner.bugs.splice(i, 1);
-              runner.score = 0;
-              updateStageReadout();
-              continue;
-            }
-            if (b.x < -50) runner.bugs.splice(i, 1);
-          }
-        }
-
-        // Sparks
-        for (let i = runner.sparks.length - 1; i >= 0; i--) {
-          const sp = runner.sparks[i];
-          sp.life -= dt;
-          sp.vy += 320 * dt;
-          sp.x += sp.vx * dt;
-          sp.y += sp.vy * dt;
-          if (sp.life <= 0) runner.sparks.splice(i, 1);
-        }
+        renderer.render(scene, camera);
       }
-
-      function drawRunner() {
-        const gy = groundY();
-        ctx.clearRect(0, 0, cw, ch);
-
-        // Minimal ink skyline / horizon marks
-        ctx.strokeStyle = palette.line;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(0, gy);
-        ctx.lineTo(cw, gy);
-        ctx.stroke();
-
-        // Ground tick marks
-        ctx.fillStyle = palette.line;
-        const offset = runner.arcade ? runner.scrollX : 0;
-        for (let x = -offset; x < cw; x += 32) {
-          ctx.fillRect(x, gy + 1, 1, 4);
-        }
-
-        // Career milestones along horizon (in explore mode)
-        if (!runner.arcade) {
-          ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
-          ctx.textAlign = 'center';
-          for (const m of MILESTONES) {
-            const mx = m.pct * cw;
-            const near = Math.abs(runner.x - mx) < 34;
-            ctx.fillStyle = near ? palette.accent : palette.line;
-            ctx.fillRect(mx, gy - 8, 1, 8);
-            ctx.fillStyle = near ? palette.ink : palette.faint;
-            ctx.fillText(m.label, mx, gy + 20);
-          }
-        }
-
-        // Crimson scarf trail
-        ctx.save();
-        ctx.strokeStyle = palette.accent;
-        ctx.lineWidth = state.hornetMode ? 4 : 3;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(runner.scarf[0].x, runner.scarf[0].y);
-        for (let i = 1; i < runner.scarf.length; i++) {
-          ctx.lineTo(runner.scarf[i].x, runner.scarf[i].y);
-        }
-        ctx.stroke();
-        ctx.restore();
-
-        // Character silhouette
-        const bob = runner.grounded ? Math.abs(Math.sin(runner.walkPhase)) * 2.2 : 0;
-        const px = runner.x;
-        const py = gy + runner.y;
-
-        ctx.save();
-        ctx.translate(px, py);
-
-        // Legs
-        const stride = runner.grounded ? Math.sin(runner.walkPhase) * 4.5 : 3;
-        ctx.strokeStyle = palette.ink;
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-2, -9 - bob); ctx.lineTo(-2 - stride, -1);
-        ctx.moveTo(2, -9 - bob); ctx.lineTo(2 + stride, -1);
-        ctx.stroke();
-
-        // Cloak body
-        ctx.fillStyle = state.hornetMode ? palette.accent : palette.ink;
-        ctx.beginPath();
-        ctx.moveTo(0, -23 - bob);
-        ctx.lineTo(-8, -8 - bob);
-        ctx.lineTo(8, -8 - bob);
-        ctx.closePath();
-        ctx.fill();
-
-        // Head (crisp mask-like silhouette)
-        ctx.fillStyle = palette.ink;
-        ctx.beginPath();
-        ctx.arc(0, -27 - bob, 5.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Tiny hornet horns in hornetMode
-        if (state.hornetMode) {
-          ctx.strokeStyle = palette.ink;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(-3, -31 - bob); ctx.lineTo(-6, -38 - bob);
-          ctx.moveTo(3, -31 - bob); ctx.lineTo(6, -38 - bob);
-          ctx.stroke();
-        }
-
-        // Needle on back
-        ctx.strokeStyle = palette.dim;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-runner.facing * 9, -24 - bob);
-        ctx.lineTo(runner.facing * 12, -13 - bob);
-        ctx.stroke();
-
-        // Needle slash crescent
-        if (runner.slashTimer > 0) {
-          const prog = 1 - runner.slashTimer / 0.16;
-          ctx.strokeStyle = palette.accent;
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          const dir = runner.facing;
-          const r = state.hornetMode ? 44 : 34;
-          const startA = dir > 0 ? -0.9 : Math.PI - 0.9;
-          const endA = dir > 0 ? 0.8 : Math.PI + 0.8;
-          ctx.arc(dir * 10, -16 - bob, r * (0.85 + prog * 0.2), startA, endA);
-          ctx.stroke();
-        }
-
-        ctx.restore();
-
-        // Bugs
-        ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        for (const b of runner.bugs) {
-          const by = b.y + Math.sin(b.wobble) * 3;
-          ctx.save();
-          ctx.fillStyle = palette.bg;
-          ctx.strokeStyle = palette.accent;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(b.x - 28, by - 11, 56, 22, 3);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = palette.ink;
-          ctx.fillText(b.label, b.x, by + 4);
-          ctx.restore();
-        }
-
-        // Sparks
-        for (const sp of runner.sparks) {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, sp.life / sp.max);
-          ctx.fillStyle = sp.color;
-          ctx.fillRect(sp.x - 1.5, sp.y - 1.5, 3, 3);
-          ctx.restore();
-        }
-      }
-
-      let prevTime = performance.now();
-      function loop(now) {
-        const dt = Math.min(0.05, (now - prevTime) / 1000);
-        prevTime = now;
-        updateRunner(dt);
-        drawRunner();
-        requestAnimationFrame(loop);
-      }
-
-      // =======================================================================
-      // INLINE UNIX SHELL
-      // =======================================================================
-      const termLog = document.getElementById('term-log');
-      const termInput = document.getElementById('term-input');
-      const history = [];
-      let histIdx = -1;
-
-      function tPrint(text, cls = '') {
-        const p = document.createElement('p');
-        p.className = `term-line ${cls}`.trim();
-        p.textContent = text;
-        termLog.appendChild(p);
-        termLog.scrollTop = termLog.scrollHeight;
-      }
-
-      function initTerm() {
-        termLog.innerHTML = '';
-        tPrint('nijam@melaka — interactive shell. Type `help` for commands.', 'faint');
-      }
-
-      function runCmd(raw) {
-        const cmd = raw.trim();
-        if (!cmd) return;
-        history.unshift(cmd);
-        histIdx = -1;
-        beep(520, 0.03);
-        tPrint(`nijam@melaka:~$ ${cmd}`, 'dim');
-
-        const lower = cmd.toLowerCase();
-
-        if (lower === 'help') {
-          tPrint('whoami        short bio');
-          tPrint('neofetch      system & dev profile');
-          tPrint('git log       career commit log');
-          tPrint('ls projects   list shipped work');
-          tPrint('open <slug>   expand a project (e.g. open houzs-erp)');
-          tPrint('play          start/stop bug runner');
-          tPrint('email         copy email address');
-          tPrint('clear         reset shell');
-        } else if (lower === 'whoami') {
-          tPrint('Alnijam Bin Mohd Asari — L2 Software Engineer @ Exact (Melaka, MY).');
-          tPrint('UM Software Engineering (3.49). .NET, Cloudflare Workers, automation, applied AI.', 'dim');
-        } else if (lower === 'neofetch') {
-          unlockSecret('neofetch');
-          tPrint([
-            '    /\\   /\\     nijam@melaka',
-            '   (  \\_/  )    -----------------------',
-            '    \\  |  /     Role:    L2 SWE @ Exact (SBA)',
-            '    /  |  \\     Edu:     B.Sc. SE @ Univ. of Malaya',
-            '   /___|___\\    Stack:   .NET · React · Cloudflare · Python',
-            '       |        Focus:   Legacy Modernization & Automation',
-            '       |        Playing: Hollow Knight: Silksong'
-          ].join('\n'));
-        } else if (lower === 'git log') {
-          unlockSecret('gitlog');
-          tPrint('a9f4c21 (HEAD -> main) Exact Asia Dev Centre — L2 SWE, 30+ SLA bugs patched');
-          tPrint('7e3b109 Houzs Century — shipped Cloudflare Workers/D1 ERP + n8n ops', 'dim');
-          tPrint('4c8d902 Univ. of Malaya — graduated B.Sc. Software Engineering (3.49)', 'dim');
-          tPrint('1b2e640 WORQ — 10+ Apps Scripts (-15h/wk) + internal ERP', 'dim');
-        } else if (lower === 'ls' || lower === 'ls projects') {
-          PROJECTS.forEach((p) => tPrint(`${p.id.padEnd(20)} ${p.category.padEnd(12)} ${p.year}`));
-        } else if (lower.startsWith('open ')) {
-          const slug = lower.slice(5).trim();
-          const found = PROJECTS.find((p) => p.id === slug || p.name.toLowerCase().includes(slug));
-          if (found) {
-            activeFilter = 'All';
-            openProjectId = found.id;
-            renderProjects();
-            document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
-            tPrint(`opened ${found.name}.`, 'ok');
-          } else {
-            tPrint(`not found: ${slug}. try \`ls projects\`.`, 'faint');
-          }
-        } else if (lower === 'shaw' || lower === 'hornet' || lower === 'silksong') {
-          state.hornetMode = true;
-          persist();
-          unlockSecret('shaw');
-          tPrint('SHAW! crimson cloak + extended needle reach enabled on the horizon.', 'accent');
-        } else if (lower === 'play') {
-          toggleArcade(true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          tPrint('bug runner active — space to jump, click/x to slash.', 'ok');
-        } else if (lower === 'email' || lower === 'contact') {
-          copyEmail();
-          tPrint('copied nijammohd12@gmail.com to clipboard.', 'ok');
-        } else if (lower === 'sudo hire-me') {
-          copyEmail();
-          tPrint('sudo: authorized. email copied -> nijammohd12@gmail.com', 'ok');
-        } else if (lower === 'clear') {
-          initTerm();
-        } else {
-          tPrint(`zsh: command not found: ${cmd} (type \`help\`)`, 'faint');
-        }
-      }
-
-      document.getElementById('term-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        runCmd(termInput.value);
-        termInput.value = '';
-      });
-
-      termInput.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowUp' && history.length) {
-          e.preventDefault();
-          histIdx = Math.min(history.length - 1, histIdx + 1);
-          termInput.value = history[histIdx];
-        } else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          if (histIdx > 0) {
-            histIdx -= 1;
-            termInput.value = history[histIdx];
-          } else {
-            histIdx = -1;
-            termInput.value = '';
-          }
-        }
-      });
-
-      document.querySelector('.term-hints').addEventListener('click', (e) => {
-        const b = e.target.closest('[data-cmd]');
-        if (!b) return;
-        runCmd(b.dataset.cmd);
-      });
-
-      // =======================================================================
-      // COMMAND PALETTE (⌘K)
-      // =======================================================================
-      const paletteOverlay = document.getElementById('overlay-palette');
-      const paletteInput = document.getElementById('palette-input');
-      const paletteList = document.getElementById('palette-list');
-      const secretsOverlay = document.getElementById('overlay-secrets');
-
-      const PALETTE_ACTIONS = [
-        { label: 'Go to About', meta: '01', run: () => document.getElementById('about').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Go to Experience', meta: '02', run: () => document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Go to Projects', meta: '03', run: () => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Go to Stack', meta: '04', run: () => document.getElementById('stack').scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Focus Shell', meta: '05', run: () => { document.getElementById('terminal').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => termInput.focus(), 200); } },
-        { label: 'Play Bug Runner', meta: 'arcade', run: () => { toggleArcade(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-        { label: 'Copy Email (nijammohd12@gmail.com)', meta: 'clipboard', run: () => copyEmail() },
-        { label: 'Toggle Ink / Paper Theme', meta: 'theme', run: () => document.getElementById('btn-theme').click() },
-        { label: 'Open GitHub (@nijam001)', meta: 'external', run: () => window.open('https://github.com/nijam001', '_blank', 'noopener') },
-        { label: 'Open LinkedIn', meta: 'external', run: () => window.open('https://www.linkedin.com/in/alnijambinmohdasari', '_blank', 'noopener') },
-        { label: 'Run neofetch', meta: 'shell', run: () => { document.getElementById('terminal').scrollIntoView({ behavior: 'smooth' }); runCmd('neofetch'); } }
-      ];
-
-      let palIndex = 0;
-      let filteredActions = PALETTE_ACTIONS;
-
-      function renderPalette() {
-        const q = paletteInput.value.trim().toLowerCase();
-        filteredActions = q
-          ? PALETTE_ACTIONS.filter((a) => a.label.toLowerCase().includes(q) || a.meta.includes(q))
-          : PALETTE_ACTIONS;
-        palIndex = Math.max(0, Math.min(palIndex, filteredActions.length - 1));
-        paletteList.innerHTML = filteredActions.map((a, idx) => `
-          <button type="button" data-pal-idx="${idx}" class="palette-item ${idx === palIndex ? 'is-selected' : ''}">
-            <span>${a.label}</span>
-            <span>${a.meta}</span>
-          </button>
-        `).join('');
-      }
-
-      function openPalette() {
-        paletteOverlay.classList.add('is-open');
-        paletteInput.value = '';
-        palIndex = 0;
-        renderPalette();
-        setTimeout(() => paletteInput.focus(), 20);
-      }
-
-      function closeOverlays() {
-        paletteOverlay.classList.remove('is-open');
-        secretsOverlay.classList.remove('is-open');
-      }
-
-      paletteInput.addEventListener('input', () => { palIndex = 0; renderPalette(); });
-      paletteInput.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          palIndex = (palIndex + 1) % Math.max(1, filteredActions.length);
-          renderPalette();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          palIndex = (palIndex - 1 + filteredActions.length) % Math.max(1, filteredActions.length);
-          renderPalette();
-        } else if (e.key === 'Enter' && filteredActions[palIndex]) {
-          e.preventDefault();
-          const act = filteredActions[palIndex];
-          closeOverlays();
-          act.run();
-        }
-      });
-
-      paletteList.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-pal-idx]');
-        if (!btn) return;
-        const act = filteredActions[Number(btn.dataset.palIdx)];
-        closeOverlays();
-        if (act) act.run();
-      });
-
-      document.getElementById('btn-palette').addEventListener('click', openPalette);
-      document.getElementById('btn-secrets').addEventListener('click', () => {
-        renderSecrets();
-        secretsOverlay.classList.add('is-open');
-      });
-      document.getElementById('btn-close-secrets').addEventListener('click', closeOverlays);
-
-      [paletteOverlay, secretsOverlay].forEach((ov) => {
-        ov.addEventListener('click', (e) => { if (e.target === ov) closeOverlays(); });
-      });
-
-      // =======================================================================
-      // EMAIL COPY & KEYBOARD CONTROLS
-      // =======================================================================
-      async function copyEmail() {
-        const btn = document.getElementById('btn-email');
-        try {
-          await navigator.clipboard.writeText('nijammohd12@gmail.com');
-          btn.textContent = 'copied';
-          setTimeout(() => { btn.textContent = 'email'; }, 1500);
-          whisper('copied nijammohd12@gmail.com');
-        } catch (_) {
-          window.location.href = 'mailto:nijammohd12@gmail.com';
-        }
-      }
-
-      document.getElementById('btn-email').addEventListener('click', copyEmail);
-
-      const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
-      let konamiBuf = [];
-
-      function isTyping(el) {
-        if (!el) return false;
-        return ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable;
-      }
-
-      window.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          if (paletteOverlay.classList.contains('is-open')) closeOverlays();
-          else openPalette();
-          return;
-        }
-        if (e.key === 'Escape') {
-          closeOverlays();
-          return;
-        }
-        if (isTyping(e.target)) return;
-
-        konamiBuf.push(e.code);
-        if (konamiBuf.length > KONAMI.length) konamiBuf.shift();
-        if (KONAMI.every((k, i) => konamiBuf[i] === k)) {
-          konamiBuf = [];
-          state.hornetMode = true;
-          persist();
-          unlockSecret('konami');
-        }
-
-        if (e.code === 'Space' && (runner.arcade || window.scrollY < 260)) {
-          e.preventDefault();
-          doJump();
-        } else if (e.code === 'KeyX') {
-          doSlash();
-        } else if (['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD'].includes(e.code)) {
-          held.add(e.code);
-        }
-      });
-
-      window.addEventListener('keyup', (e) => {
-        held.delete(e.code);
-      });
-
-      // =======================================================================
-      // BOOT
-      // =======================================================================
-      applyTheme();
-      syncSfxBtn();
-      renderProjects();
-      renderSecrets();
-      initTerm();
-      updateStageReadout();
-      syncActiveNav();
-      requestAnimationFrame(loop);
+      requestAnimationFrame(animate);
     })();
+
+    // =========================================================================
+    // 8. ABOUT 3D HOLOGRAM SCANNER TURNTABLE (Scroll-Driven Cyan Scan Ring!)
+    // =========================================================================
+    let scanProgress = 0;
+
+    (function buildHoloScene() {
+      const container = document.getElementById('holo-stage-wrap');
+      const canvas = document.getElementById('holo-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 1.7, 5.2);
+      camera.lookAt(0, 1.1, 0);
+
+      scene.add(new THREE.AmbientLight('#7DD3FC', 0.9));
+      const rim = new THREE.PointLight('#00D2FF', 3, 12);
+      rim.position.set(2, 3, 3);
+      scene.add(rim);
+
+      // Glowing turntable pedestal
+      const ped = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.15, 1.28, 0.28, 32),
+        new THREE.MeshStandardMaterial({ color: '#0A2563', roughness: 0.4, metalness: 0.4 })
+      );
+      ped.position.y = 0.14;
+      scene.add(ped);
+
+      const pedRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.12, 0.03, 12, 48),
+        new THREE.MeshBasicMaterial({ color: '#00D2FF' })
+      );
+      pedRing.rotation.x = Math.PI / 2;
+      pedRing.position.y = 0.29;
+      scene.add(pedRing);
+
+      // Hologram Character Wireframe + Translucent Core
+      const figure = new THREE.Group();
+      figure.position.y = 0.3;
+      scene.add(figure);
+
+      const holoWire = new THREE.MeshBasicMaterial({ color: '#00D2FF', wireframe: true, transparent: true, opacity: 0.65 });
+      const holoCore = new THREE.MeshStandardMaterial({ color: '#00B4FF', emissive: '#0088CC', emissiveIntensity: 0.55, transparent: true, opacity: 0.36, roughness: 0.3 });
+
+      function addPart(geom, y) {
+        const m1 = new THREE.Mesh(geom, holoCore);
+        m1.position.y = y;
+        const m2 = new THREE.Mesh(geom, holoWire);
+        m2.position.y = y;
+        m2.scale.setScalar(1.015);
+        figure.add(m1, m2);
+      }
+
+      addPart(new THREE.CapsuleGeometry(0.32, 0.68, 8, 14), 0.92);
+      addPart(new THREE.SphereGeometry(0.34, 14, 12), 1.8);
+      // Floating orbital code ring
+      const orbit = new THREE.Mesh(
+        new THREE.TorusGeometry(0.75, 0.015, 8, 40),
+        new THREE.MeshBasicMaterial({ color: '#00D2FF', transparent: true, opacity: 0.75 })
+      );
+      orbit.position.y = 1.25;
+      orbit.rotation.x = 1.2;
+      figure.add(orbit);
+
+      // Sweeping cyan scanner ring
+      const scanRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.95, 0.025, 10, 48),
+        new THREE.MeshBasicMaterial({ color: '#7CEBFF' })
+      );
+      scanRing.rotation.x = Math.PI / 2;
+      scanRing.position.y = 0.35;
+      scene.add(scanRing);
+
+      function resize() {
+        const r = container.getBoundingClientRect();
+        const w = Math.max(200, r.width);
+        const h = Math.max(200, r.height);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(resize).observe(container);
+      resize();
+
+      let visible = false;
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0.02 }).observe(container);
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (!visible) return;
+        const t = now * 0.001;
+        figure.rotation.y = t * 0.55;
+        orbit.rotation.z = t * 0.9;
+        const targetScanY = 0.35 + scanProgress * 1.95;
+        scanRing.position.y += (targetScanY - scanRing.position.y) * 0.1;
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    // =========================================================================
+    // 9. CONTACT 3D FLOATING ENVELOPES & PACKAGES DIORAMA
+    // =========================================================================
+    (function buildContactScene() {
+      const container = document.getElementById('contact-stage');
+      const canvas = document.getElementById('contact-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
+      camera.position.set(3.4, 2.8, 4.4);
+      camera.lookAt(0, 0.6, 0);
+
+      scene.add(new THREE.HemisphereLight('#FFFDF8', '#D8C4A8', 1.4));
+      const dl = new THREE.DirectionalLight('#FFF6E8', 1.2);
+      dl.position.set(4, 7, 5);
+      dl.castShadow = true;
+      scene.add(dl);
+
+      const items = [];
+      // Cardboard shipping boxes + warm envelopes
+      const box1 = makeRoundedSlab(1.1, 0.85, 0.95, 0.08, clayMat('#CFA06F', 0.85));
+      box1.position.set(-0.75, 0.45, -0.2);
+      box1.rotation.y = 0.25;
+      scene.add(box1);
+
+      const box2 = makeRoundedSlab(0.8, 0.65, 0.78, 0.07, clayMat('#D9AE80', 0.85));
+      box2.position.set(0.85, 0.35, 0.3);
+      box2.rotation.y = -0.35;
+      scene.add(box2);
+
+      // Floating tactile envelopes
+      const envColors = ['#FFFFFF', '#FF7A00', '#1C3468', '#FFFFFF'];
+      const envPos = [[0, 1.25, 0], [-0.95, 1.35, 0.55], [0.95, 1.35, -0.35], [0.15, 0.45, 0.95]];
+      envPos.forEach((pos, idx) => {
+        const env = makeRoundedSlab(0.86, 0.56, 0.06, 0.06, clayMat(envColors[idx], 0.65));
+        env.position.set(...pos);
+        env.rotation.set(-0.35 + idx * 0.12, idx * 0.6, (idx - 1.5) * 0.18);
+        scene.add(env);
+        items.push({ mesh: env, baseY: pos[1], phase: idx * 1.4 });
+      });
+
+      function resize() {
+        const r = container.getBoundingClientRect();
+        renderer.setSize(Math.max(180, r.width), Math.max(180, r.height), false);
+        camera.aspect = Math.max(180, r.width) / Math.max(180, r.height);
+        camera.updateProjectionMatrix();
+      }
+      new ResizeObserver(resize).observe(container);
+      resize();
+
+      let visible = false;
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(container);
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (!visible) return;
+        const t = now * 0.0014;
+        items.forEach((it) => {
+          it.mesh.position.y = it.baseY + Math.sin(t + it.phase) * 0.12;
+          it.mesh.rotation.y += 0.006;
+        });
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(animate);
+    })();
+
+    // =========================================================================
+    // 10. PROJECTS GRID & DYNAMIC-THEMED CASE STUDY OVERLAY
+    // =========================================================================
+    function renderProjectsGrid() {
+      const grid = document.getElementById('projects-grid');
+      const cardsHtml = PROJECTS.map((p) => `
+        <button type="button" class="project-card" data-open-case="${p.id}" data-cursor="arrow" data-cursor-accent="${p.theme.accent}">
+          <div class="project-thumb">${p.art()}</div>
+          <div class="project-meta">
+            <div>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-sub">${p.short}</p>
+            </div>
+            <span class="project-tag-mini">${p.tag}</span>
+          </div>
+        </button>
+      `).join('');
+
+      const ctaCard = `
+        <a href="mailto:nijammohd12@gmail.com?subject=Let's%20build%20something%20together" class="new-project-card" data-cursor="arrow">
+          <div class="plus-circle">+</div>
+          <h3>Start a new project</h3>
+          <p>Need an ERP, backend migration, automation workflow, or full-stack app? Let's talk.</p>
+        </a>
+      `;
+      grid.innerHTML = cardsHtml + ctaCard;
+    }
+
+    const caseOverlay = document.getElementById('case-overlay');
+    const caseContent = document.getElementById('case-content');
+
+    function openCase(projectId) {
+      const idx = PROJECTS.findIndex((p) => p.id === projectId);
+      if (idx === -1) return;
+      const p = PROJECTS[idx];
+      const next = PROJECTS[(idx + 1) % PROJECTS.length];
+      playUiPop(660);
+
+      caseOverlay.style.setProperty('--case-bg', p.theme.bg);
+      caseOverlay.style.setProperty('--case-panel', p.theme.panel);
+      caseOverlay.style.setProperty('--case-fg', p.theme.fg);
+      caseOverlay.style.setProperty('--case-muted', p.theme.muted);
+      caseOverlay.style.setProperty('--case-accent', p.theme.accent);
+      document.getElementById('case-slug-pill').textContent = `/project/${p.id}`;
+
+      caseContent.innerHTML = `
+        <div class="case-header">
+          <div>
+            <h2 class="case-title">${p.title}</h2>
+            <div class="case-tags">
+              ${p.pills.map((pl) => `<span class="case-tag" style="background:${pl.color};">${pl.name}</span>`).join('')}
+            </div>
+            <div class="case-actions">
+              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="case-cta" data-cursor="pointer">LIVE VIEW ↗</a>
+              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="case-cta secondary" data-cursor="pointer">SOURCE CODE ↗</a>
+            </div>
+          </div>
+          <div>
+            <p class="case-summary">${p.summary1}</p>
+            <p class="case-summary">${p.summary2}</p>
+          </div>
+        </div>
+
+        <div class="case-showcase">
+          <div class="showcase-frame">
+            ${p.art()}
+            <div class="showcase-notch">System Preview</div>
+          </div>
+
+          <div class="showcase-frame">
+            <div class="case-highlights">
+              ${p.highlights.map((h, i) => `
+                <div class="hl-item">
+                  <div class="hl-num">0${i + 1} / OUTCOME</div>
+                  <p>${h}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="showcase-notch">Engineering Highlights</div>
+          </div>
+        </div>
+
+        <button type="button" class="next-project-btn" data-open-case="${next.id}" data-cursor="arrow" data-cursor-accent="${next.theme.accent}">
+          <div class="next-thumb">${next.art()}</div>
+          <div>
+            <div class="next-label">NEXT PROJECT</div>
+            <div class="next-title">${next.title} →</div>
+          </div>
+        </button>
+      `;
+
+      caseOverlay.scrollTop = 0;
+      caseOverlay.classList.add('is-open');
+      document.body.classList.add('case-open');
+    }
+
+    function closeCase() {
+      playUiPop(440);
+      caseOverlay.classList.remove('is-open');
+      document.body.classList.remove('case-open');
+    }
+
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-open-case]');
+      if (card) openCase(card.dataset.openCase);
+    });
+    document.getElementById('case-back').addEventListener('click', closeCase);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && caseOverlay.classList.contains('is-open')) closeCase();
+    });
+
+    // =========================================================================
+    // 11. SCROLL HANDLERS (Header Morph, Hologram Counter 000 -> 100, Active Nav)
+    // =========================================================================
+    const topbar = document.getElementById('topbar');
+    const brandCube = document.getElementById('brand-cube');
+    const scrollCue = document.getElementById('scroll-cue');
+    const aboutSec = document.getElementById('about');
+    const projSec = document.getElementById('projects');
+    const contactSec = document.getElementById('contact');
+    const counterEl = document.getElementById('pedestal-counter');
+    const hudBoxes = Array.from(document.querySelectorAll('.hud-box'));
+    const navItems = Array.from(document.querySelectorAll('[data-nav]'));
+
+    function onScroll() {
+      const sy = window.scrollY;
+      scrollCue.classList.toggle('is-hidden', sy > 40);
+      brandCube.classList.toggle('is-visible', sy > window.innerHeight * 0.55);
+
+      const aboutRect = aboutSec.getBoundingClientRect();
+      const inDark = aboutRect.top <= 70 && aboutRect.bottom >= 90;
+      topbar.classList.toggle('on-dark', inDark);
+      cursorEl.classList.toggle('on-dark', inDark);
+
+      // Scroll-driven hologram scan progress (0..1)
+      const totalTravel = aboutRect.height + window.innerHeight * 0.4;
+      const raw = (window.innerHeight * 0.75 - aboutRect.top) / Math.max(1, totalTravel * 0.68);
+      scanProgress = Math.max(0, Math.min(1, raw));
+      const countNum = Math.round(scanProgress * 100);
+      counterEl.textContent = String(countNum).padStart(3, '0');
+
+      hudBoxes.forEach((box, i) => {
+        box.classList.toggle('is-scanned', scanProgress >= 0.12 + i * 0.15);
+      });
+
+      // Active pill highlight
+      const projTop = projSec.getBoundingClientRect().top;
+      const contactTop = contactSec.getBoundingClientRect().top;
+      let active = '';
+      if (contactTop <= window.innerHeight * 0.55) active = 'contact';
+      else if (projTop <= window.innerHeight * 0.4) active = 'projects';
+      else if (aboutRect.top <= window.innerHeight * 0.45) active = 'about';
+
+      navItems.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === active));
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Navigation buttons & email copy
+    document.getElementById('brand-cube').addEventListener('click', () => {
+      playUiPop(540);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('back-top').addEventListener('click', () => {
+      playUiPop(540);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('copy-email-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('copy-email-btn');
+      playUiPop(720);
+      try {
+        await navigator.clipboard.writeText('nijammohd12@gmail.com');
+        btn.textContent = 'Copied to clipboard!';
+        showEggToast('EMAIL COPIED — NIJAMMOHD12@GMAIL.COM');
+        setTimeout(() => { btn.textContent = 'nijammohd12@gmail.com'; }, 1800);
+      } catch (_) {
+        window.location.href = 'mailto:nijammohd12@gmail.com';
+      }
+    });
+
+    renderProjectsGrid();
   </script>
 </body>
 </html>
