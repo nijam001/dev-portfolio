@@ -309,6 +309,28 @@
     .standup-caption span { font-family: var(--font-pixel); font-size: 10.5px; color: var(--soul); letter-spacing: 0.08em; display: block; margin-bottom: 6px; }
     .standup-caption p { margin: 0; font-size: 0.94rem; color: var(--ink-muted); line-height: 1.55; }
 
+    .glb-loader-pill {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 45;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--soul);
+      pointer-events: none;
+      transition: opacity 420ms ease, transform 420ms ease;
+    }
+    .glb-loader-pill.is-done {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
     /* Pinned 2.5D Side-Scrolling Track */
     .sidescroll-section {
       position: relative;
@@ -722,6 +744,7 @@
   <div id="music-notes" class="music-notes" aria-hidden="true"></div>
   <div id="cursor" class="custom-cursor" aria-hidden="true"><span class="cursor-arrow">→</span></div>
   <div id="object-tooltip" class="object-tooltip" aria-hidden="true"></div>
+  <div id="glb-loader" class="glb-loader-pill" aria-live="polite">SUMMONING 3D MODELS · 0%</div>
 
   <!-- Floating Top Header -->
   <header id="topbar" class="topbar">
@@ -951,6 +974,8 @@
   <script type="module">
     import * as THREE from 'three';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
     // =========================================================================
     // 1. REAL PROJECTS (ALL 15 IMGUR SCREENSHOTS + 2 MP4 DEMOS + CODE SNIPPETS)
@@ -1440,7 +1465,7 @@ public class FlightService implements IFlightService {
     requestAnimationFrame(animateCursor);
 
     // =========================================================================
-    // 4. UNIFIED 3D WORLD: DESK -> STAND UP -> STEP BACK -> 90° SIDE-SCROLL +X
+    // 4. UNIFIED 3D WORLD (REAL GLB ASSETS): DESK -> STAND UP -> STEP BACK -> 90° SIDE-SCROLL +X
     // =========================================================================
     const worldCanvas = document.getElementById('world-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -1448,25 +1473,25 @@ public class FlightService implements IFlightService {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.08;
 
     const scene = new THREE.Scene();
     const darkBgColor = new THREE.Color('#0A0D16');
     const lightBgColor = new THREE.Color('#F4EFE6');
     scene.background = darkBgColor.clone();
-    scene.fog = new THREE.FogExp2('#0A0D16', 0.03);
+    scene.fog = new THREE.FogExp2('#0A0D16', 0.026);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.45;
+    scene.environmentIntensity = 0.52;
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 140);
-    camera.position.set(4.5, 4.5, 6.8);
+    camera.position.set(4.1, 3.6, 5.8);
 
-    const hemiLight = new THREE.HemisphereLight('#8CB4FF', '#1C2236', 0.78);
+    const hemiLight = new THREE.HemisphereLight('#9CC4FF', '#1C2236', 0.88);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight('#DCEBFF', 0.95);
+    const keyLight = new THREE.DirectionalLight('#DCEBFF', 1.1);
     keyLight.position.set(6, 12, 8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(1024, 1024);
@@ -1480,490 +1505,488 @@ public class FlightService implements IFlightService {
     scene.add(keyLight);
     scene.add(keyLight.target);
 
-    const deskLampLight = new THREE.PointLight('#FFB966', 4.8, 12, 1.4);
-    deskLampLight.position.set(-0.5, 2.38, -0.58);
+    const deskLampLight = new THREE.PointLight('#FFB966', 4.6, 11, 1.4);
+    deskLampLight.position.set(0.45, 1.42, -0.35);
     scene.add(deskLampLight);
 
-    // Biome accent light that smoothly tracks the Vessel walking left -> right!
     const biomeLight = new THREE.PointLight('#5EEAD4', 0.0, 14, 1.4);
     biomeLight.position.set(10, 2.6, 1.5);
     scene.add(biomeLight);
 
-    function clayMat(hex, roughness = 0.7, metalness = 0.05) {
-      return new THREE.MeshStandardMaterial({ color: hex, roughness, metalness });
-    }
-    function roundedRectShape(w, h, r) {
-      const s = new THREE.Shape();
-      const x = -w / 2, y = -h / 2;
-      s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-      s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-      s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-      return s;
-    }
-    function makeRoundedSlab(w, h, d, r, mat) {
-      const geom = new THREE.ExtrudeGeometry(roundedRectShape(w, h, r), {
-        depth: d, bevelEnabled: true,
-        bevelThickness: Math.min(0.05, d * 0.35),
-        bevelSize: Math.min(0.05, r * 0.35),
-        bevelSegments: 4, curveSegments: 10
-      });
-      geom.center();
-      const mesh = new THREE.Mesh(geom, mat);
-      mesh.castShadow = true; mesh.receiveShadow = true;
-      return mesh;
-    }
-    function makeRubikFace(bgHex) {
-      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
-      const g = c.getContext('2d');
-      g.fillStyle = '#181B24'; g.fillRect(0, 0, 128, 128);
-      for (let r = 0; r < 3; r++) {
-        for (let col = 0; col < 3; col++) {
-          g.fillStyle = bgHex; g.beginPath(); g.roundRect(7 + col * 40, 7 + r * 40, 34, 34, 6); g.fill();
-        }
-      }
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-      return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45 });
-    }
-    function createAnimatedMonitor(type) {
-      const c = document.createElement('canvas'); c.width = 320; c.height = 200;
+    function createAnimatedMonitor() {
+      const c = document.createElement('canvas'); c.width = 360; c.height = 220;
       const g = c.getContext('2d');
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
       function redraw(t) {
-        g.fillStyle = '#131926'; g.fillRect(0, 0, 320, 200);
-        ['#D93B43', '#F0B45A', '#7ED8FF'].forEach((col, i) => {
-          g.fillStyle = col; g.beginPath(); g.arc(16 + i * 12, 14, 3.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#0F1524'; g.fillRect(0, 0, 360, 220);
+        ['#D93B43', '#F0B45A', '#5EEAD4'].forEach((col, i) => {
+          g.fillStyle = col; g.beginPath(); g.arc(16 + i * 13, 14, 3.8, 0, Math.PI * 2); g.fill();
         });
-        if (type === 'code') {
-          const pal = ['#D93B43', '#7ED8FF', '#9ECE6A', '#F0B45A', '#EDE9E0'];
-          for (let i = 0; i < 11; i++) {
-            g.fillStyle = pal[i % pal.length];
-            g.beginPath(); g.roundRect((i % 3) * 16 + 18, 30 + i * 14, 48 + ((i * 43) % 150), 6.5, 3); g.fill();
-          }
-          if (Math.floor(t * 2.2) % 2 === 0) { g.fillStyle = '#7ED8FF'; g.fillRect(142, 168, 7, 10); }
-        } else {
-          g.fillStyle = '#1D273B'; g.beginPath(); g.roundRect(14, 28, 56, 156, 6); g.fill();
-          g.fillStyle = '#D93B43'; g.beginPath(); g.roundRect(82, 28, 102, 56, 8); g.fill();
-          g.fillStyle = '#7ED8FF'; g.beginPath(); g.roundRect(196, 28, 108, 56, 8); g.fill();
-          g.fillStyle = '#1D273B'; g.beginPath(); g.roundRect(82, 96, 222, 88, 8); g.fill();
-          [28, 46, 56, 38, 52].forEach((h, i) => {
-            const bh = h + Math.sin(t * 2.4 + i) * 5;
-            g.fillStyle = i === 2 ? '#D93B43' : '#7ED8FF';
-            g.beginPath(); g.roundRect(102 + i * 38, 170 - bh, 22, bh, 4); g.fill();
-          });
+        g.fillStyle = '#182136'; g.beginPath(); g.roundRect(14, 28, 72, 176, 6); g.fill();
+        const pal = ['#5EEAD4', '#60A5FA', '#D93B43', '#F59E0B', '#EDE9E0'];
+        for (let i = 0; i < 11; i++) {
+          g.fillStyle = pal[i % pal.length];
+          g.beginPath(); g.roundRect(98 + (i % 3) * 16, 32 + i * 15, 58 + ((i * 47) % 140), 7, 3); g.fill();
         }
+        if (Math.floor(t * 2.2) % 2 === 0) { g.fillStyle = '#5EEAD4'; g.fillRect(210, 182, 8, 11); }
         tex.needsUpdate = true;
       }
       redraw(0);
       return { tex, redraw };
     }
 
-    // Ground Plane extending far along +X for the 2.5D side-scrolling road
-    const groundMat = clayMat('#101522', 0.92, 0.02);
+    // Ground Plane + Stone Cavern Path
+    const groundMat = new THREE.MeshStandardMaterial({ color: '#101522', roughness: 0.92, metalness: 0.02 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 60), groundMat);
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(34, 0, -4);
     ground.receiveShadow = true;
     scene.add(ground);
 
+    const pathMat = new THREE.MeshStandardMaterial({ color: '#1D2436', roughness: 0.88, metalness: 0.06 });
+    const pathStrip = new THREE.Mesh(new THREE.BoxGeometry(64, 0.05, 2.7), pathMat);
+    pathStrip.position.set(33, 0.025, 2.05);
+    pathStrip.receiveShadow = true;
+    scene.add(pathStrip);
+
+    // GLB Asset Loading Manager + Cache
+    const loaderPill = document.getElementById('glb-loader');
+    const loadMgr = new THREE.LoadingManager();
+    loadMgr.onProgress = (_url, loaded, total) => {
+      if (loaderPill) {
+        const pct = Math.round((loaded / Math.max(1, total)) * 100);
+        loaderPill.textContent = `SUMMONING 3D MODELS · ${pct}%`;
+      }
+    };
+    loadMgr.onLoad = () => {
+      if (loaderPill) {
+        loaderPill.textContent = '3D WORLD READY';
+        setTimeout(() => loaderPill.classList.add('is-done'), 500);
+      }
+    };
+    const gltfLoader = new GLTFLoader(loadMgr);
+    const glbCache = new Map();
+    function loadGLB(name) {
+      if (!glbCache.has(name)) {
+        glbCache.set(name, new Promise((resolve, reject) => {
+          gltfLoader.load(`./models/${name}`, resolve, undefined, reject);
+        }));
+      }
+      return glbCache.get(name);
+    }
+
+    function normalizeProp(sourceScene, targetHeight, matOverrides = null) {
+      const root = sourceScene.clone(true);
+      root.traverse((c) => {
+        if (!c.isMesh) return;
+        const fixMat = (m) => {
+          let next = m.clone();
+          if (next.isMeshBasicMaterial) {
+            next = new THREE.MeshStandardMaterial({
+              color: next.color ? next.color.clone() : new THREE.Color('#8892a8'),
+              map: next.map || null,
+              roughness: 0.58,
+              metalness: 0.16
+            });
+          }
+          if (matOverrides && next.name && matOverrides[next.name]) {
+            const ov = matOverrides[next.name];
+            if (ov.color) next.color = new THREE.Color(ov.color);
+            if (ov.roughness !== undefined) next.roughness = ov.roughness;
+            if (ov.metalness !== undefined) next.metalness = ov.metalness;
+            if (ov.emissive) next.emissive = new THREE.Color(ov.emissive);
+            if (ov.emissiveIntensity !== undefined) next.emissiveIntensity = ov.emissiveIntensity;
+          }
+          return next;
+        };
+        c.material = Array.isArray(c.material) ? c.material.map(fixMat) : fixMat(c.material);
+        c.castShadow = true;
+        c.receiveShadow = true;
+      });
+
+      const box = new THREE.Box3().setFromObject(root);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      const scale = targetHeight / Math.max(sz.y, 0.0001);
+      root.scale.multiplyScalar(scale);
+      root.updateMatrixWorld(true);
+
+      const box2 = new THREE.Box3().setFromObject(root);
+      const ctr2 = new THREE.Vector3(); box2.getCenter(ctr2);
+      root.position.set(-ctr2.x, -box2.min.y, -ctr2.z);
+
+      const pivot = new THREE.Group();
+      pivot.add(root);
+      return pivot;
+    }
+
     // =========================================================================
-    // A. HERO DESK WORKSPACE (x = 1.25, z = 0)
+    // A. HERO DESK WORKSPACE (x = 1.25, z = 0) — 100% REAL GLB MODELS
     // =========================================================================
     const workspaceGroup = new THREE.Group();
     workspaceGroup.position.set(1.25, 0, 0);
     scene.add(workspaceGroup);
 
-    const rug1 = makeRoundedSlab(4.9, 3.35, 0.05, 0.3, clayMat('#8F2630', 0.92));
-    rug1.rotation.x = -Math.PI / 2; rug1.position.set(-0.15, 0.025, 0.55); workspaceGroup.add(rug1);
-    const rug2 = makeRoundedSlab(4.0, 2.45, 0.055, 0.24, clayMat('#D69B4E', 0.92));
-    rug2.rotation.x = -Math.PI / 2; rug2.position.set(-0.15, 0.032, 0.55); workspaceGroup.add(rug2);
-    const rug3 = makeRoundedSlab(3.05, 1.62, 0.06, 0.2, clayMat('#B8323B', 0.92));
-    rug3.rotation.x = -Math.PI / 2; rug3.position.set(-0.15, 0.038, 0.55); workspaceGroup.add(rug3);
-
-    const deskTop = makeRoundedSlab(4.3, 1.65, 0.12, 0.2, clayMat('#E9E4DB', 0.58));
-    deskTop.rotation.x = -Math.PI / 2; deskTop.position.set(0, 1.42, -0.35); workspaceGroup.add(deskTop);
-    const woodMat = clayMat('#8F6A4A', 0.78);
-    for (const [lx, lz] of [[-1.82, -0.92], [1.82, -0.92], [-1.82, 0.22], [1.82, 0.22]]) {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.052, 1.38, 18), woodMat);
-      leg.position.set(lx, 0.69, lz); leg.castShadow = true; leg.receiveShadow = true;
-      workspaceGroup.add(leg);
-    }
-
-    const monLeft = createAnimatedMonitor('ui');
-    const monRight = createAnimatedMonitor('code');
-    function makeMonitor(x, z, rotY, tex) {
-      const m = new THREE.Group(); m.position.set(x, 2.09, z); m.rotation.y = rotY;
-      m.add(makeRoundedSlab(1.52, 0.96, 0.08, 0.11, clayMat('#242A3A', 0.5)));
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 0.82), new THREE.MeshBasicMaterial({ map: tex }));
-      scr.position.z = 0.076; m.add(scr);
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.08, 0.38, 14), clayMat('#353D52', 0.45, 0.2));
-      neck.position.set(0, -0.52, -0.04); m.add(neck);
-      const base = makeRoundedSlab(0.56, 0.34, 0.03, 0.07, clayMat('#353D52', 0.45, 0.2));
-      base.rotation.x = -Math.PI / 2; base.position.set(0, -0.66, 0.02); m.add(base);
-      return m;
-    }
-    workspaceGroup.add(makeMonitor(-0.76, -0.8, 0.2, monLeft.tex));
-    workspaceGroup.add(makeMonitor(0.82, -0.8, -0.2, monRight.tex));
-
-    const kb = makeRoundedSlab(0.98, 0.35, 0.04, 0.05, clayMat('#2C3347', 0.6));
-    kb.rotation.x = -Math.PI / 2; kb.position.set(0.04, 1.5, -0.1); workspaceGroup.add(kb);
-    const mouse = new THREE.Mesh(new THREE.CapsuleGeometry(0.068, 0.085, 8, 14), clayMat('#D93B43', 0.5));
-    mouse.rotation.x = Math.PI / 2; mouse.scale.set(1, 1, 0.6); mouse.position.set(0.76, 1.5, -0.06);
-    workspaceGroup.add(mouse);
-
-    // Interactable 3D Desk Lamp (Dark <-> Light)
-    const lampGroup = new THREE.Group();
-    lampGroup.position.set(-1.76, 1.48, -0.58);
-    lampGroup.rotation.y = 0.55;
-    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.08, 24), clayMat('#2A3142', 0.45, 0.35));
-    lampBase.position.y = 0.04; lampBase.castShadow = true; lampGroup.add(lampBase);
-    const lampStem1 = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.62, 14), clayMat('#D69B4E', 0.35, 0.55));
-    lampStem1.position.set(-0.08, 0.34, 0); lampStem1.rotation.z = 0.28; lampStem1.castShadow = true; lampGroup.add(lampStem1);
-    const lampJoint = new THREE.Mesh(new THREE.SphereGeometry(0.055, 14, 12), clayMat('#2A3142', 0.45, 0.35));
-    lampJoint.position.set(-0.16, 0.63, 0); lampGroup.add(lampJoint);
-    const lampStem2 = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.032, 0.54, 14), clayMat('#D69B4E', 0.35, 0.55));
-    lampStem2.position.set(0.04, 0.82, 0); lampStem2.rotation.z = -0.78; lampStem2.castShadow = true; lampGroup.add(lampStem2);
-    const lampHeadGroup = new THREE.Group();
-    lampHeadGroup.position.set(0.24, 0.96, 0); lampHeadGroup.rotation.z = -0.52;
-    const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.32, 24, 1, false), clayMat('#D93B43', 0.48, 0.15));
-    lampShade.position.y = -0.04; lampShade.castShadow = true; lampHeadGroup.add(lampShade);
-    const lampBulbMat = new THREE.MeshStandardMaterial({ color: '#FFF3CC', emissive: '#FFBE66', emissiveIntensity: 2.2, roughness: 0.2 });
-    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), lampBulbMat);
-    lampBulb.position.y = -0.18; lampHeadGroup.add(lampBulb);
-    lampGroup.add(lampHeadGroup);
-    workspaceGroup.add(lampGroup);
-
-    // Interactable 3D Desk Speaker (Sound ON/OFF)
-    const speakerGroup = new THREE.Group();
-    speakerGroup.position.set(1.74, 1.72, -0.14); speakerGroup.rotation.y = 0.45;
-    speakerGroup.add(makeRoundedSlab(0.36, 0.48, 0.3, 0.06, clayMat('#D69B4E', 0.55)));
-    const spFace = makeRoundedSlab(0.27, 0.39, 0.03, 0.04, clayMat('#222838', 0.6));
-    spFace.position.z = 0.155; speakerGroup.add(spFace);
-    const wooferRing = new THREE.Mesh(new THREE.TorusGeometry(0.092, 0.015, 10, 24), clayMat('#D93B43', 0.4));
-    wooferRing.position.set(0, -0.05, 0.175); speakerGroup.add(wooferRing);
-    const wooferCone = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.065, 0.04, 22), clayMat('#151924', 0.5));
-    wooferCone.rotation.x = Math.PI / 2; wooferCone.position.set(0, -0.05, 0.165); speakerGroup.add(wooferCone);
-    const tweeter = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 12), clayMat('#7ED8FF', 0.35));
-    tweeter.position.set(0, 0.11, 0.17); speakerGroup.add(tweeter);
-    workspaceGroup.add(speakerGroup);
-
-    // Miniature Hornet Desk Figurine
-    const hornetGroup = new THREE.Group();
-    hornetGroup.position.set(-1.38, 1.48, 0.12); hornetGroup.rotation.y = 0.48;
-    const hCloak = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.35, 22), clayMat('#D93B43', 0.65));
-    hCloak.position.y = 0.175; hCloak.castShadow = true; hornetGroup.add(hCloak);
-    const hHead = new THREE.Mesh(new THREE.SphereGeometry(0.125, 20, 18), clayMat('#F4EFE6', 0.48));
-    hHead.position.y = 0.38; hHead.scale.set(0.95, 1.05, 0.9); hHead.castShadow = true; hornetGroup.add(hHead);
-    for (const sx of [-0.06, 0.06]) {
-      const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(sx, 0.44, 0), new THREE.Vector3(sx * 1.48, 0.55, 0), new THREE.Vector3(sx * 1.15, 0.65, 0.02)]);
-      hornetGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 12, 0.026, 10, false), clayMat('#F4EFE6', 0.48)));
-    }
-    for (const ex of [-0.045, 0.045]) {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), clayMat('#11131A', 0.2));
-      eye.position.set(ex, 0.37, 0.105); eye.scale.set(0.85, 1.25, 0.7); hornetGroup.add(eye);
-    }
-    const hNeedle = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.015, 0.56, 10), clayMat('#CBD5E1', 0.3, 0.7));
-    hNeedle.position.set(0.16, 0.26, -0.02); hNeedle.rotation.z = -0.22; hornetGroup.add(hNeedle);
-    workspaceGroup.add(hornetGroup);
-
-    // Rubik's Cube, Corkboard, Shelf, Plant, Chair
-    const rubik = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.24), [
-      makeRubikFace('#3B82F6'), makeRubikFace('#F0B45A'), makeRubikFace('#EDE9E0'),
-      makeRubikFace('#FACC15'), makeRubikFace('#D93B43'), makeRubikFace('#34D399')
-    ]);
-    rubik.position.set(1.26, 1.6, -0.06); rubik.rotation.y = 0.42; rubik.castShadow = true; workspaceGroup.add(rubik);
-
-    const cork = makeRoundedSlab(2.1, 1.28, 0.08, 0.12, clayMat('#352B26', 0.9));
-    cork.position.set(0.75, 3.22, -1.36); workspaceGroup.add(cork);
-    const n1 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.54, 0.02), clayMat('#7ED8FF', 0.8));
-    n1.position.set(0.32, 3.28, -1.29); n1.rotation.z = 0.08; workspaceGroup.add(n1);
-    const n2 = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.54, 0.02), clayMat('#EDE9E0', 0.8));
-    n2.position.set(1.2, 3.04, -1.29); n2.rotation.z = -0.09; workspaceGroup.add(n2);
-
-    const shelf = makeRoundedSlab(1.2, 0.42, 0.08, 0.07, clayMat('#8F6A4A', 0.78));
-    shelf.rotation.x = -Math.PI / 2; shelf.position.set(-1.38, 3.16, -1.16); workspaceGroup.add(shelf);
-    const bk1 = makeRoundedSlab(0.16, 0.5, 0.32, 0.03, clayMat('#526488', 0.74));
-    bk1.position.set(-1.68, 3.45, -1.18); workspaceGroup.add(bk1);
-    const bk2 = makeRoundedSlab(0.18, 0.55, 0.32, 0.03, clayMat('#D93B43', 0.7));
-    bk2.position.set(-1.48, 3.48, -1.18); workspaceGroup.add(bk2);
+    const rugMat = new THREE.MeshStandardMaterial({ color: '#182032', roughness: 0.94 });
+    const studioRug = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.38, 0.025, 48), rugMat);
+    studioRug.position.set(0, 0.012, 0.2);
+    studioRug.receiveShadow = true;
+    workspaceGroup.add(studioRug);
 
     const chairGroup = new THREE.Group();
-    chairGroup.position.set(-0.04, 0, 0.68);
+    chairGroup.position.set(0, 0, 0.48);
+    chairGroup.rotation.y = Math.PI;
     workspaceGroup.add(chairGroup);
-    const seat = makeRoundedSlab(0.88, 0.78, 0.1, 0.14, clayMat('#E9E4DB', 0.6));
-    seat.rotation.x = -Math.PI / 2; seat.position.set(0, 0.88, 0); chairGroup.add(seat);
-    const back = makeRoundedSlab(0.84, 0.9, 0.1, 0.16, clayMat('#E9E4DB', 0.6));
-    back.position.set(0, 1.33, 0.36); back.rotation.x = 0.08; chairGroup.add(back);
-    const chromeMat = clayMat('#9DA5B5', 0.3, 0.6);
-    for (const sx of [-0.36, 0.36]) {
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(sx, 0.84, 0.28), new THREE.Vector3(sx, 0.84, -0.32),
-        new THREE.Vector3(sx, 0.45, -0.34), new THREE.Vector3(sx, 0.06, -0.3), new THREE.Vector3(sx, 0.06, 0.34)
-      ]);
-      chairGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.032, 10, false), chromeMat));
-    }
 
-    const plantGroup = new THREE.Group();
-    plantGroup.position.set(2.45, 0, 0.8);
-    workspaceGroup.add(plantGroup);
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.52, 22), clayMat('#8F6A4A', 0.82));
-    pot.position.y = 0.26; pot.castShadow = true; plantGroup.add(pot);
-    const potRim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.44, 0.15, 22), clayMat('#E9E4DB', 0.6));
-    potRim.position.y = 0.54; plantGroup.add(potRim);
-    for (let i = 0; i < 7; i++) {
-      const ang = (i / 7) * Math.PI * 2 + 0.3;
-      const h = new THREE.Group(); h.position.y = 0.6; h.rotation.y = ang;
-      const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), clayMat(i % 2 === 0 ? '#46995C' : '#5EB573', 0.6));
-      leaf.scale.set(0.56, 1.9, 0.16); leaf.position.set(0, 0.44, 0.22); leaf.rotation.x = 0.5 + (i % 2) * 0.14;
-      leaf.castShadow = true; h.add(leaf); plantGroup.add(h);
-    }
+    const lampGroup = new THREE.Group();
+    lampGroup.position.set(-0.78, 0.88, -0.36);
+    lampGroup.rotation.y = 0.62;
+    workspaceGroup.add(lampGroup);
+    const lampBulbMat = new THREE.MeshStandardMaterial({ color: '#FFF3CC', emissive: '#FFBE66', emissiveIntensity: 2.2, roughness: 0.2 });
+    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 14), lampBulbMat);
+    lampBulb.position.set(0.08, 0.27, 0);
+    lampGroup.add(lampBulb);
+    const lampHit = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 12), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    lampHit.position.y = 0.28;
+    lampGroup.add(lampHit);
+
+    const speakerGroup = new THREE.Group();
+    speakerGroup.position.set(0.84, 0.88, -0.24);
+    speakerGroup.rotation.y = -0.52;
+    workspaceGroup.add(speakerGroup);
+    const speakerLedMat = new THREE.MeshStandardMaterial({ color: '#5EEAD4', emissive: '#5EEAD4', emissiveIntensity: 0.4, roughness: 0.25 });
+    const speakerLedRing = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.01, 10, 24), speakerLedMat);
+    speakerLedRing.position.set(0, 0.24, 0.062);
+    speakerGroup.add(speakerLedRing);
+    const speakerHit = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.52, 0.32), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    speakerHit.position.y = 0.24;
+    speakerGroup.add(speakerHit);
+
+    const pcGroup = new THREE.Group();
+    pcGroup.position.set(-0.04, 0.88, -0.46);
+    workspaceGroup.add(pcGroup);
+    const monAnim = createAnimatedMonitor();
+
+    // Load Desk Workspace GLBs
+    loadGLB('desk.glb').then((gltf) => {
+      const desk = normalizeProp(gltf.scene, 0.88, {
+        Wood: { color: '#5E4434', roughness: 0.72 },
+        DarkWood: { color: '#2F231E', roughness: 0.78 }
+      });
+      desk.position.set(0, 0, -0.42);
+      workspaceGroup.add(desk);
+    });
+
+    loadGLB('chair.glb').then((gltf) => {
+      const chair = normalizeProp(gltf.scene, 1.15, {
+        Chair: { color: '#9E2933', roughness: 0.74 },
+        Black: { color: '#141925', roughness: 0.55 },
+        Grey: { color: '#475569', roughness: 0.4, metalness: 0.4 }
+      });
+      chairGroup.add(chair);
+    });
+
+    loadGLB('computer.glb').then((gltf) => {
+      const pc = normalizeProp(gltf.scene, 0.62);
+      // Measure Monitor_1 in pc's LOCAL origin BEFORE adding to pcGroup!
+      let monMesh = null;
+      pc.traverse((c) => { if (c.isMesh && /Monitor/i.test(c.name)) monMesh = c; });
+      if (monMesh) {
+        pc.updateMatrixWorld(true);
+        const mBox = new THREE.Box3().setFromObject(monMesh);
+        const mSz = new THREE.Vector3(); mBox.getSize(mSz);
+        const mCtr = new THREE.Vector3(); mBox.getCenter(mCtr);
+        const scr = new THREE.Mesh(
+          new THREE.PlaneGeometry(mSz.x * 0.84, mSz.y * 0.62),
+          new THREE.MeshBasicMaterial({ map: monAnim.tex })
+        );
+        scr.position.set(mCtr.x, mCtr.y + mSz.y * 0.11, mBox.max.z + 0.008);
+        pcGroup.add(scr);
+      }
+      pcGroup.add(pc);
+    });
+
+    loadGLB('lamp.glb').then((gltf) => {
+      const lamp = normalizeProp(gltf.scene, 0.56, {
+        Black: { color: '#1C2333', roughness: 0.42, metalness: 0.35 },
+        LightMetal: { color: '#D69B4E', roughness: 0.35, metalness: 0.6 },
+        White: { color: '#FFF2CC', emissive: '#FFBE66', emissiveIntensity: 1.1 }
+      });
+      lampGroup.add(lamp);
+    });
+
+    loadGLB('speaker.glb').then((gltf) => {
+      const sp1 = normalizeProp(gltf.scene, 0.44, {
+        wood: { color: '#1C2233', roughness: 0.52, metalness: 0.25 },
+        metalMedium: { color: '#64748B', roughness: 0.35, metalness: 0.55 }
+      });
+      speakerGroup.add(sp1);
+    });
+
+    loadGLB('books.glb').then((gltf) => {
+      const bks = normalizeProp(gltf.scene, 0.16);
+      bks.position.set(-0.56, 0.88, -0.62);
+      bks.rotation.y = 0.35;
+      workspaceGroup.add(bks);
+    });
+
+    loadGLB('bookcase.glb').then((gltf) => {
+      const bc = normalizeProp(gltf.scene, 2.28, {
+        Wood1: { color: '#463329', roughness: 0.78 },
+        Wood2: { color: '#33241E', roughness: 0.82 },
+        DarkWood: { color: '#221A17', roughness: 0.85 }
+      });
+      bc.position.set(-2.15, 0, -1.55);
+      bc.rotation.y = 0.32;
+      workspaceGroup.add(bc);
+    });
+
+    loadGLB('plant.glb').then((gltf) => {
+      const pl = normalizeProp(gltf.scene, 0.98);
+      pl.position.set(1.88, 0, -0.95);
+      workspaceGroup.add(pl);
+    });
 
     // =========================================================================
-    // B. HOLLOW KNIGHT VESSEL-HOODIE HERO AVATAR!
-    //    Iconic pale sculpted Vessel mask + curved horns + obsidian eyes
-    //    + Nijam's black hoodie & drawstring + Hornet crimson flowing scarf
-    //    + gleaming dev Nail blade on back!
+    // B. RIGGED HOODIE DEVELOPER CHARACTER (hoodie.glb — CC0 Quaternius)
+    //    Baked Sit_Pose clip + crossFadeTo Idle / Walk / Wave!
     // =========================================================================
     const actor = new THREE.Group();
-    actor.position.set(1.21, 0, 0.68);
+    actor.position.set(1.25, 0, 0.34);
+    actor.rotation.y = Math.PI;
     scene.add(actor);
 
-    const maskBoneM = clayMat('#F2EDE2', 0.48, 0.05);
-    const voidEyeM = new THREE.MeshStandardMaterial({ color: '#07090F', roughness: 0.15, metalness: 0.2 });
-    const hoodieM = clayMat('#1E222E', 0.85);
-    const hoodTrimM = clayMat('#2B3142', 0.78);
-    const crimsonM = clayMat('#D93B43', 0.62);
-    const lanyardM = clayMat('#F0B45A', 0.55);
-    const legDarkM = clayMat('#12151E', 0.88);
-    const bootM = clayMat('#292E3D', 0.72);
-    const soleM = clayMat('#EDE9E0', 0.55);
-    const nailSteelM = clayMat('#CBD5E1', 0.24, 0.78);
+    const heroPivot = new THREE.Group();
+    actor.add(heroPivot);
 
-    const hips = new THREE.Group();
-    hips.position.y = 0.84;
-    actor.add(hips);
+    let heroMixer = null;
+    const heroActions = { sit: null, idle: null, walk: null, wave: null };
+    let activeHeroAction = null;
 
-    const upperBody = new THREE.Group();
-    hips.add(upperBody);
-
-    // Black Hoodie Torso (slightly tapered silhouette)
-    const hoodieBody = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.58, 22), hoodieM);
-    hoodieBody.position.y = 0.42; hoodieBody.scale.set(1.06, 1, 0.86); hoodieBody.castShadow = true;
-    upperBody.add(hoodieBody);
-
-    // Front Kangaroo Hoodie Pocket + Gold Lanyard Trim (nod to Nijam's photo!)
-    const pocket = makeRoundedSlab(0.36, 0.2, 0.06, 0.06, hoodTrimM);
-    pocket.position.set(0, 0.25, -0.25); upperBody.add(pocket);
-    const lanyard = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 20, Math.PI * 1.15), lanyardM);
-    lanyard.rotation.x = 1.15; lanyard.rotation.z = 2.6; lanyard.position.set(0, 0.58, -0.2);
-    upperBody.add(lanyard);
-
-    // Fallen-Back Black Hoodie Hood behind neck
-    const hoodBack = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.095, 12, 24, Math.PI * 1.3), hoodTrimM);
-    hoodBack.rotation.x = 1.35; hoodBack.rotation.z = -0.5; hoodBack.position.set(0, 0.74, 0.14);
-    upperBody.add(hoodBack);
-
-    // Hornet Crimson Scarf Collar + Flowing Scarf Tail
-    const scarfCollar = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.078, 12, 26), crimsonM);
-    scarfCollar.rotation.x = Math.PI / 2; scarfCollar.position.set(0, 0.74, 0); scarfCollar.castShadow = true;
-    upperBody.add(scarfCollar);
-
-    const scarfTail = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.62, 14), crimsonM);
-    scarfTail.position.set(0.12, 0.54, 0.34); scarfTail.rotation.x = -1.95; scarfTail.rotation.z = -0.18; scarfTail.castShadow = true;
-    upperBody.add(scarfTail);
-
-    // Gleaming Developer Nail Blade Slung Diagonally Across Back!
-    const nailGroup = new THREE.Group();
-    nailGroup.position.set(-0.08, 0.62, 0.31);
-    nailGroup.rotation.z = -0.55;
-    const blade = new THREE.Mesh(new THREE.ConeGeometry(0.068, 1.08, 6), nailSteelM);
-    blade.scale.set(1, 1, 0.35); blade.position.y = 0.14; blade.castShadow = true; nailGroup.add(blade);
-    const hilt = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.24, 10), clayMat('#D69B4E', 0.45, 0.4));
-    hilt.position.y = -0.45; nailGroup.add(hilt);
-    upperBody.add(nailGroup);
-
-    // *** ICONIC HOLLOW KNIGHT VESSEL MASK HEAD ***
-    const headPivot = new THREE.Group();
-    headPivot.position.set(0, 1.15, 0);
-    upperBody.add(headPivot);
-
-    // Rounded-rectangular slightly tapered bone Vessel Mask
-    const maskShell = makeRoundedSlab(0.76, 0.74, 0.56, 0.26, maskBoneM);
-    maskShell.castShadow = true;
-    headPivot.add(maskShell);
-
-    // Signature Sweeping Curved Vessel Horns! (Left & Right)
-    for (const side of [-1, 1]) {
-      const hornCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.24, 0.32, 0.0),
-        new THREE.Vector3(side * 0.36, 0.56, 0.0),
-        new THREE.Vector3(side * 0.28, 0.76, 0.02),
-        new THREE.Vector3(side * 0.16, 0.86, 0.04)
-      ]);
-      const horn = new THREE.Mesh(new THREE.TubeGeometry(hornCurve, 18, 0.075, 12, false), maskBoneM);
-      horn.castShadow = true;
-      headPivot.add(horn);
-
-      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.18, 12), maskBoneM);
-      tip.position.set(side * 0.12, 0.91, 0.045);
-      tip.rotation.z = side * 0.65;
-      headPivot.add(tip);
+    function switchHeroAction(key, fade = 0.24) {
+      const next = heroActions[key];
+      if (!next || next === activeHeroAction) return;
+      next.reset().setEffectiveTimeScale(1).setEffectiveWeight(1).play();
+      if (activeHeroAction) activeHeroAction.crossFadeTo(next, fade, true);
+      activeHeroAction = next;
     }
 
-    // Deep-set Dark Void Eye Sockets (on -Z front face since character faces -Z at desk, then turns +X!)
-    for (const ex of [-0.155, 0.155]) {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 14), voidEyeM);
-      eye.position.set(ex, -0.05, -0.275);
-      eye.scale.set(0.82, 1.24, 0.42);
-      eye.rotation.z = ex < 0 ? 0.14 : -0.14;
-      headPivot.add(eye);
+    function rotateBoneInRoot(modelRoot, bone, rootAxis, angleRad) {
+      if (!bone || !bone.parent) return null;
+      modelRoot.updateMatrixWorld(true);
+      const rootQ = new THREE.Quaternion();
+      modelRoot.getWorldQuaternion(rootQ);
+      const wAxis = rootAxis.clone().applyQuaternion(rootQ).normalize();
+      const dQ = new THREE.Quaternion().setFromAxisAngle(wAxis, angleRad);
+      const pQ = new THREE.Quaternion();
+      bone.parent.getWorldQuaternion(pQ);
+      const bQ = new THREE.Quaternion();
+      bone.getWorldQuaternion(bQ);
+      const targetLocalQ = pQ.invert().multiply(dQ.multiply(bQ));
+      bone.quaternion.copy(targetLocalQ);
+      bone.updateMatrixWorld(true);
+      return targetLocalQ.clone();
     }
 
-    // Articulated Hoodie Arms + Pale Mask-Glove Hands
-    function createArm(side) {
-      const pivot = new THREE.Group();
-      pivot.position.set(side * 0.38, 0.66, 0);
-      const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.095, 0.28, 10, 14), hoodieM);
-      sleeve.position.y = -0.18; sleeve.castShadow = true; pivot.add(sleeve);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.088, 12, 10), maskBoneM);
-      hand.position.y = -0.4; pivot.add(hand);
-      return pivot;
-    }
-    const leftArm = createArm(-1);
-    const rightArm = createArm(1);
-    upperBody.add(leftArm, rightArm);
+    function buildSitClip(modelRoot, mixer, idleClip) {
+      const prep = mixer.clipAction(idleClip);
+      prep.reset().play();
+      mixer.update(0);
+      modelRoot.updateMatrixWorld(true);
 
-    // Articulated Compact Vessel Legs & Boots
-    function createLeg(side) {
-      const hip = new THREE.Group();
-      hip.position.set(side * 0.14, 0.04, 0);
-      const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.092, 0.28, 10, 14), legDarkM);
-      thigh.position.y = -0.18; thigh.castShadow = true; hip.add(thigh);
-      const knee = new THREE.Group();
-      knee.position.set(0, -0.36, 0);
-      hip.add(knee);
-      const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.082, 0.28, 10, 14), legDarkM);
-      shin.position.y = -0.18; shin.castShadow = true; knee.add(shin);
-      const boot = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.14, 10, 14), bootM);
-      boot.position.set(0, -0.38, -0.05); boot.rotation.x = Math.PI / 2; boot.castShadow = true; knee.add(boot);
-      const sole = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.045, 0.3), soleM);
-      sole.position.set(0, -0.44, -0.05); knee.add(sole);
-      return { hip, knee };
+      const xAxis = new THREE.Vector3(1, 0, 0);
+      const yAxis = new THREE.Vector3(0, 1, 0);
+      const getB = (n) => modelRoot.getObjectByName(n);
+
+      const specs = [
+        ['UpperLeg.L', xAxis, -1.48],
+        ['LowerLeg.L', xAxis, 1.48],
+        ['UpperLeg.R', xAxis, -1.48],
+        ['LowerLeg.R', xAxis, 1.48],
+        ['UpperArm.L', xAxis, -0.58],
+        ['LowerArm.L', xAxis, -0.82],
+        ['UpperArm.R', xAxis, -0.58],
+        ['LowerArm.R', xAxis, -0.82],
+        ['LowerArm.L', yAxis, -0.22],
+        ['LowerArm.R', yAxis, 0.22]
+      ];
+
+      const boneMap = new Map();
+      for (const [bName, axis, ang] of specs) {
+        const b = getB(bName);
+        if (!b) continue;
+        const q = rotateBoneInRoot(modelRoot, b, axis, ang);
+        if (q) boneMap.set(bName, q);
+      }
+
+      const tracks = [];
+      for (const [bName, q] of boneMap.entries()) {
+        // Tiny typing breath variation mid-loop on forearms
+        const qMid = q.clone();
+        if (bName.startsWith('LowerArm')) {
+          const nudge = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), bName.endsWith('.L') ? 0.08 : -0.08);
+          qMid.multiply(nudge);
+        }
+        tracks.push(new THREE.QuaternionKeyframeTrack(
+          `${bName}.quaternion`,
+          [0, 0.7, 1.4],
+          [q.x, q.y, q.z, q.w, qMid.x, qMid.y, qMid.z, qMid.w, q.x, q.y, q.z, q.w]
+        ));
+      }
+      prep.stop();
+      return new THREE.AnimationClip('Custom_Sit', 1.4, tracks);
     }
-    const leftLeg = createLeg(-1);
-    const rightLeg = createLeg(1);
-    hips.add(leftLeg.hip, rightLeg.hip);
+
+    loadGLB('hoodie.glb').then((gltf) => {
+      const charObj = gltf.scene;
+      charObj.traverse((c) => {
+        if (!c.isMesh) return;
+        const styleMat = (m) => {
+          const nm = m.clone();
+          if (nm.name === 'Purple') { nm.color.set('#181F30'); nm.roughness = 0.84; }
+          else if (nm.name === 'LightBlue') { nm.color.set('#222B42'); nm.roughness = 0.86; }
+          else if (nm.name === 'White') { nm.color.set('#D93B43'); nm.roughness = 0.65; }
+          else if (nm.name === 'Skin') { nm.color.set('#9E6B4B'); nm.roughness = 0.72; }
+          else if (nm.name === 'Hair') { nm.color.set('#14161E'); nm.roughness = 0.85; }
+          return nm;
+        };
+        c.material = Array.isArray(c.material) ? c.material.map(styleMat) : styleMat(c.material);
+        c.castShadow = true;
+        c.receiveShadow = true;
+      });
+
+      const box = new THREE.Box3().setFromObject(charObj);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      const scale = 1.78 / Math.max(sz.y, 0.001);
+      charObj.scale.multiplyScalar(scale);
+      charObj.updateMatrixWorld(true);
+      const box2 = new THREE.Box3().setFromObject(charObj);
+      const ctr2 = new THREE.Vector3(); box2.getCenter(ctr2);
+      charObj.position.set(-ctr2.x, -box2.min.y, -ctr2.z);
+      heroPivot.add(charObj);
+
+      heroMixer = new THREE.AnimationMixer(charObj);
+      const clips = gltf.animations || [];
+      const findClip = (re) => clips.find((a) => re.test(a.name)) || clips[0];
+      const idleClip = findClip(/Idle_Neutral/i);
+      const walkClip = findClip(/\|Walk$/i);
+      const waveClip = findClip(/\|Wave$/i);
+      const sitClip = buildSitClip(charObj, heroMixer, idleClip);
+
+      heroActions.sit = heroMixer.clipAction(sitClip);
+      heroActions.idle = heroMixer.clipAction(idleClip);
+      heroActions.walk = heroMixer.clipAction(walkClip);
+      heroActions.wave = heroMixer.clipAction(waveClip);
+
+      heroActions.sit.play();
+      activeHeroAction = heroActions.sit;
+    });
 
     // =========================================================================
-    // C. 2.5D SIDE-SCROLLING LEFT-TO-RIGHT BIOME WORLD (x = 7 -> x = 62)
+    // C. 2.5D SIDE-SCROLLING LEFT-TO-RIGHT BIOME WORLD (REAL GLBS)
     // =========================================================================
     const sideWorldGroup = new THREE.Group();
     scene.add(sideWorldGroup);
 
-    // Stone walkway path running left -> right (+X) at z = 2.0
-    const pathMat = clayMat('#1E2538', 0.88);
-    for (let i = 0; i < 48; i++) {
-      const stone = makeRoundedSlab(1.22, 1.55, 0.09, 0.14, pathMat);
-      stone.rotation.x = -Math.PI / 2;
-      stone.position.set(4.5 + i * 1.28, 0.045, 2.0 + (i % 2 === 0 ? -0.06 : 0.06));
-      sideWorldGroup.add(stone);
-    }
-
-    // Multi-layer 2.5D Parallax Silhouettes (Far Pillars, Mid Cavern Arches, Foreground Foliage)
-    const farArchMat = clayMat('#141B2D', 0.95);
-    const midPillarMat = clayMat('#1B243B', 0.88);
-    for (let i = 0; i < 12; i++) {
-      const fx = 6 + i * 5.2;
-      const farPillar = makeRoundedSlab(1.3, 8.5 + (i % 3) * 1.8, 0.6, 0.25, farArchMat);
-      farPillar.position.set(fx, 4.0, -5.8 - (i % 2) * 1.5);
-      sideWorldGroup.add(farPillar);
-
-      if (i % 2 === 0) {
-        const arch = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.34, 10, 24, Math.PI), midPillarMat);
-        arch.position.set(fx + 1.8, 2.8, -2.1);
-        sideWorldGroup.add(arch);
-      }
-    }
-
-    // 4 Biome Waypoint Landmarks along +X (matching Chapters 0..3!)
     const BIOMES = [
-      { x: 11.5, accent: '#5EEAD4', sub: 'CHAPTER I · GREENPATH ARCHIVES', title: 'University of Malaya' },
-      { x: 24.5, accent: '#60A5FA', sub: 'CHAPTER II · CITY OF TEARS', title: 'WORQ · KL' },
-      { x: 37.5, accent: '#F59E0B', sub: 'CHAPTER III · EDGE WEAVERWORKS', title: 'Houzs Century' },
-      { x: 50.5, accent: '#D93B43', sub: 'CHAPTER IV · CITADEL CORE', title: 'Exact Asia Dev Centre' }
+      { x: 10.8, accent: '#5EEAD4', sub: 'CHAPTER I · GREENPATH ARCHIVES', title: 'University of Malaya' },
+      { x: 22.8, accent: '#60A5FA', sub: 'CHAPTER II · CITY OF TEARS', title: 'WORQ · KL' },
+      { x: 35.0, accent: '#F59E0B', sub: 'CHAPTER III · EDGE WEAVERWORKS', title: 'Houzs Century' },
+      { x: 47.2, accent: '#D93B43', sub: 'CHAPTER IV · CITADEL CORE', title: 'Exact Asia Dev Centre' }
     ];
 
-    const biomeLanterns = [];
-    BIOMES.forEach((b, idx) => {
-      const lg = new THREE.Group();
-      lg.position.set(b.x, 0, 0.85);
+    const biomeOrbs = [];
 
-      // Ornate Hallownest Signpost / Lantern
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 2.65, 12), clayMat('#2B344D', 0.6, 0.35));
-      post.position.y = 1.32; post.castShadow = true; lg.add(post);
-      const arm = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.035, 8, 16, Math.PI), clayMat('#2B344D', 0.6, 0.35));
-      arm.position.set(0.28, 2.62, 0); lg.add(arm);
+    // Populate repeating atmospheric GLBs (fences, rocks, columns) + unique Biome landmarks
+    Promise.all([
+      loadGLB('fence.glb'), loadGLB('rocks.glb'), loadGLB('rock_large.glb'),
+      loadGLB('column.glb'), loadGLB('gazebo.glb'),
+      loadGLB('alien_plant.glb'), loadGLB('dome.glb'), loadGLB('bench.glb'),
+      loadGLB('books.glb'), loadGLB('desk.glb'), loadGLB('chair.glb'), loadGLB('computer.glb')
+    ]).then(([fenceG, rocksG, rockLargeG, colG, gazeboG, plantSciG, domeG, benchG, booksG, deskG, chairG, pcG]) => {
+      // Road borders: fences & cavern rocks
+      for (let i = 0; i < 14; i++) {
+        const rx = 5.5 + i * 4.1;
+        const fence = normalizeProp(fenceG.scene, 0.85, { Wood: { color: '#2B3245', roughness: 0.85 } });
+        fence.position.set(rx, 0, 0.55);
+        sideWorldGroup.add(fence);
 
-      const orbMat = new THREE.MeshStandardMaterial({ color: b.accent, emissive: b.accent, emissiveIntensity: 0.6, roughness: 0.2 });
-      const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.22, 1), orbMat);
-      orb.position.set(0.56, 2.34, 0); lg.add(orb);
-
-      // Biome-specific 3D sculptural props behind the path!
-      if (idx === 0) {
-        // Greenpath glowing moss bushes
-        for (let k = -1; k <= 1; k += 2) {
-          const bush = new THREE.Mesh(new THREE.SphereGeometry(0.58, 14, 12), clayMat('#2B6E5B', 0.8));
-          bush.scale.set(1.2, 0.85, 0.9); bush.position.set(k * 1.4, 0.38, -0.4); lg.add(bush);
-        }
-      } else if (idx === 1) {
-        // City of Tears blue tall crystal spires
-        for (let k = 0; k < 3; k++) {
-          const spire = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.4 + k * 0.45, 5), clayMat('#264A7A', 0.35, 0.2));
-          spire.position.set(-1.3 + k * 1.2, 0.7, -0.6); lg.add(spire);
-        }
-      } else if (idx === 2) {
-        // Houzs Century golden gear/edge cubes
-        const cube = makeRoundedSlab(0.82, 0.82, 0.82, 0.12, clayMat('#C47F1C', 0.5, 0.25));
-        cube.position.set(-1.4, 0.75, -0.4); cube.rotation.set(0.4, 0.6, 0.2); lg.add(cube);
-      } else {
-        // Exact Citadel crimson banner pillars
-        for (const sx of [-1.4, 1.4]) {
-          const ban = makeRoundedSlab(0.55, 1.9, 0.08, 0.08, clayMat('#9E242B', 0.7));
-          ban.position.set(sx, 1.4, -0.5); lg.add(ban);
-        }
+        const rk = normalizeProp((i % 2 === 0 ? rockLargeG : rocksG).scene, 0.7 + (i % 3) * 0.25);
+        rk.position.set(rx + 1.6, 0, -1.6 - (i % 2) * 1.1);
+        rk.rotation.y = i * 0.9;
+        sideWorldGroup.add(rk);
       }
 
-      sideWorldGroup.add(lg);
-      biomeLanterns.push({ orb, orbMat, x: b.x, color: new THREE.Color(b.accent) });
+      // 4 Distinct Biome Landmarks along +X
+      BIOMES.forEach((b, idx) => {
+        const lg = new THREE.Group();
+        lg.position.set(b.x, 0, 0);
+
+        const pedestal = normalizeProp(colG.scene, 1.35, { Marble: { color: '#273047', roughness: 0.65 } });
+        pedestal.position.set(0.65, 0, 0.9);
+        lg.add(pedestal);
+
+        const orbMat = new THREE.MeshStandardMaterial({ color: b.accent, emissive: b.accent, emissiveIntensity: 0.9, roughness: 0.2 });
+        const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 1), orbMat);
+        orb.position.set(0.65, 1.68, 0.9);
+        lg.add(orb);
+        biomeOrbs.push({ orb, orbMat, x: b.x, color: new THREE.Color(b.accent) });
+
+        if (idx === 0) {
+          const gz = normalizeProp(gazeboG.scene, 3.3, {
+            RoofTiles_Red: { color: '#24584E', roughness: 0.72 },
+            Wood: { color: '#39465C', roughness: 0.8 }
+          });
+          gz.position.set(-0.4, 0, -1.2);
+          lg.add(gz);
+          const ap1 = normalizeProp(plantSciG.scene, 1.15); ap1.position.set(-2.0, 0, 0.4); lg.add(ap1);
+          const ap2 = normalizeProp(plantSciG.scene, 0.92); ap2.position.set(1.8, 0, 0.2); lg.add(ap2);
+          const bks = normalizeProp(booksG.scene, 0.45); bks.position.set(-1.3, 0, 0.75); lg.add(bks);
+        } else if (idx === 1) {
+          for (const cx of [-2.0, 1.9]) {
+            const col = normalizeProp(colG.scene, 3.4, { Marble: { color: '#2A4066', roughness: 0.65 } });
+            col.position.set(cx, 0, -1.1);
+            lg.add(col);
+          }
+          const wd = normalizeProp(deskG.scene, 0.82); wd.position.set(-0.2, 0, -0.8); lg.add(wd);
+          const wc = normalizeProp(chairG.scene, 1.05); wc.position.set(-0.2, 0, 0.05); wc.rotation.y = Math.PI; lg.add(wc);
+        } else if (idx === 2) {
+          const dm = normalizeProp(domeG.scene, 2.75);
+          dm.position.set(-0.3, 0, -1.4);
+          lg.add(dm);
+          const col = normalizeProp(colG.scene, 3.0, { Marble: { color: '#6E5023', roughness: 0.55 } });
+          col.position.set(2.1, 0, -0.9);
+          lg.add(col);
+        } else {
+          for (const cx of [-2.1, 2.1]) {
+            const col = normalizeProp(colG.scene, 3.8, { Marble: { color: '#4B222D', roughness: 0.6 } });
+            col.position.set(cx, 0, -1.15);
+            lg.add(col);
+          }
+          const wd = normalizeProp(deskG.scene, 0.85, { Wood: { color: '#332229' } }); wd.position.set(0, 0, -0.85); lg.add(wd);
+          const wp = normalizeProp(pcG.scene, 0.68); wp.position.set(0, 0.84, -0.85); lg.add(wp);
+        }
+
+        sideWorldGroup.add(lg);
+      });
+
+      // Contact Shrine Bench at end of path (x = 56.5, z = 1.75)
+      const benchGroup = new THREE.Group();
+      benchGroup.position.set(56.5, 0, 1.75);
+      const benchModel = normalizeProp(benchG.scene, 0.82, { Wood: { color: '#3B2F2B', roughness: 0.78 } });
+      benchGroup.add(benchModel);
+      for (const tx of [-1.45, 1.45]) {
+        const ped = normalizeProp(colG.scene, 1.5, { Marble: { color: '#273047', roughness: 0.65 } });
+        ped.position.set(tx, 0, -0.45);
+        benchGroup.add(ped);
+        const orbB = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.16, 1),
+          new THREE.MeshStandardMaterial({ color: '#5EEAD4', emissive: '#5EEAD4', emissiveIntensity: 1.4 })
+        );
+        orbB.position.set(tx, 1.82, -0.45);
+        benchGroup.add(orbB);
+      }
+      sideWorldGroup.add(benchGroup);
     });
-
-    // Contact Iron Bench at end of path (x = 59.5, z = 2.0)
-    const benchGroup = new THREE.Group();
-    benchGroup.position.set(59.5, 0, 1.75);
-    sideWorldGroup.add(benchGroup);
-    const ironM = clayMat('#2A334A', 0.48, 0.45);
-    const bSeat = makeRoundedSlab(2.2, 0.7, 0.08, 0.08, ironM);
-    bSeat.rotation.x = -Math.PI / 2; bSeat.position.y = 0.78; benchGroup.add(bSeat);
-    const bBack = makeRoundedSlab(2.2, 0.78, 0.07, 0.1, ironM);
-    bBack.position.set(0, 1.24, -0.33); benchGroup.add(bBack);
-    for (const sx of [-0.9, 0.9]) {
-      const bLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.78, 12), ironM);
-      bLeg.position.set(sx, 0.39, 0); benchGroup.add(bLeg);
-    }
-
-    const floatingEnvelopes = [];
-    for (let i = 0; i < 4; i++) {
-      const eg = new THREE.Group();
-      const ex = (i - 1.5) * 0.95;
-      const ey = 1.75 + (i % 2) * 0.35;
-      const ez = 0.3 + (i % 2 === 0 ? 0.35 : -0.3);
-      eg.position.set(ex, ey, ez);
-      eg.add(makeRoundedSlab(0.6, 0.38, 0.04, 0.04, clayMat('#F4EFE6', 0.6)));
-      const seal = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.03, 14), crimsonM);
-      seal.rotation.x = Math.PI / 2; seal.position.z = 0.03; eg.add(seal);
-      benchGroup.add(eg);
-      floatingEnvelopes.push({ mesh: eg, baseY: ey, phase: i * 1.4 });
-    }
 
     // Floating Hallownest Soul Spores across the side-scrolling road
     const sporeCount = 130;
@@ -1979,13 +2002,12 @@ public class FlightService implements IFlightService {
     scene.add(new THREE.Points(sporeGeom, sporeMat));
 
     // =========================================================================
-    // 5. RAYCASTING FOR DESK LAMP, SPEAKER & HORNET
+    // 5. RAYCASTING FOR DESK LAMP, SPEAKER & PC
     // =========================================================================
     const raycaster = new THREE.Raycaster();
     const ptr = new THREE.Vector2();
     let lampClickImpulse = 0;
     let speakerBounce = 0;
-    let hornetHop = 0;
     let mx = 0, my = 0;
 
     function checkHover3D(clientX, clientY) {
@@ -2005,9 +2027,9 @@ public class FlightService implements IFlightService {
         hovered3DLabel = soundOn ? 'SPEAKER · MUTE SOUND' : 'SPEAKER · PLAY SOUND';
         return 'speaker';
       }
-      if (raycaster.intersectObjects(hornetGroup.children, true).length > 0) {
-        hovered3DLabel = 'HORNET · SHAW!';
-        return 'hornet';
+      if (raycaster.intersectObjects(pcGroup.children, true).length > 0) {
+        hovered3DLabel = 'WORKSTATION · VIEW PROJECTS';
+        return 'pc';
       }
       hovered3DLabel = '';
       return null;
@@ -2025,10 +2047,9 @@ public class FlightService implements IFlightService {
       const hit = checkHover3D(e.clientX, e.clientY);
       if (hit === 'lamp') toggleLampTheme(true);
       else if (hit === 'speaker') toggleSpeakerSound();
-      else if (hit === 'hornet') {
-        hornetHop = 1;
-        playClickSfx(880);
-        showToast('SHAW! HORNET APPROVES THIS CLEAN REFACTOR');
+      else if (hit === 'pc') {
+        playClickSfx(740);
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
       }
     });
 
@@ -2121,113 +2142,110 @@ public class FlightService implements IFlightService {
 
     // Smoothly damped state variables
     let sStand = 0, sSide = 0, sContact = 0, themeBlend = 0;
-    const camTarget = new THREE.Vector3(1.15, 1.45, -0.1);
+    const camTarget = new THREE.Vector3(1.15, 1.15, -0.1);
     const desiredCamPos = new THREE.Vector3();
     const desiredLook = new THREE.Vector3();
     const startT = performance.now();
+    let lastNow = startT;
     let lastScreenTick = 0;
 
     function animate(now) {
       requestAnimationFrame(animate);
       if (document.body.classList.contains('case-open')) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
       const t = (now - startT) / 1000;
 
-      // Damped scroll interpolation
+      // Damped scroll interpolation (time-normalized so even low-FPS software WebGL never lags)
       const prevSide = sSide;
-      sStand += (standProgress - sStand) * 0.09;
-      sSide += (sideProgress - sSide) * 0.09;
-      sContact += (contactProgress - sContact) * 0.09;
+      const prevStand = sStand;
+      const damp = 1 - Math.exp(-10 * dt);
+      sStand += (standProgress - sStand) * damp;
+      sSide += (sideProgress - sSide) * damp;
+      sContact += (contactProgress - sContact) * damp;
       const sideVel = Math.abs(sSide - prevSide);
+      const standVel = Math.abs(sStand - prevStand);
 
       // Smooth Dark <-> Light atmosphere
-      themeBlend += ((isLightMode ? 1 : 0) - themeBlend) * 0.08;
+      themeBlend += ((isLightMode ? 1 : 0) - themeBlend) * 0.1;
       scene.background.lerpColors(darkBgColor, lightBgColor, themeBlend);
       scene.fog.color.copy(scene.background);
-      scene.fog.density = lerp(0.03, 0.015, themeBlend);
+      scene.fog.density = lerp(0.026, 0.013, themeBlend);
       groundMat.color.lerpColors(new THREE.Color('#0E1320'), new THREE.Color('#ECE4D7'), themeBlend);
-      hemiLight.intensity = lerp(0.78, 1.42, themeBlend);
-      keyLight.intensity = lerp(0.92, 1.45, themeBlend);
-      scene.environmentIntensity = lerp(0.42, 0.65, themeBlend);
-      deskLampLight.intensity = lerp(5.0, 1.3, themeBlend);
-      lampBulbMat.emissiveIntensity = lerp(2.4, 0.6, themeBlend);
-      sporeMat.opacity = lerp(0.68, 0.25, themeBlend);
+      pathMat.color.lerpColors(new THREE.Color('#1D2436'), new THREE.Color('#D9CEBE'), themeBlend);
+      rugMat.color.lerpColors(new THREE.Color('#182032'), new THREE.Color('#D8CBB8'), themeBlend);
+      hemiLight.intensity = lerp(0.88, 1.48, themeBlend);
+      keyLight.intensity = lerp(1.1, 1.5, themeBlend);
+      scene.environmentIntensity = lerp(0.52, 0.72, themeBlend);
+      deskLampLight.intensity = lerp(4.6, 1.2, themeBlend);
+      lampBulbMat.emissiveIntensity = lerp(2.2, 0.55, themeBlend);
+      sporeMat.opacity = lerp(0.68, 0.24, themeBlend);
 
       if (now - lastScreenTick > 160) {
         lastScreenTick = now;
-        monLeft.redraw(t);
-        monRight.redraw(t);
+        monAnim.redraw(t);
       }
 
       // =====================================================================
-      // CHARACTER CHOREOGRAPHY:
-      // 1) sStand 0.00 -> 0.42 : Chair slides back slightly, Vessel STANDS UP
-      // 2) sStand 0.38 -> 0.78 : Vessel turns & STEPS BACK a bit (+Z: 0.68 -> 2.0)
-      // 3) sStand 0.72 -> 1.00 : Vessel turns +X (side-scrolling profile facing right!)
-      // 4) sSide  0.00 -> 1.00 : Vessel WALKS left-to-right (x: 4.5 -> 53.5)
-      // 5) sContact 0  -> 1    : Vessel walks to Bench (x: 59.5) & SITS DOWN
+      // CHARACTER CHOREOGRAPHY (hoodie.glb Skeleton):
+      // 1) sStand 0.00 -> 0.42 : Chair glides back, Developer STANDS UP
+      // 2) sStand 0.36 -> 0.78 : Developer STEPS BACK (+Z: 0.34 -> 2.05)
+      // 3) sStand 0.68 -> 0.96 : Developer turns +X (facing right!)
+      // 4) sSide  0.00 -> 1.00 : Developer WALKS left -> right (x: 4.8 -> 51.2)
+      // 5) sContact 0  -> 1    : Walks to Bench (x: 56.5) & SITS DOWN
       // =====================================================================
       const standUp = smoothstep(0.04, 0.42, sStand);
       const stepBack = smoothstep(0.36, 0.78, sStand);
       const turnRight = smoothstep(0.68, 0.96, sStand);
       const benchArrive = smoothstep(0.2, 0.92, sContact);
 
-      // Chair slides gently back when standing up
-      chairGroup.position.z = lerp(0.68, 1.15, standUp);
+      // Chair glides back when standing up
+      chairGroup.position.z = lerp(0.48, 0.96, standUp);
 
       // World Position
-      const deskX = 1.21;
-      const startWalkX = 4.2;
-      const endWalkX = 53.5;
-      const benchX = 59.5;
+      const deskX = 1.25;
+      const startWalkX = 4.8;
+      const endWalkX = 51.2;
+      const benchX = 56.5;
 
       const xFromStand = lerp(deskX, startWalkX, turnRight);
       const xAlongPath = lerp(startWalkX, endWalkX, sSide);
       const xFinal = sSide > 0.005 ? lerp(xAlongPath, benchX, benchArrive) : xFromStand;
 
-      const zStepBack = lerp(0.68, 2.0, stepBack);
+      const zStepBack = lerp(0.34, 2.05, stepBack);
       const zFinal = lerp(zStepBack, 1.75, benchArrive);
 
       actor.position.set(xFinal, 0, zFinal);
 
       // World Rotation:
-      // At desk: 0 (facing -Z monitors)
-      // Stepping back: turns slightly toward +Z/+X -> then -Math.PI / 2 (facing +X right!)
-      // At bench: turns back toward camera (Math.PI) to sit facing viewer!
-      const introSpin = (t < 1.8 && sStand < 0.04) ? Math.sin(Math.min(1, t / 0.9) * Math.PI * 0.5) * 2.4 : 0;
-      const turnToSide = lerp(0, -Math.PI / 2, turnRight);
-      const turnAtBench = lerp(turnToSide, Math.PI, benchArrive);
-      actor.rotation.y = introSpin + turnAtBench;
+      // At desk: PI (facing -Z monitor) -> PI/2 (+X right!) -> 0 (+Z viewer at bench)
+      const turnToSide = lerp(Math.PI, Math.PI / 2, turnRight);
+      const turnAtBench = lerp(turnToSide, 0, benchArrive);
+      actor.rotation.y = turnAtBench;
 
-      // Leg & Arm Walk Cycle (active during stepBack, side-scrolling walk, and approach to bench)
-      const stepBackWalkAmp = smoothstep(0.36, 0.45, sStand) * (1 - smoothstep(0.85, 0.98, sStand));
-      const sideWalkAmp = smoothstep(0.0, 0.05, sSide) * (1 - smoothstep(0.96, 1.0, sSide));
-      const benchApproachAmp = smoothstep(0.15, 0.3, sContact) * (1 - smoothstep(0.82, 0.96, sContact));
-      const totalWalkAmp = Math.max(stepBackWalkAmp * 0.7, sideWalkAmp, benchApproachAmp * 0.8);
+      // Vertical hip alignment when seated on office chair vs standing vs bench
+      const sitDrop = lerp(-0.26, 0, standUp) * (1 - benchArrive) + (-0.28 * benchArrive);
+      heroPivot.position.y = sitDrop;
 
-      const walkPhase = sStand * 14 + sSide * 58 + sContact * 12;
-      const legSwing = Math.sin(walkPhase) * 0.65 * totalWalkAmp;
-      const walkBob = Math.abs(Math.sin(walkPhase)) * 0.065 * totalWalkAmp;
+      // Select & crossfade GLB AnimationClip cleanly!
+      if (heroMixer && heroActions.sit) {
+        const isSeatedDesk = sStand < 0.08;
+        const isSeatedBench = benchArrive > 0.84;
+        const isSteppingOrWalking = (standVel > 0.0005 && stepBack > 0.05 && sStand < 0.98)
+          || sideVel > 0.0003
+          || (benchArrive > 0.04 && benchArrive <= 0.84 && sideVel + standVel + Math.abs(contactProgress - sContact) > 0.001);
 
-      // Hips height: seated (0.82) -> standing (0.94 + walkBob) -> bench seated (0.80)
-      hips.position.y = lerp(lerp(0.82, 0.94, standUp) + walkBob, 0.8, benchArrive);
-
-      // Seated bent legs -> Standing / Walking -> Bench Sit
-      const sitFactor = Math.min(1, (1 - standUp) + smoothstep(0.82, 0.98, sContact));
-      leftLeg.hip.rotation.x = lerp(legSwing, -1.42, sitFactor);
-      leftLeg.knee.rotation.x = lerp(Math.max(0, -legSwing * 0.75), 1.42, sitFactor);
-      rightLeg.hip.rotation.x = lerp(-legSwing, -1.42, sitFactor);
-      rightLeg.knee.rotation.x = lerp(Math.max(0, legSwing * 0.75), 1.42, sitFactor);
-
-      // Arms: typing at desk -> natural walk swing -> gentle wave at bench!
-      const typingBob = Math.sin(t * 11) * 0.06 * (1 - standUp);
-      leftArm.rotation.x = lerp(-1.18 + typingBob, -legSwing * 0.72, standUp) * (1 - benchArrive) + (-0.35 * benchArrive);
-      rightArm.rotation.x = benchArrive > 0.75
-        ? -2.35 + Math.sin(t * 5.0) * 0.28
-        : lerp(-1.18 - typingBob, legSwing * 0.72, standUp);
-
-      // Flowing crimson scarf
-      scarfTail.rotation.x = -1.95 - totalWalkAmp * 0.38 - Math.sin(t * 5.0 + sideVel * 80) * 0.12;
-      headPivot.rotation.y = Math.sin(t * 1.1) * 0.08 * (1 - turnRight);
+        if (isSeatedDesk || isSeatedBench) {
+          switchHeroAction('sit', 0.25);
+        } else if (isSteppingOrWalking) {
+          switchHeroAction('walk', 0.16);
+          const speedBoost = Math.min(2.6, Math.max(0.95, (sideVel + standVel) * 280));
+          if (heroActions.walk) heroActions.walk.setEffectiveTimeScale(speedBoost);
+        } else {
+          switchHeroAction('idle', 0.22);
+        }
+        heroMixer.update(dt);
+      }
 
       // Keep directional shadow frustum centered near actor
       keyLight.position.set(actor.position.x + 6, 12, 8);
@@ -2236,44 +2254,36 @@ public class FlightService implements IFlightService {
       // Desk Interactive Micro-Animations
       if (lampClickImpulse > 0) {
         lampClickImpulse = Math.max(0, lampClickImpulse - 0.06);
-        lampHeadGroup.rotation.z = -0.52 - Math.sin(lampClickImpulse * Math.PI) * 0.24;
+        lampGroup.rotation.z = -Math.sin(lampClickImpulse * Math.PI) * 0.18;
+      } else {
+        lampGroup.rotation.z = 0;
       }
       if (speakerBounce > 0) {
         speakerBounce = Math.max(0, speakerBounce - 0.06);
-        speakerGroup.scale.setScalar(1 + Math.sin(speakerBounce * Math.PI) * 0.1);
+        speakerGroup.scale.setScalar(1 + Math.sin(speakerBounce * Math.PI) * 0.12);
+        speakerLedMat.emissiveIntensity = soundOn ? 2.0 : 0.3;
       } else if (soundOn) {
-        wooferCone.position.z = 0.165 + Math.sin(t * 14) * 0.012;
-        speakerGroup.scale.setScalar(1 + Math.sin(t * 7) * 0.014);
+        speakerGroup.scale.setScalar(1 + Math.sin(t * 7) * 0.018);
+        speakerLedMat.emissiveIntensity = 1.4 + Math.sin(t * 8) * 0.6;
       } else {
         speakerGroup.scale.setScalar(1);
-      }
-      if (hornetHop > 0) {
-        hornetHop = Math.max(0, hornetHop - 0.045);
-        hornetGroup.position.y = 1.48 + Math.sin(hornetHop * Math.PI) * 0.36;
-        hornetGroup.rotation.y += 0.24;
-      } else {
-        hornetGroup.position.y = 1.48;
+        speakerLedMat.emissiveIntensity = 0.25;
       }
 
-      // Guide shared Biome Light & Lanterns as Vessel walks left -> right
-      let closestB = biomeLanterns[0], minDist = Infinity;
-      biomeLanterns.forEach((bl) => {
+      // Guide shared Biome Light & Orbs as Developer walks left -> right
+      let closestB = biomeOrbs[0], minDist = Infinity;
+      biomeOrbs.forEach((bl) => {
         const d = Math.abs(actor.position.x - bl.x);
         const prox = Math.max(0, 1 - d / 6.5);
-        bl.orbMat.emissiveIntensity = 0.45 + prox * 2.4;
+        bl.orbMat.emissiveIntensity = 0.5 + prox * 2.3;
         bl.orb.rotation.y = t * 0.9;
         if (d < minDist) { minDist = d; closestB = bl; }
       });
       if (closestB) {
         biomeLight.position.x += (closestB.x + 0.5 - biomeLight.position.x) * 0.1;
         biomeLight.color.lerp(closestB.color, 0.08);
-        biomeLight.intensity = sStand > 0.5 ? (0.4 + Math.max(0, 1 - minDist / 7) * 4.5) * (1 - benchArrive * 0.5) : 0;
+        biomeLight.intensity = sStand > 0.5 ? (0.45 + Math.max(0, 1 - minDist / 7) * 4.5) * (1 - benchArrive * 0.5) : 0;
       }
-
-      floatingEnvelopes.forEach((fe) => {
-        fe.mesh.position.y = fe.baseY + Math.sin(t * 1.4 + fe.phase) * 0.1;
-        fe.mesh.rotation.y += 0.006;
-      });
 
       const spArr = sporeGeom.attributes.position.array;
       for (let i = 0; i < sporeCount; i++) {
@@ -2284,22 +2294,21 @@ public class FlightService implements IFlightService {
 
       // =====================================================================
       // CAMERA TRANSITION:
-      // 1) Hero Desk: Isometric angle (x: 4.5, y: 4.5, z: 6.8)
+      // 1) Hero Desk: Isometric angle (x: 4.1, y: 3.6, z: 5.8)
       // 2) Stand-up & Step-back: Camera drops & pivots 90° to side-scroll view!
       // 3) Side-Scrolling Walk: Follows actor.x + lead offset, facing straight -Z!
       // 4) Contact Bench: Frames actor resting on the bench next to Contact card!
       // =====================================================================
-      const mobileShift = window.innerWidth < 960 ? 1.1 : 0;
-      const heroCamPos = new THREE.Vector3(4.6 - mobileShift + mx * 0.4, 4.5 - my * 0.25, 6.8);
-      const heroLook = new THREE.Vector3(0.45 + mobileShift * 0.35, 1.45, -0.15);
+      const mobileShift = window.innerWidth < 960 ? 1.0 : 0;
+      const heroCamPos = new THREE.Vector3(4.1 - mobileShift + mx * 0.35, 3.6 - my * 0.22, 5.8);
+      const heroLook = new THREE.Vector3(0.55 + mobileShift * 0.3, 1.05, -0.15);
 
-      const sideCamPos = new THREE.Vector3(actor.position.x + 1.35 + mx * 0.22, 2.05 - my * 0.12, 10.6);
-      const sideLook = new THREE.Vector3(actor.position.x + 1.35, 1.65, 1.2);
+      const sideCamPos = new THREE.Vector3(actor.position.x + 1.45 + mx * 0.22, 2.05 - my * 0.12, 10.4);
+      const sideLook = new THREE.Vector3(actor.position.x + 1.45, 1.45, 1.15);
 
-      const benchCamPos = new THREE.Vector3(58.0 + mx * 0.35, 2.35 - my * 0.15, 7.6);
-      const benchLook = new THREE.Vector3(59.1, 1.25, 1.7);
+      const benchCamPos = new THREE.Vector3(55.1 + mx * 0.35, 2.25 - my * 0.15, 7.6);
+      const benchLook = new THREE.Vector3(56.2, 1.15, 1.7);
 
-      // Blend Hero -> Side-Scroller during standup, then Side-Scroller -> Bench at bottom
       const orbitT = smoothstep(0.28, 0.96, sStand);
       desiredCamPos.lerpVectors(heroCamPos, sideCamPos, orbitT);
       desiredLook.lerpVectors(heroLook, sideLook, orbitT);
@@ -2309,8 +2318,9 @@ public class FlightService implements IFlightService {
         desiredLook.lerp(benchLook, benchArrive);
       }
 
-      camera.position.lerp(desiredCamPos, 0.09);
-      camTarget.lerp(desiredLook, 0.09);
+      const camDamp = 1 - Math.exp(-16 * dt);
+      camera.position.lerp(desiredCamPos, camDamp);
+      camTarget.lerp(desiredLook, camDamp);
       camera.lookAt(camTarget);
 
       renderer.render(scene, camera);

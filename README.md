@@ -1,6 +1,10 @@
-# DEV.OS — Alnijam Bin Mohd Asari (@nijam001)
+# Alnijam Mohd Asari — Interactive 3D Developer Portfolio (@nijam001)
 
-Interactive, gamified developer portfolio featuring a playable 2D overworld (`WORLD.MAP`), XP & achievement progression, RPG project quests, interactive skill tree, campaign chronology, working dev terminal (with Silksong/Hornet Easter eggs), and an SLA Bug Slayer mini-game.
+Hollow Knight–inspired interactive 3D developer portfolio built with Three.js (`GLTFLoader` + `AnimationMixer`), interactive 3D workspace controls (Lamp Dark/Light toggle & Speaker Web Audio synth), a scroll-choreographed stand-up -> step-back -> 90° camera transition into a 2.5D side-scrolling career journey, and project case studies with live screenshots and demos.
+
+## 3D Assets (`models/`, CC0 1.0 Public Domain)
+- **Character & Workspace Furniture / Props**: Quaternius (`hoodie.glb`, `desk.glb`, `chair.glb`, `computer.glb`, `lamp.glb`, `bookcase.glb`, `plant.glb`, `bench.glb`, `column.glb`, `fence.glb`, `gazebo.glb`, `dome.glb`, `alien_plant.glb`, `rocks.glb`, `rock_large.glb`) — CC0 1.0.
+- **Audio & Books Props**: Kenney Furniture Kit (`speaker.glb`, `books.glb`) — CC0 1.0.
 
 ## Deploy on Cloudflare Pages
 1. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
