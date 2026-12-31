@@ -1764,8 +1764,8 @@ public class FlightService implements IFlightService {
     // 4. UNIFIED PERSISTENT 3D WORLD (DESK -> STAND UP -> WALK JOURNEY -> BENCH)
     // =========================================================================
     const worldCanvas = document.getElementById('world-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true, alpha: false });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const renderer = new THREE.WebGLRenderer({ canvas: worldCanvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1791,7 +1791,7 @@ public class FlightService implements IFlightService {
     const keyLight = new THREE.DirectionalLight('#DCEBFF', 0.9);
     keyLight.position.set(6, 12, 8);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 42;
     keyLight.shadow.camera.left = -9;
@@ -1801,10 +1801,9 @@ public class FlightService implements IFlightService {
     keyLight.shadow.bias = -0.0004;
     scene.add(keyLight);
 
-    // Real Warm PointLight inside the Interactive 3D Desk Lamp!
+    // Real Warm PointLight inside the Interactive 3D Desk Lamp (no cubemap shadow overhead)
     const deskLampLight = new THREE.PointLight('#FFB966', 4.6, 12, 1.4);
     deskLampLight.position.set(-1.35, 2.38, -0.58);
-    deskLampLight.castShadow = true;
     scene.add(deskLampLight);
 
     // Helpers
@@ -2206,12 +2205,13 @@ public class FlightService implements IFlightService {
       const orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.19, 1), orbMat);
       orb.position.set(-Math.sign(side) * 0.42, 2.1, 0); lg.add(orb);
 
-      const pLight = new THREE.PointLight('#7ED8FF', 0.3, 8, 1.5);
-      pLight.position.set(-Math.sign(side) * 0.42, 2.05, 0); lg.add(pLight);
-
       walkwayGroup.add(lg);
-      lanterns.push({ group: lg, orb, orbMat, light: pLight, z: zPos });
+      lanterns.push({ group: lg, orb, orbMat, z: zPos, x: side - Math.sign(side) * 0.42 });
     });
+
+    const activeLanternLight = new THREE.PointLight('#7ED8FF', 0.5, 9, 1.5);
+    activeLanternLight.position.set(-1.4, 2.05, -7.5);
+    scene.add(activeLanternLight);
 
     // Hollow Knight-Inspired Iron Bench + Floating Crimson-Sealed Envelopes at Contact End (z = -31.5)
     const benchGroup = new THREE.Group();
@@ -2383,6 +2383,7 @@ public class FlightService implements IFlightService {
 
     function animate(now) {
       requestAnimationFrame(animate);
+      if (document.body.classList.contains('case-open')) return;
       const t = (now - startT) / 1000;
 
       // Damped silky scroll progress (eliminates jerky scroll transitions!)
@@ -2489,14 +2490,21 @@ public class FlightService implements IFlightService {
         hornetGroup.position.y = 1.48;
       }
 
-      // Light up nearby Hallownest Lanterns as Alnijam walks past them!
+      // Light up nearby Hallownest Lanterns & guide shared lantern light to closest milestone
+      let closestLantern = lanterns[0];
+      let closestDist = Infinity;
       lanterns.forEach((l) => {
         const dist = Math.abs(actor.position.z - l.z);
         const proximity = Math.max(0, 1 - dist / 5.5);
         l.orbMat.emissiveIntensity = 0.35 + proximity * 2.2;
-        l.light.intensity = 0.25 + proximity * 4.2;
         l.orb.rotation.y = t * 0.9;
+        if (dist < closestDist) { closestDist = dist; closestLantern = l; }
       });
+      if (closestLantern) {
+        activeLanternLight.position.x += (closestLantern.x - activeLanternLight.position.x) * 0.12;
+        activeLanternLight.position.z += (closestLantern.z - activeLanternLight.position.z) * 0.12;
+        activeLanternLight.intensity = 0.35 + Math.max(0, 1 - closestDist / 6.0) * 4.2;
+      }
 
       // Float contact envelopes
       floatingEnvelopes.forEach((fe) => {
